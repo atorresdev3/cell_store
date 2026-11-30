@@ -7,12 +7,14 @@
         <link rel="stylesheet" href="../css/styles.css" />
         <link rel="stylesheet" href="productos.css" />
         <link rel="stylesheet" href="productos-fondo.css" />
-        <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css" />
         <title data-en="NexoTech | Consoles">NexoTech | Consolas</title>
     </head>
     <body lang="es" class="store-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
         <!-- Acceso directo y progreso global de lectura -->
-        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content"
+            >Saltar al contenido</a
+        >
         <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
         <!-- Menú principal compartido con las páginas de la tienda -->
@@ -20,9 +22,16 @@
             <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
                 <a href="../index.html#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
                     <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="../assets/img/logo/logo.png" alt="NexoTech" data-optional-image hidden />
-                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true"><i class="bi bi-phone text-lg" aria-hidden="true"></i><span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span></span>
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true"
+                        ><i class="bi bi-phone text-lg" aria-hidden="true"></i><span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span></span
+                    >
                 </a>
-                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                <nav
+                    id="menu-principal"
+                    class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3"
+                    aria-label="Navegación principal"
+                    data-en-label="Main navigation"
+                    data-open="false">
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#inicio" data-en="Home">Inicio</a>
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="#productos" data-en="Products">Productos</a>
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#servicios" data-en="Services">Servicios</a>
@@ -34,18 +43,54 @@
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="../blog.html" data-en="Blog">Blog</a>
                 </nav>
                 <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
-                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
-                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
-                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish"><i class="bi bi-translate" aria-hidden="true"></i><span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span></button>
-                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal"><i class="bi bi-list text-2xl" aria-hidden="true"></i></button>
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="whatsapp"
+                        aria-label="Abrir WhatsApp"
+                        data-en-label="Open WhatsApp">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="email"
+                        aria-label="Enviar un correo"
+                        data-en-label="Send an email">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        id="cambiar-idioma"
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2"
+                        type="button"
+                        aria-label="Cambiar a inglés"
+                        data-en-label="Switch to Spanish">
+                        <i class="bi bi-translate" aria-hidden="true"></i><span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
+                    </button>
+                    <button
+                        id="alternar-menu"
+                        class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden"
+                        type="button"
+                        aria-label="Menú principal"
+                        data-en-label="Main menu"
+                        aria-expanded="false"
+                        aria-controls="menu-principal">
+                        <i class="bi bi-list text-2xl" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </header>
 
         <!-- Catálogo de demostración con fichas visibles y buscador de modelos -->
         <main id="contenido" class="catalog-page" tabindex="-1">
-            <section id="categoria-producto" class="catalog-shell mx-auto" aria-labelledby="titulo-categoria"
-                data-capacity-label="Almacenamiento o formato" data-capacity-label-en="Storage or format" data-feature-label="Plataforma" data-feature-label-en="Platform">
+            <section
+                id="categoria-producto"
+                class="catalog-shell mx-auto"
+                aria-labelledby="titulo-categoria"
+                data-capacity-label="Almacenamiento o formato"
+                data-capacity-label-en="Storage or format"
+                data-feature-label="Plataforma"
+                data-feature-label-en="Platform">
                 <!-- Presentación de la categoría -->
                 <header class="catalog-intro">
                     <h1 id="titulo-categoria" data-en="Consoles">Consolas</h1>
@@ -63,207 +108,441 @@
                         <p class="catalog-results" id="catalog-results" role="status" data-en="12 products">12 productos</p>
                     </div>
                     <nav class="catalog-chips flex items-center overflow-x-auto" aria-label="Categorías del catálogo" data-en-label="Catalog categories">
-                            <a class="catalog-chip shrink-0 rounded-full" href="iphone.html" data-en="iPhone">iPhone</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="apple-watch-wearables.html" data-en="Apple Watch and wearables">Apple Watch y wearables</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="audio.html" data-en="Audio">Audio</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="otros-celulares.html" data-en="Other phones">Otros celulares</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="accesorios.html" data-en="Accessories">Accesorios</a>
-                            <a class="catalog-chip shrink-0 rounded-full" href="consolas.html" aria-current="page" data-en="Consoles">Consolas</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="iphone.html" data-en="iPhone">iPhone</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="apple-watch-wearables.html" data-en="Apple Watch and wearables">Apple Watch y wearables</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="audio.html" data-en="Audio">Audio</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="otros-celulares.html" data-en="Other phones">Otros celulares</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="accesorios.html" data-en="Accessories">Accesorios</a>
+                        <a class="catalog-chip shrink-0 rounded-full" href="consolas.html" aria-current="page" data-en="Consoles">Consolas</a>
                     </nav>
                 </div>
 
                 <!-- Fichas de la categoría. Cada botón abre el detalle de su producto. -->
                 <div class="catalog-grid grid grid-cols-2 lg:grid-cols-4" id="catalog-grid">
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="2399000"
-                        data-capacity="1 TB SSD" data-capacity-en="1 TB SSD" data-color="Blanco" data-color-en="White"
-                        data-feature="PlayStation 5" data-feature-en="PlayStation 5">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="2399000"
+                        data-capacity="1 TB SSD"
+                        data-capacity-en="1 TB SSD"
+                        data-color="Blanco"
+                        data-color-en="White"
+                        data-feature="PlayStation 5"
+                        data-feature-en="PlayStation 5">
                         <div class="catalog-card__photo grid place-items-center">
                             <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 5 Slim">PlayStation 5 Slim</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 5 Slim">PlayStation 5 Slim</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="PS5 · Disc edition">PS5 · Con lector</span></p>
                             <p class="catalog-card__price"><span data-en="$2,399,000">$2.399.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%205%20Slim%20(PS5%20%C2%B7%20Con%20lector%2C%201%20TB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%205%20Slim%20(PS5%20%C2%B7%20Con%20lector%2C%201%20TB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="2099000"
-                        data-capacity="1 TB SSD" data-capacity-en="1 TB SSD" data-color="Blanco" data-color-en="White"
-                        data-feature="PlayStation 5" data-feature-en="PlayStation 5">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="2099000"
+                        data-capacity="1 TB SSD"
+                        data-capacity-en="1 TB SSD"
+                        data-color="Blanco"
+                        data-color-en="White"
+                        data-feature="PlayStation 5"
+                        data-feature-en="PlayStation 5">
                         <div class="catalog-card__photo grid place-items-center">
                             <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 5 Slim Digital">PlayStation 5 Slim Digital</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 5 Slim Digital">
+                                    PlayStation 5 Slim Digital
+                                </button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="PS5 · Digital">PS5 · Digital</span></p>
                             <p class="catalog-card__price"><span data-en="$2,099,000">$2.099.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%205%20Slim%20Digital%20(PS5%20%C2%B7%20Digital%2C%201%20TB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%205%20Slim%20Digital%20(PS5%20%C2%B7%20Digital%2C%201%20TB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="3499000"
-                        data-capacity="2 TB SSD" data-capacity-en="2 TB SSD" data-color="Blanco" data-color-en="White"
-                        data-feature="PlayStation 5" data-feature-en="PlayStation 5">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="e"
+                        data-amount="3499000"
+                        data-capacity="2 TB SSD"
+                        data-capacity-en="2 TB SSD"
+                        data-color="Blanco"
+                        data-color-en="White"
+                        data-feature="PlayStation 5"
+                        data-feature-en="PlayStation 5">
                         <div class="catalog-card__photo grid place-items-center">
                             <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 5 Pro">PlayStation 5 Pro</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 5 Pro">PlayStation 5 Pro</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="PS5 · Pro">PS5 · Pro</span></p>
                             <p class="catalog-card__price"><span data-en="$3,499,000">$3.499.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%205%20Pro%20(PS5%20%C2%B7%20Pro%2C%202%20TB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%205%20Pro%20(PS5%20%C2%B7%20Pro%2C%202%20TB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="r" data-amount="999000"
-                        data-capacity="1 TB HDD" data-capacity-en="1 TB HDD" data-color="Negro" data-color-en="Black"
-                        data-feature="PlayStation 4" data-feature-en="PlayStation 4">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="r"
+                        data-amount="999000"
+                        data-capacity="1 TB HDD"
+                        data-capacity-en="1 TB HDD"
+                        data-color="Negro"
+                        data-color-en="Black"
+                        data-feature="PlayStation 4"
+                        data-feature-en="PlayStation 4">
                         <div class="catalog-card__photo grid place-items-center">
                             <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 4 Slim">PlayStation 4 Slim</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="PlayStation 4 Slim">PlayStation 4 Slim</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="Refurbished">Reacondicionado</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="PS4 · Slim">PS4 · Slim</span></p>
                             <p class="catalog-card__price"><span data-en="$999,000">$999.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%204%20Slim%20(PS4%20%C2%B7%20Slim%2C%201%20TB%20HDD%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20PlayStation%204%20Slim%20(PS4%20%C2%B7%20Slim%2C%201%20TB%20HDD%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="2299000"
-                        data-capacity="1 TB SSD" data-capacity-en="1 TB SSD" data-color="Negro" data-color-en="Black"
-                        data-feature="Xbox" data-feature-en="Xbox">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="2299000"
+                        data-capacity="1 TB SSD"
+                        data-capacity-en="1 TB SSD"
+                        data-color="Negro"
+                        data-color-en="Black"
+                        data-feature="Xbox"
+                        data-feature-en="Xbox">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Xbox Series X">Xbox Series X</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Xbox Series X">Xbox Series X</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Xbox · Series X">Xbox · Series X</span></p>
                             <p class="catalog-card__price"><span data-en="$2,299,000">$2.299.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Xbox%20Series%20X%20(Xbox%20%C2%B7%20Series%20X%2C%201%20TB%20SSD%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Xbox%20Series%20X%20(Xbox%20%C2%B7%20Series%20X%2C%201%20TB%20SSD%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="1399000"
-                        data-capacity="512 GB SSD" data-capacity-en="512 GB SSD" data-color="Blanco" data-color-en="White"
-                        data-feature="Xbox" data-feature-en="Xbox">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="e"
+                        data-amount="1399000"
+                        data-capacity="512 GB SSD"
+                        data-capacity-en="512 GB SSD"
+                        data-color="Blanco"
+                        data-color-en="White"
+                        data-feature="Xbox"
+                        data-feature-en="Xbox">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Xbox Series S">Xbox Series S</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Xbox Series S">Xbox Series S</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Xbox · Series S">Xbox · Series S</span></p>
                             <p class="catalog-card__price"><span data-en="$1,399,000">$1.399.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Xbox%20Series%20S%20(Xbox%20%C2%B7%20Series%20S%2C%20512%20GB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Xbox%20Series%20S%20(Xbox%20%C2%B7%20Series%20S%2C%20512%20GB%20SSD%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="1399000"
-                        data-capacity="64 GB" data-capacity-en="64 GB" data-color="Blanco" data-color-en="White"
-                        data-feature="Nintendo Switch" data-feature-en="Nintendo Switch">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="1399000"
+                        data-capacity="64 GB"
+                        data-capacity-en="64 GB"
+                        data-color="Blanco"
+                        data-color-en="White"
+                        data-feature="Nintendo Switch"
+                        data-feature-en="Nintendo Switch">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch OLED">Nintendo Switch OLED</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch OLED">Nintendo Switch OLED</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Switch · OLED">Switch · OLED</span></p>
                             <p class="catalog-card__price"><span data-en="$1,399,000">$1.399.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20OLED%20(Switch%20%C2%B7%20OLED%2C%2064%20GB%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20OLED%20(Switch%20%C2%B7%20OLED%2C%2064%20GB%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="r" data-amount="999000"
-                        data-capacity="32 GB" data-capacity-en="32 GB" data-color="Rojo y azul" data-color-en="Red and blue"
-                        data-feature="Nintendo Switch" data-feature-en="Nintendo Switch">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="r"
+                        data-amount="999000"
+                        data-capacity="32 GB"
+                        data-capacity-en="32 GB"
+                        data-color="Rojo y azul"
+                        data-color-en="Red and blue"
+                        data-feature="Nintendo Switch"
+                        data-feature-en="Nintendo Switch">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch">Nintendo Switch</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch">Nintendo Switch</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="Refurbished">Reacondicionado</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Switch · Standard">Switch · Estándar</span></p>
                             <p class="catalog-card__price"><span data-en="$999,000">$999.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20(Switch%20%C2%B7%20Est%C3%A1ndar%2C%2032%20GB%2C%20Rojo%20y%20azul)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20(Switch%20%C2%B7%20Est%C3%A1ndar%2C%2032%20GB%2C%20Rojo%20y%20azul)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="899000"
-                        data-capacity="32 GB" data-capacity-en="32 GB" data-color="Turquesa" data-color-en="Turquoise"
-                        data-feature="Nintendo Switch" data-feature-en="Nintendo Switch">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="899000"
+                        data-capacity="32 GB"
+                        data-capacity-en="32 GB"
+                        data-color="Turquesa"
+                        data-color-en="Turquoise"
+                        data-feature="Nintendo Switch"
+                        data-feature-en="Nintendo Switch">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch Lite">Nintendo Switch Lite</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch Lite">Nintendo Switch Lite</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Switch · Lite">Switch · Lite</span></p>
                             <p class="catalog-card__price"><span data-en="$899,000">$899.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20Lite%20(Switch%20%C2%B7%20Lite%2C%2032%20GB%2C%20Turquesa)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20Lite%20(Switch%20%C2%B7%20Lite%2C%2032%20GB%2C%20Turquesa)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="329000"
-                        data-capacity="Mando inalámbrico" data-capacity-en="Wireless controller" data-color="Blanco" data-color-en="White"
-                        data-feature="PlayStation 5" data-feature-en="PlayStation 5">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="329000"
+                        data-capacity="Mando inalámbrico"
+                        data-capacity-en="Wireless controller"
+                        data-color="Blanco"
+                        data-color-en="White"
+                        data-feature="PlayStation 5"
+                        data-feature-en="PlayStation 5">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="DualSense">DualSense</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="DualSense">DualSense</button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
                             <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Sony · DualSense">Sony · DualSense</span></p>
                             <p class="catalog-card__price"><span data-en="$329,000">$329.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20DualSense%20(Sony%20%C2%B7%20DualSense%2C%20Mando%20inal%C3%A1mbrico%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20DualSense%20(Sony%20%C2%B7%20DualSense%2C%20Mando%20inal%C3%A1mbrico%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="249000"
-                        data-capacity="Mando inalámbrico" data-capacity-en="Wireless controller" data-color="Negro" data-color-en="Black"
-                        data-feature="Xbox" data-feature-en="Xbox">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="e"
+                        data-amount="249000"
+                        data-capacity="Mando inalámbrico"
+                        data-capacity-en="Wireless controller"
+                        data-color="Negro"
+                        data-color-en="Black"
+                        data-feature="Xbox"
+                        data-feature-en="Xbox">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Xbox Wireless Controller">Xbox Wireless Controller</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Xbox Wireless Controller">
+                                    Xbox Wireless Controller
+                                </button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
-                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Xbox · Standard controller">Xbox · Mando estándar</span></p>
+                            <p class="catalog-card__model">
+                                <span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Xbox · Standard controller">Xbox · Mando estándar</span>
+                            </p>
                             <p class="catalog-card__price"><span data-en="$249,000">$249.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Xbox%20Wireless%20Controller%20(Xbox%20%C2%B7%20Mando%20est%C3%A1ndar%2C%20Mando%20inal%C3%A1mbrico%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Xbox%20Wireless%20Controller%20(Xbox%20%C2%B7%20Mando%20est%C3%A1ndar%2C%20Mando%20inal%C3%A1mbrico%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
                     </article>
-                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="299000"
-                        data-capacity="Mando inalámbrico" data-capacity-en="Wireless controller" data-color="Negro" data-color-en="Black"
-                        data-feature="Nintendo Switch" data-feature-en="Nintendo Switch">
+                    <article
+                        class="catalog-card flex min-w-0 flex-col"
+                        data-catalog-card
+                        data-condition="n"
+                        data-amount="299000"
+                        data-capacity="Mando inalámbrico"
+                        data-capacity-en="Wireless controller"
+                        data-color="Negro"
+                        data-color-en="Black"
+                        data-feature="Nintendo Switch"
+                        data-feature-en="Nintendo Switch">
                         <div class="catalog-card__photo grid place-items-center">
-                            <img src="imagenes/consolas/consola.png" alt="Imagen de referencia de Consolas" data-en-alt="Reference image for Consoles" width="640" height="640" loading="lazy" decoding="async" />
+                            <img
+                                src="imagenes/consolas/consola.png"
+                                alt="Imagen de referencia de Consolas"
+                                data-en-alt="Reference image for Consoles"
+                                width="640"
+                                height="640"
+                                loading="lazy"
+                                decoding="async" />
                         </div>
                         <div class="catalog-card__body flex grow flex-col">
-                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch Pro Controller">Nintendo Switch Pro Controller</button></h2>
+                            <h2 class="catalog-card__title">
+                                <button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Nintendo Switch Pro Controller">
+                                    Nintendo Switch Pro Controller
+                                </button>
+                            </h2>
                             <p class="catalog-card__condition" data-en="New">Nuevo</p>
-                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Nintendo · Pro Controller">Nintendo · Mando Pro</span></p>
+                            <p class="catalog-card__model">
+                                <span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Nintendo · Pro Controller">Nintendo · Mando Pro</span>
+                            </p>
                             <p class="catalog-card__price"><span data-en="$299,000">$299.000</span> <small>COP</small></p>
-                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20Pro%20Controller%20(Nintendo%20%C2%B7%20Mando%20Pro%2C%20Mando%20inal%C3%A1mbrico%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                            <a
+                                class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full"
+                                href="https://wa.me/573136647878?text=Hola%2C%20vi%20Nintendo%20Switch%20Pro%20Controller%20(Nintendo%20%C2%B7%20Mando%20Pro%2C%20Mando%20inal%C3%A1mbrico%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F"
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
                             </a>
                         </div>
@@ -275,11 +554,99 @@
         </main>
 
         <!-- Footer compartido y WhatsApp flotante -->
-        <footer id="pie-de-pagina" class="site-footer text-white"><div class="footer-shell"><div class="footer-columns"><div class="footer-brand min-w-0"><a class="inline-flex rounded" href="../index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home"><img class="footer-logo" src="../assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" /></a><p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p><button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp"><i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i><span data-en="Let’s talk about your device">Hablemos de tu equipo</span><i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i></button></div><div><h2 class="footer-heading" data-en="Computers">Computadores</h2><ul class="footer-list"><li><a class="footer-link" href="../index.html#servicios" data-en="Diagnostics">Diagnóstico</a></li><li><a class="footer-link" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a></li><li><a class="footer-link" href="../index.html#servicios" data-en="Maintenance">Mantenimiento</a></li></ul></div><div><h2 class="footer-heading" data-en="Phones">Celulares</h2><ul class="footer-list"><li><a class="footer-link" href="iphone.html" data-en="iPhone">iPhone</a></li><li><a class="footer-link" href="otros-celulares.html" data-en="Other phones">Otros celulares</a></li><li><a class="footer-link" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a></li></ul></div><div><h2 class="footer-heading" data-en="Explore">Explora</h2><ul class="footer-list"><li><a class="footer-link" href="../index.html#inicio" data-en="Home">Inicio</a></li><li><a class="footer-link" href="../index.html#servicios" data-en="Services">Servicios</a></li><li><a class="footer-link" href="../nosotros.html" data-en="About us">Nosotros</a></li><li><a class="footer-link" href="../contacto.html" data-en="Contact">Contacto</a></li>
+        <footer id="pie-de-pagina" class="site-footer text-white">
+            <div class="footer-shell">
+                <div class="footer-columns">
+                    <div class="footer-brand min-w-0">
+                        <a class="inline-flex rounded" href="../index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home"
+                            ><img
+                                class="footer-logo"
+                                src="../assets/img/logo/logo.png"
+                                alt="NexoTech — Servicio técnico"
+                                data-en-alt="NexoTech — Technical support"
+                                width="216"
+                                height="72"
+                                loading="lazy"
+                                decoding="async"
+                        /></a>
+                        <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
+                        <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
+                            <i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i><span data-en="Let’s talk about your device">Hablemos de tu equipo</span
+                            ><i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div>
+                        <h2 class="footer-heading" data-en="Computers">Computadores</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="../index.html#servicios" data-en="Diagnostics">Diagnóstico</a></li>
+                            <li><a class="footer-link" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a></li>
+                            <li><a class="footer-link" href="../index.html#servicios" data-en="Maintenance">Mantenimiento</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="footer-heading" data-en="Phones">Celulares</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="iphone.html" data-en="iPhone">iPhone</a></li>
+                            <li><a class="footer-link" href="otros-celulares.html" data-en="Other phones">Otros celulares</a></li>
+                            <li><a class="footer-link" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="footer-heading" data-en="Explore">Explora</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="../index.html#inicio" data-en="Home">Inicio</a></li>
+                            <li><a class="footer-link" href="../index.html#servicios" data-en="Services">Servicios</a></li>
+                            <li><a class="footer-link" href="../nosotros.html" data-en="About us">Nosotros</a></li>
+                            <li><a class="footer-link" href="../contacto.html" data-en="Contact">Contacto</a></li>
                             <li><a class="footer-link" href="../blog.html" data-en="Blog">Blog</a></li>
-                        </ul></div><div><h2 class="footer-heading" data-en="Get in touch">Hablemos</h2><ul class="footer-list"><li><button class="footer-link" type="button" data-contact="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button></li><li><button class="footer-link" type="button" data-contact="email"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</button></li><li><span class="footer-link"><i class="bi bi-geo-alt" aria-hidden="true"></i> Pereira, Risaralda</span></li></ul></div></div><div class="footer-bottom"><p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p><a class="footer-back inline-flex min-h-9 items-center gap-2" href="#contenido"><span data-en="Back to top">Volver al inicio</span><span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span></a></div></div></footer>
-        <div id="whatsapp-widget" class="whatsapp-widget" hidden><div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert><p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p><button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting"><i class="bi bi-x-lg" aria-hidden="true"></i></button><button class="whatsapp-open-chat" type="button" data-contact="whatsapp"><span data-en="Open WhatsApp">Abrir WhatsApp</span><i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i></button></div><button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help"><i class="bi bi-whatsapp" aria-hidden="true"></i><span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span></button><span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span></div>
-        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite"><p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p></div>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="footer-heading" data-en="Get in touch">Hablemos</h2>
+                        <ul class="footer-list">
+                            <li>
+                                <button class="footer-link" type="button" data-contact="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                            </li>
+                            <li>
+                                <button class="footer-link" type="button" data-contact="email"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</button>
+                            </li>
+                            <li>
+                                <span class="footer-link"><i class="bi bi-geo-alt" aria-hidden="true"></i> Pereira, Risaralda</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+                    <a class="footer-back inline-flex min-h-9 items-center gap-2" href="#contenido"
+                        ><span data-en="Back to top">Volver al inicio</span
+                        ><span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span
+                    ></a>
+                </div>
+            </div>
+        </footer>
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden>
+            <div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert>
+                <p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p>
+                <button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting"><i class="bi bi-x-lg" aria-hidden="true"></i></button
+                ><button class="whatsapp-open-chat" type="button" data-contact="whatsapp">
+                    <span data-en="Open WhatsApp">Abrir WhatsApp</span><i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button
+                id="abrir-saludo-whatsapp"
+                class="whatsapp-launcher"
+                type="button"
+                aria-controls="whatsapp-greeting"
+                aria-expanded="false"
+                aria-label="Ayuda por WhatsApp"
+                data-en-label="WhatsApp help">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i><span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span></button
+            ><span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span>
+        </div>
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite">
+            <p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p>
+        </div>
         <script src="../js/index.js"></script>
         <script src="productos.js"></script>
         <!-- Fondo decorativo compartido del catálogo -->

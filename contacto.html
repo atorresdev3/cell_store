@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="dist/output.css" />
         <link rel="stylesheet" href="css/styles.css" />
-        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css" />
         <link rel="stylesheet" href="css/contacto.css" />
         <link rel="stylesheet" href="efects/contacto-efectos.css" />
         <meta name="description" content="Contacta a NexoTech en Pereira para solicitar servicio técnico, asesoría, compra o canje de equipos." />
@@ -14,7 +14,9 @@
     <body lang="es" class="store-page contact-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
         <!-- Configura arriba WhatsApp, correo y teléfono fijo de la tienda -->
         <!-- Acceso directo al contenido con teclado -->
-        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content"
+            >Saltar al contenido</a
+        >
         <!-- Progreso global de lectura que acompaña el desplazamiento -->
         <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
@@ -31,7 +33,12 @@
                 </a>
 
                 <!-- Menú compartido entre el panel móvil y la barra de escritorio -->
-                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                <nav
+                    id="menu-principal"
+                    class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3"
+                    aria-label="Navegación principal"
+                    data-en-label="Main navigation"
+                    data-open="false">
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#inicio" data-en="Home">Inicio</a>
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#productos" data-en="Products">Productos</a>
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#servicios" data-en="Services">Servicios</a>
@@ -45,13 +52,39 @@
 
                 <!-- Acciones visibles en móvil, tablet y escritorio -->
                 <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
-                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
-                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
-                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish">
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="whatsapp"
+                        aria-label="Abrir WhatsApp"
+                        data-en-label="Open WhatsApp">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="email"
+                        aria-label="Enviar un correo"
+                        data-en-label="Send an email">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        id="cambiar-idioma"
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2"
+                        type="button"
+                        aria-label="Cambiar a inglés"
+                        data-en-label="Switch to Spanish">
                         <i class="bi bi-translate" aria-hidden="true"></i>
                         <span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
                     </button>
-                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal">
+                    <button
+                        id="alternar-menu"
+                        class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden"
+                        type="button"
+                        aria-label="Menú principal"
+                        data-en-label="Main menu"
+                        aria-expanded="false"
+                        aria-controls="menu-principal">
                         <i class="bi bi-list text-2xl" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -67,7 +100,9 @@
                         <span class="request-title-line" data-en="Let’s talk about">Hablemos de</span>
                         <span class="request-title-line request-title-line--accent" data-en="your next move.">tu próximo paso.</span>
                     </h1>
-                    <p class="request-lead" data-en="Get your device repaired, find your next one or talk to us about a trade-in.">Repara tu equipo, elige el siguiente o consulta cómo dar el tuyo como parte de pago.</p>
+                    <p class="request-lead" data-en="Get your device repaired, find your next one or talk to us about a trade-in.">
+                        Repara tu equipo, elige el siguiente o consulta cómo dar el tuyo como parte de pago.
+                    </p>
                     <div class="request-hero-actions">
                         <a class="request-action request-primary" href="#solicitud"><span data-en="Start a request">Iniciar solicitud</span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
                         <a class="request-action request-secondary" href="#visita"><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-en="Visit us">Visítanos</span></a>
@@ -141,9 +176,16 @@
                                 <legend tabindex="-1" data-en="Tell us a little more">Cuéntanos un poco más</legend>
                                 <div id="datos-canje" hidden>
                                     <div class="request-fields">
-                                        <label class="request-field"><span data-en="Brand">Marca</span><input name="marca" maxlength="48" placeholder="Marca de tu equipo" data-en-placeholder="Your device brand" data-trade-field required disabled /></label>
-                                        <label class="request-field"><span data-en="Model">Modelo</span><input name="modelo" maxlength="64" placeholder="Modelo de tu equipo" data-en-placeholder="Your device model" data-trade-field required disabled /></label>
-                                        <label class="request-field request-field-wide"><span data-en="Device condition">Estado del equipo</span>
+                                        <label class="request-field"
+                                            ><span data-en="Brand">Marca</span
+                                            ><input name="marca" maxlength="48" placeholder="Marca de tu equipo" data-en-placeholder="Your device brand" data-trade-field required disabled
+                                        /></label>
+                                        <label class="request-field"
+                                            ><span data-en="Model">Modelo</span
+                                            ><input name="modelo" maxlength="64" placeholder="Modelo de tu equipo" data-en-placeholder="Your device model" data-trade-field required disabled
+                                        /></label>
+                                        <label class="request-field request-field-wide"
+                                            ><span data-en="Device condition">Estado del equipo</span>
                                             <select name="estado" data-trade-field required disabled>
                                                 <option value="" data-en="Choose the condition">Elige el estado</option>
                                                 <option value="works" data-en="Works normally">Funciona con normalidad</option>
@@ -156,17 +198,34 @@
                                     <div class="request-media">
                                         <label class="request-upload" for="fotos-canje">
                                             <i class="bi bi-camera" aria-hidden="true"></i>
-                                            <span><strong data-en="Add device photos">Añadir fotos del equipo</strong><small data-en="Up to 4 JPG, PNG or WebP files. 8 MB each.">Hasta 4 fotos JPG, PNG o WebP. 8 MB por foto.</small></span>
+                                            <span
+                                                ><strong data-en="Add device photos">Añadir fotos del equipo</strong
+                                                ><small data-en="Up to 4 JPG, PNG or WebP files. 8 MB each.">Hasta 4 fotos JPG, PNG o WebP. 8 MB por foto.</small></span
+                                            >
                                             <i class="bi bi-plus-lg" aria-hidden="true"></i>
                                         </label>
-                                        <input class="request-file" id="fotos-canje" type="file" accept="image/jpeg,image/png,image/webp" multiple data-trade-field disabled aria-describedby="error-fotos" />
+                                        <input
+                                            class="request-file"
+                                            id="fotos-canje"
+                                            type="file"
+                                            accept="image/jpeg,image/png,image/webp"
+                                            multiple
+                                            data-trade-field
+                                            disabled
+                                            aria-describedby="error-fotos" />
                                         <p id="error-fotos" class="request-error" role="status" hidden></p>
                                         <ul class="request-photo-list" id="vista-fotos" aria-label="Fotos seleccionadas" data-en-label="Selected photos"></ul>
                                     </div>
                                 </div>
                                 <label class="request-field request-description">
                                     <span id="etiqueta-detalles" data-en="Describe your request">Describe tu solicitud</span>
-                                    <textarea name="detalles" rows="4" maxlength="600" required placeholder="Cuéntanos cómo podemos ayudarte…" data-en-placeholder="Tell us how we can help…"></textarea>
+                                    <textarea
+                                        name="detalles"
+                                        rows="4"
+                                        maxlength="600"
+                                        required
+                                        placeholder="Cuéntanos cómo podemos ayudarte…"
+                                        data-en-placeholder="Tell us how we can help…"></textarea>
                                 </label>
                             </fieldset>
 
@@ -175,21 +234,33 @@
                                 <legend tabindex="-1" data-en="How can we reach you?">¿Cómo te contactamos?</legend>
                                 <div class="request-fields">
                                     <label class="request-field"><span data-en="Full name">Nombre completo</span><input name="nombre" autocomplete="name" maxlength="80" required /></label>
-                                    <label class="request-field"><span data-en="Contact number">Teléfono de contacto</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="28" required /></label>
-                                    <label class="request-field request-field-wide"><span data-en="Email (optional)">Correo electrónico (opcional)</span><input name="correo" type="email" autocomplete="email" maxlength="120" /></label>
+                                    <label class="request-field"
+                                        ><span data-en="Contact number">Teléfono de contacto</span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="28" required
+                                    /></label>
+                                    <label class="request-field request-field-wide"
+                                        ><span data-en="Email (optional)">Correo electrónico (opcional)</span><input name="correo" type="email" autocomplete="email" maxlength="120"
+                                    /></label>
                                 </div>
                                 <details class="request-terms">
                                     <summary data-en="Submission terms">Condiciones de envío</summary>
-                                    <p data-en="Your details are used to prepare your message. You review and send it yourself in WhatsApp. Selected photos stay on this device and can be attached manually in the chat.">Tus datos se usan para preparar el mensaje, que tú revisas y envías en WhatsApp. Las fotos seleccionadas quedan en este dispositivo y puedes adjuntarlas manualmente en el chat.</p>
+                                    <p
+                                        data-en="Your details are used to prepare your message. You review and send it yourself in WhatsApp. Selected photos stay on this device and can be attached manually in the chat.">
+                                        Tus datos se usan para preparar el mensaje, que tú revisas y envías en WhatsApp. Las fotos seleccionadas quedan en este dispositivo y puedes adjuntarlas
+                                        manualmente en el chat.
+                                    </p>
                                 </details>
-                                <label class="request-consent"><input name="consentimiento" type="checkbox" required /><span data-en="I accept the submission terms.">Acepto las condiciones de envío.</span></label>
+                                <label class="request-consent"
+                                    ><input name="consentimiento" type="checkbox" required /><span data-en="I accept the submission terms.">Acepto las condiciones de envío.</span></label
+                                >
                             </fieldset>
 
                             <!-- Navegación del formulario y mensajes de validación -->
                             <p id="error-solicitud" class="request-error" role="status" hidden></p>
                             <div class="request-actions-slot">
                                 <div class="request-form-actions">
-                                    <button id="solicitud-atras" class="request-action request-secondary" type="button" hidden><i class="bi bi-arrow-left" aria-hidden="true"></i><span data-en="Back">Volver</span></button>
+                                    <button id="solicitud-atras" class="request-action request-secondary" type="button" hidden>
+                                        <i class="bi bi-arrow-left" aria-hidden="true"></i><span data-en="Back">Volver</span>
+                                    </button>
                                     <button class="request-action request-primary" type="submit">
                                         <span id="solicitud-continuar" data-en="Continue">Continuar</span>
                                         <span id="solicitud-enviar" data-en="Review request" hidden>Revisar solicitud</span>
@@ -208,17 +279,25 @@
                                     </svg>
                                     <div role="status">
                                         <strong id="request-success-title" data-en="Your message is ready">Tu mensaje está listo</strong>
-                                        <p id="request-success-copy" data-en="Review and copy it, or open WhatsApp to send it from the chat.">Revísalo y cópialo, o abre WhatsApp para enviarlo desde el chat.</p>
+                                        <p id="request-success-copy" data-en="Review and copy it, or open WhatsApp to send it from the chat.">
+                                            Revísalo y cópialo, o abre WhatsApp para enviarlo desde el chat.
+                                        </p>
                                     </div>
                                 </div>
                                 <label for="texto-solicitud" data-en="Your message">Tu mensaje</label>
                                 <textarea id="texto-solicitud" readonly rows="5"></textarea>
-                                <p id="solicitud-sin-numero" data-en="The shop’s WhatsApp number is still pending. You can copy your message." hidden>El número de WhatsApp de la tienda está por confirmar. Puedes copiar tu mensaje.</p>
+                                <p id="solicitud-sin-numero" data-en="The shop’s WhatsApp number is still pending. You can copy your message." hidden>
+                                    El número de WhatsApp de la tienda está por confirmar. Puedes copiar tu mensaje.
+                                </p>
                                 <p id="solicitud-adjuntar" data-en="Attach your photos directly in WhatsApp." hidden>Adjunta tus fotos directamente en WhatsApp.</p>
                                 <div class="request-actions-slot">
                                     <div class="request-draft-actions">
-                                        <button id="copiar-solicitud" class="request-action request-secondary" type="button"><i class="bi bi-clipboard" aria-hidden="true"></i><span data-en="Copy message">Copiar mensaje</span></button>
-                                        <a id="abrir-solicitud-whatsapp" class="request-action request-primary" target="_blank" rel="noopener noreferrer" hidden><i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Open WhatsApp">Abrir WhatsApp</span></a>
+                                        <button id="copiar-solicitud" class="request-action request-secondary" type="button">
+                                            <i class="bi bi-clipboard" aria-hidden="true"></i><span data-en="Copy message">Copiar mensaje</span>
+                                        </button>
+                                        <a id="abrir-solicitud-whatsapp" class="request-action request-primary" target="_blank" rel="noopener noreferrer" hidden
+                                            ><i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Open WhatsApp">Abrir WhatsApp</span></a
+                                        >
                                     </div>
                                 </div>
                             </div>
@@ -235,9 +314,18 @@
                                 <p id="request-message-readable" class="sr-only">Tu mensaje se irá armando aquí.</p>
                             </div>
                             <dl>
-                                <div><dt data-en="Reason">Motivo</dt><dd id="resumen-motivo">Por elegir</dd></div>
-                                <div><dt data-en="Device">Equipo</dt><dd id="resumen-equipo">—</dd></div>
-                                <div><dt data-en="Photos">Fotos</dt><dd id="resumen-fotos">—</dd></div>
+                                <div>
+                                    <dt data-en="Reason">Motivo</dt>
+                                    <dd id="resumen-motivo">Por elegir</dd>
+                                </div>
+                                <div>
+                                    <dt data-en="Device">Equipo</dt>
+                                    <dd id="resumen-equipo">—</dd>
+                                </div>
+                                <div>
+                                    <dt data-en="Photos">Fotos</dt>
+                                    <dd id="resumen-fotos">—</dd>
+                                </div>
                             </dl>
                             <p data-en="Before sending, you can review and copy your message.">Antes de enviar, podrás revisar y copiar tu mensaje.</p>
                             <a class="request-preview-jump request-preview-return" href="#formulario-contacto" data-en="Back to your request">Volver a tu solicitud</a>
@@ -252,19 +340,32 @@
                 <article class="request-channel">
                     <header class="request-channel-heading">
                         <span class="request-option-icon" aria-hidden="true"><i class="bi bi-geo-alt"></i></span>
-                        <div><h2 data-en="Prefer to visit?">¿Prefieres visitarnos?</h2><p data-en="Pereira, Risaralda">Pereira, Risaralda</p></div>
+                        <div>
+                            <h2 data-en="Prefer to visit?">¿Prefieres visitarnos?</h2>
+                            <p data-en="Pereira, Risaralda">Pereira, Risaralda</p>
+                        </div>
                     </header>
                     <div class="request-map">
-                        <iframe src="https://maps.google.com/maps?q=Pereira%2C%20Risaralda%2C%20Colombia&amp;z=13&amp;output=embed" title="Mapa de Pereira, Risaralda" data-en-title="Map of Pereira, Risaralda" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe
+                            src="https://maps.google.com/maps?q=Pereira%2C%20Risaralda%2C%20Colombia&amp;z=13&amp;output=embed"
+                            title="Mapa de Pereira, Risaralda"
+                            data-en-title="Map of Pereira, Risaralda"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
-                    <a class="request-action request-secondary request-channel-action" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener"><span data-en="Open in Google Maps">Abrir en Google Maps</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                    <a class="request-action request-secondary request-channel-action" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener"
+                        ><span data-en="Open in Google Maps">Abrir en Google Maps</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i
+                    ></a>
                 </article>
 
                 <!-- Vista previa del chat con escritura y saludo animado -->
                 <article class="request-channel" id="vista-chat">
                     <header class="request-channel-heading">
                         <span class="request-option-icon request-wa-icon" aria-hidden="true"><i class="bi bi-whatsapp"></i></span>
-                        <div><h2 data-en="Let’s talk on WhatsApp">Hablemos por WhatsApp</h2><p data-en="Chat preview">Vista previa del chat</p></div>
+                        <div>
+                            <h2 data-en="Let’s talk on WhatsApp">Hablemos por WhatsApp</h2>
+                            <p data-en="Chat preview">Vista previa del chat</p>
+                        </div>
                     </header>
                     <div class="request-chat" role="group" aria-label="Vista previa de WhatsApp" data-en-label="WhatsApp preview">
                         <div class="request-chat-top"><span class="request-chat-avatar" aria-hidden="true">N</span><strong>NexoTech</strong></div>
@@ -273,7 +374,9 @@
                             <p id="chat-saludo" class="request-chat-message" data-en="Hi! Tell us what you need and we’ll guide you from there.">¡Hola! Cuéntanos qué necesitas y te orientamos.</p>
                         </div>
                     </div>
-                    <button class="request-action request-chat-action request-channel-action" type="button" data-contact="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Message us on WhatsApp">Escribir por WhatsApp</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+                    <button class="request-action request-chat-action request-channel-action" type="button" data-contact="whatsapp">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Message us on WhatsApp">Escribir por WhatsApp</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </button>
                 </article>
             </section>
         </main>
@@ -285,7 +388,15 @@
                     <!-- Identidad de la tienda y conversación por WhatsApp -->
                     <div id="nosotros" class="footer-brand min-w-0" tabindex="-1">
                         <a class="inline-flex rounded" href="index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
-                            <img class="footer-logo" src="assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" />
+                            <img
+                                class="footer-logo"
+                                src="assets/img/logo/logo.png"
+                                alt="NexoTech — Servicio técnico"
+                                data-en-alt="NexoTech — Technical support"
+                                width="216"
+                                height="72"
+                                loading="lazy"
+                                decoding="async" />
                         </a>
                         <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
                         <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
@@ -415,7 +526,14 @@
                     <i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
                 </button>
             </div>
-            <button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help">
+            <button
+                id="abrir-saludo-whatsapp"
+                class="whatsapp-launcher"
+                type="button"
+                aria-controls="whatsapp-greeting"
+                aria-expanded="false"
+                aria-label="Ayuda por WhatsApp"
+                data-en-label="WhatsApp help">
                 <i class="bi bi-whatsapp" aria-hidden="true"></i>
                 <span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span>
             </button>

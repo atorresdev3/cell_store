@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="dist/output.css" />
         <link rel="stylesheet" href="css/styles.css" />
-        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css" />
         <link rel="stylesheet" href="css/nosotros.css" />
         <link rel="stylesheet" href="efects/nosotros-fondo.css" />
         <meta name="description" content="Conoce NexoTech en Pereira, nuestra forma de trabajar y el equipo detrás del servicio técnico." />
@@ -14,7 +14,9 @@
     <body lang="es" class="store-page about-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
         <!-- Configura arriba WhatsApp, correo y teléfono fijo de la tienda -->
         <!-- Acceso directo al contenido con teclado -->
-        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content"
+            >Saltar al contenido</a
+        >
         <!-- Progreso global de lectura que acompaña el desplazamiento -->
         <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
@@ -31,7 +33,12 @@
                 </a>
 
                 <!-- Menú compartido entre el panel móvil y la barra de escritorio -->
-                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                <nav
+                    id="menu-principal"
+                    class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3"
+                    aria-label="Navegación principal"
+                    data-en-label="Main navigation"
+                    data-open="false">
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#inicio" data-en="Home">Inicio</a>
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#productos" data-en="Products">Productos</a>
                     <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#servicios" data-en="Services">Servicios</a>
@@ -45,13 +52,39 @@
 
                 <!-- Acciones visibles en móvil, tablet y escritorio -->
                 <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
-                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
-                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
-                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish">
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="whatsapp"
+                        aria-label="Abrir WhatsApp"
+                        data-en-label="Open WhatsApp">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="email"
+                        aria-label="Enviar un correo"
+                        data-en-label="Send an email">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        id="cambiar-idioma"
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2"
+                        type="button"
+                        aria-label="Cambiar a inglés"
+                        data-en-label="Switch to Spanish">
                         <i class="bi bi-translate" aria-hidden="true"></i>
                         <span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
                     </button>
-                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal">
+                    <button
+                        id="alternar-menu"
+                        class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden"
+                        type="button"
+                        aria-label="Menú principal"
+                        data-en-label="Main menu"
+                        aria-expanded="false"
+                        aria-controls="menu-principal">
                         <i class="bi bi-list text-2xl" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -71,7 +104,9 @@
                         </h1>
                     </div>
                     <div class="about-hero-detail">
-                        <p data-en="A technology shop and repair workshop in Pereira. We help you take care of the devices you already use and choose your next one.">Somos una tienda de tecnología y taller en Pereira. Te ayudamos a cuidar el equipo que ya usas y a elegir el siguiente.</p>
+                        <p data-en="A technology shop and repair workshop in Pereira. We help you take care of the devices you already use and choose your next one.">
+                            Somos una tienda de tecnología y taller en Pereira. Te ayudamos a cuidar el equipo que ya usas y a elegir el siguiente.
+                        </p>
                         <a class="about-link" href="#nuestro-equipo"><span data-en="Meet the team">Conoce al equipo</span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
                     </div>
                 </div>
@@ -82,7 +117,14 @@
                 <!-- Coloca la foto del negocio en assets/img/nosotros/negocio.png -->
                 <figure class="about-photo about-photo-shop" data-about-reveal>
                     <div class="about-photo-frame">
-                        <img class="about-picture" src="assets/img/nosotros/store.png" alt="Tienda y taller de NexoTech en Pereira" data-en-alt="NexoTech shop and workshop in Pereira" loading="lazy" decoding="async" data-optional-image />
+                        <img
+                            class="about-picture"
+                            src="assets/img/nosotros/store.png"
+                            alt="Tienda y taller de NexoTech en Pereira"
+                            data-en-alt="NexoTech shop and workshop in Pereira"
+                            loading="lazy"
+                            decoding="async"
+                            data-optional-image />
                         <div class="about-photo-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-shop"></i></div>
                     </div>
                     <figcaption><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-en="Our workshop in Pereira">Nuestro taller en Pereira</span></figcaption>
@@ -90,7 +132,9 @@
 
                 <div class="about-story-copy" data-about-reveal>
                     <h2 id="titulo-historia" data-en="We take care of what keeps you connected.">Cuidamos lo que te conecta.</h2>
-                    <p data-en="We work with phones, computers and other electronic devices. When you bring us a device, we start by listening, checking what is wrong and explaining the next step.">Trabajamos con celulares, computadores y otros equipos electrónicos. Cuando nos traes un equipo, primero te escuchamos, revisamos la falla y te explicamos el siguiente paso.</p>
+                    <p data-en="We work with phones, computers and other electronic devices. When you bring us a device, we start by listening, checking what is wrong and explaining the next step.">
+                        Trabajamos con celulares, computadores y otros equipos electrónicos. Cuando nos traes un equipo, primero te escuchamos, revisamos la falla y te explicamos el siguiente paso.
+                    </p>
 
                     <!-- Reemplaza los data-count vacíos por tus cifras confirmadas; para satisfacción escribe el valor sin % -->
                     <dl class="about-metrics" aria-label="Cifras de NexoTech" data-en-label="NexoTech figures">
@@ -163,16 +207,25 @@
                 <div class="about-team-copy" data-about-reveal>
                     <p class="about-kicker" data-en="OUR TEAM">NUESTRO EQUIPO</p>
                     <h2 id="titulo-equipo" data-en="The people behind each repair.">Las personas detrás de cada reparación.</h2>
-                    <p data-en="From checking an iPhone to moving your data to a new device, our team explains what we will do and asks for your approval before getting to work.">Desde revisar un iPhone hasta pasar tus datos a un equipo nuevo, te contamos qué vamos a hacer y pedimos tu autorización antes de empezar.</p>
+                    <p data-en="From checking an iPhone to moving your data to a new device, our team explains what we will do and asks for your approval before getting to work.">
+                        Desde revisar un iPhone hasta pasar tus datos a un equipo nuevo, te contamos qué vamos a hacer y pedimos tu autorización antes de empezar.
+                    </p>
                     <a class="about-action" href="contacto.html"><span data-en="Talk to the team">Habla con el equipo</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
                 <!-- Coloca la foto del equipo en assets/img/nosotros/equipo.png -->
                 <figure class="about-photo about-photo-team" data-about-reveal>
                     <div class="about-photo-frame">
-                        <img class="about-picture" src="assets/img/nosotros/team.png" alt="Equipo de servicio técnico de NexoTech" data-en-alt="NexoTech technical support team" loading="lazy" decoding="async" data-optional-image />
+                        <img
+                            class="about-picture"
+                            src="assets/img/nosotros/team.png"
+                            alt="Equipo de servicio técnico de NexoTech"
+                            data-en-alt="NexoTech technical support team"
+                            loading="lazy"
+                            decoding="async"
+                            data-optional-image />
                         <div class="about-photo-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-people"></i></div>
                     </div>
-                        <figcaption><i class="bi bi-people" aria-hidden="true"></i><span data-en="NexoTech team">Equipo NexoTech</span></figcaption>
+                    <figcaption><i class="bi bi-people" aria-hidden="true"></i><span data-en="NexoTech team">Equipo NexoTech</span></figcaption>
                 </figure>
             </section>
         </main>
@@ -184,7 +237,15 @@
                     <!-- Identidad de la tienda y conversación por WhatsApp -->
                     <div id="nosotros" class="footer-brand min-w-0" tabindex="-1">
                         <a class="inline-flex rounded" href="index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
-                            <img class="footer-logo" src="assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" />
+                            <img
+                                class="footer-logo"
+                                src="assets/img/logo/logo.png"
+                                alt="NexoTech — Servicio técnico"
+                                data-en-alt="NexoTech — Technical support"
+                                width="216"
+                                height="72"
+                                loading="lazy"
+                                decoding="async" />
                         </a>
                         <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
                         <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
@@ -314,7 +375,14 @@
                     <i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
                 </button>
             </div>
-            <button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help">
+            <button
+                id="abrir-saludo-whatsapp"
+                class="whatsapp-launcher"
+                type="button"
+                aria-controls="whatsapp-greeting"
+                aria-expanded="false"
+                aria-label="Ayuda por WhatsApp"
+                data-en-label="WhatsApp help">
                 <i class="bi bi-whatsapp" aria-hidden="true"></i>
                 <span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span>
             </button>
