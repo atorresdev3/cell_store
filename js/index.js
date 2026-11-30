@@ -38,17 +38,34 @@ const menuIcon = menuToggle.querySelector("i");
 const desktop = window.matchMedia("(min-width: 64rem)");
 
 /* Construye el submenú compartido de categorías dentro de Productos. */
-const productsLink = navigation.querySelector('a[href="#productos"]');
+const productsLink = navigation.querySelector('a[href$="#productos"]');
+let productsTrigger;
+let productsMenu;
+
+function setProductsOpen(open) {
+    if (!productsTrigger) return;
+    productsTrigger.setAttribute("aria-expanded", String(open));
+    productsMenu.hidden = !open;
+}
+
 if (productsLink) {
     const productsGroup = document.createElement("div");
     productsGroup.className = "products-menu-group";
     productsGroup.setAttribute("data-products-menu", "");
-    productsLink.parentElement.insertBefore(productsGroup, productsLink);
-    productsGroup.append(productsLink);
+    productsLink.replaceWith(productsGroup);
 
-    const productsMenu = document.createElement("div");
+    productsTrigger = document.createElement("button");
+    productsTrigger.className = `${productsLink.className} products-menu-trigger`;
+    productsTrigger.type = "button";
+    productsTrigger.setAttribute("aria-controls", "categorias-productos");
+    productsTrigger.innerHTML = `<span data-en="Products">Productos</span><i class="bi bi-chevron-down products-menu-chevron" aria-hidden="true"></i>`;
+
+    productsMenu = document.createElement("div");
     productsMenu.className = "products-submenu";
+    productsMenu.id = "categorias-productos";
+    productsMenu.setAttribute("role", "group");
     productsMenu.setAttribute("aria-label", "Categorías de productos");
+    productsMenu.dataset.enLabel = "Product categories";
     productsMenu.innerHTML = `
         <a href="productos/iphone.html" data-en="iPhone">iPhone</a>
         <a href="productos/ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a>
@@ -58,17 +75,26 @@ if (productsLink) {
         <a href="productos/audio.html" data-en="Audio">Audio</a>
         <a href="productos/accesorios.html" data-en="Accessories">Accesorios</a>
         <a href="productos/consolas.html" data-en="Consoles">Consolas</a>`;
-    productsGroup.append(productsMenu);
+    productsGroup.append(productsTrigger, productsMenu);
     const productPathPrefix = window.location.pathname.includes("/productos/") ? "" : "productos/";
     productsMenu.querySelectorAll("a").forEach((link) => {
         link.setAttribute("href", `${productPathPrefix}${link.getAttribute("href").replace("productos/", "")}`);
+        if (new URL(link.href).pathname === window.location.pathname) link.setAttribute("aria-current", "page");
     });
-    productsLink.setAttribute("aria-haspopup", "true");
-    productsLink.innerHTML = `<span data-en="Products">Productos</span><i class="bi bi-chevron-down products-menu-chevron" aria-hidden="true"></i>`;
-    productsLink.removeAttribute("data-en");
-    productsLink.addEventListener("click", (event) => {
-        event.preventDefault();
-        productsGroup.toggleAttribute("data-open");
+    setProductsOpen(false);
+
+    /* El puntero abre el menú en escritorio. El botón permite abrirlo por toque o teclado. */
+    productsGroup.addEventListener("pointerenter", (event) => {
+        if (desktop.matches && event.pointerType === "mouse") setProductsOpen(true);
+    });
+    productsGroup.addEventListener("pointerleave", (event) => {
+        if (desktop.matches && event.pointerType === "mouse" && !productsMenu.contains(document.activeElement)) setProductsOpen(false);
+    });
+    productsTrigger.addEventListener("click", (event) => {
+        setProductsOpen((desktop.matches && event.pointerType === "mouse") || productsMenu.hidden);
+    });
+    productsGroup.addEventListener("focusout", (event) => {
+        if (desktop.matches && event.relatedTarget && !productsGroup.contains(event.relatedTarget)) setProductsOpen(false);
     });
 }
 
@@ -78,6 +104,7 @@ function setMenuOpen(open) {
     menuToggle.setAttribute("aria-expanded", String(open));
     menuIcon.classList.toggle("bi-list", !open);
     menuIcon.classList.toggle("bi-x-lg", open);
+    if (!open) setProductsOpen(false);
 }
 
 setMenuOpen(false);
@@ -96,13 +123,19 @@ desktop.addEventListener("change", () => {
 });
 
 document.addEventListener("pointerdown", (event) => {
+    if (!event.target.closest("[data-products-menu]")) setProductsOpen(false);
     if (navigation.dataset.open === "true" && !header.contains(event.target)) {
         setMenuOpen(false);
     }
 });
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && navigation.dataset.open === "true") {
+    if (event.key !== "Escape" || event.defaultPrevented) return;
+    if (productsMenu && !productsMenu.hidden) {
+        event.preventDefault();
+        setProductsOpen(false);
+        productsTrigger.focus({ preventScroll: true });
+    } else if (navigation.dataset.open === "true") {
         setMenuOpen(false);
         menuToggle.focus();
     }
