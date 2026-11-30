@@ -1,0 +1,21 @@
+/* Aísla el lienzo bajo el contenido y conserva la base negra en toda la página. */
+.ba-page:has(> .ba-constellation) {
+    isolation: isolate;
+    background: #08090b;
+}
+
+/* La luz del cursor toma el lugar del resplandor rojo fijo de la cabecera. */
+.ba-page:has(> .ba-constellation) .ba-glow {
+    display: none;
+}
+
+/* El lienzo permanece fuera del flujo y deja pasar todos los gestos al contenido. */
+.ba-constellation {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+}

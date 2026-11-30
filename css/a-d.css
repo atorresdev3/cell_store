@@ -1,0 +1,304 @@
+/* Antes y después: negro azulado profundo con un único filo de luz roja */
+.ba-page {
+    --ba-ink: #101319;
+    --ba-deep: #1e242d;
+    --ba-slate: #474f61;
+    --ba-mist: #7a8ca9;
+    --ba-red: #fd0002;
+    --ba-crimson: #b30715;
+    --ba-wine: #4c0b14;
+    background: var(--ba-ink);
+    color: #fff;
+}
+
+.ba-shell {
+    width: min(100% - clamp(2rem, 8vw, 8rem), 80rem);
+    margin-inline: auto;
+}
+
+/* Encabezado: una sola mancha de luz detrás del título */
+.ba-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(7.5rem, 16vh, 10rem) clamp(2rem, 5vw, 4rem);
+}
+
+.ba-glow {
+    position: absolute;
+    z-index: -1;
+    inset: -30% -10% auto 35%;
+    height: 90%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, rgb(179 7 21 / 34%), rgb(76 11 20 / 14%) 45%, transparent 70%);
+}
+
+.ba-title {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+    font-size: clamp(2.8rem, 9vw, 7.5rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+    text-wrap: balance;
+}
+
+/* Filtros */
+.ba-chip {
+    flex-shrink: 0;
+    min-height: 2.5rem;
+    border: 1px solid rgb(122 140 169 / 28%);
+    border-radius: 999px;
+    padding-inline: 1.1rem;
+    color: var(--ba-mist);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition:
+        color 200ms ease,
+        border-color 200ms ease,
+        background-color 200ms ease;
+}
+
+.ba-chip:hover {
+    color: #fff;
+    border-color: rgb(122 140 169 / 60%);
+}
+.ba-chip[aria-pressed="true"] {
+    border-color: var(--ba-crimson);
+    background: var(--ba-crimson);
+    color: #fff;
+}
+.ba-chip:focus-visible,
+.ba-button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Tarjeta */
+.ba-card[hidden] {
+    display: none;
+}
+
+.ba-stage {
+    --pos: 50%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgb(122 140 169 / 18%);
+    border-radius: 1.5rem;
+    background: linear-gradient(150deg, var(--ba-deep), var(--ba-ink) 80%);
+    box-shadow: 0 24px 60px -28px rgb(0 0 0 / 80%);
+    touch-action: pan-y;
+    transition:
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.ba-stage::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 0%, rgb(179 7 21 / 22%), transparent 60%);
+    content: "";
+}
+
+.ba-stage:hover,
+.ba-stage:focus-within {
+    border-color: rgb(179 7 21 / 55%);
+    box-shadow: 0 28px 70px -26px rgb(253 0 2 / 28%);
+}
+
+.ba-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: opacity 500ms ease;
+}
+
+.ba-img[data-image-loaded] {
+    opacity: 1;
+}
+
+/* "Antes" ocupa la izquierda; "después" queda debajo y se revela a la derecha */
+.ba-before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.ba-before {
+    filter: grayscale(0.55) contrast(1.05) brightness(0.88);
+}
+
+.ba-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgb(122 140 169 / 35%);
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.ba-placeholder[hidden] {
+    display: none;
+}
+
+.ba-tag {
+    position: absolute;
+    bottom: 0.9rem;
+    z-index: 2;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 999px;
+    background: rgb(16 19 25 / 70%);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+}
+
+.ba-tag-before {
+    left: 0.9rem;
+}
+.ba-tag-after {
+    right: 0.9rem;
+    border-color: var(--ba-crimson);
+    background: rgb(179 7 21 / 85%);
+}
+
+/* Filo de luz y asa */
+.ba-seam {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    translate: -50% 0;
+    background: linear-gradient(to bottom, transparent, var(--ba-red) 20%, var(--ba-red) 80%, transparent);
+    box-shadow: 0 0 18px 2px rgb(253 0 2 / 55%);
+    pointer-events: none;
+}
+
+.ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 2.9rem;
+    height: 2.9rem;
+    grid-auto-flow: column;
+    place-items: center;
+    translate: -50% -50%;
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 999px;
+    background: var(--ba-wine);
+    font-size: 0.72rem;
+    box-shadow:
+        0 0 0 6px rgb(16 19 25 / 45%),
+        0 8px 24px rgb(0 0 0 / 50%);
+    transition:
+        scale 200ms ease,
+        background-color 200ms ease;
+}
+
+.ba-stage:hover .ba-knob,
+.ba-stage[data-dragging] .ba-knob {
+    scale: 1.1;
+    background: var(--ba-crimson);
+}
+
+/* Input nativo: arrastre, táctil y teclado sin código extra */
+.ba-range {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.ba-stage:has(.ba-range:focus-visible) {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.ba-caption {
+    padding: 1rem 0.25rem 0;
+}
+
+/* Entrada de cada comparación al aparecer, sin animar las imágenes continuamente. */
+@media (prefers-reduced-motion: no-preference) {
+    .ba-card[data-entered] {
+        animation: ba-card-arrival 700ms var(--ba-delay, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .ba-card:nth-child(2n) { --ba-delay: 70ms; }
+    .ba-card:nth-child(3n) { --ba-delay: 130ms; }
+
+    @keyframes ba-card-arrival {
+        from { opacity: 0; filter: blur(6px); transform: translate3d(0, 1.1rem, 0) scale(0.985); }
+        to { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) scale(1); }
+    }
+}
+
+/* Cierre */
+.ba-cta {
+    border-top: 1px solid rgb(122 140 169 / 20%);
+    padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.ba-cta-title {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+    font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+}
+
+.ba-button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    background: var(--ba-crimson);
+    padding-inline: 1.4rem;
+    font-weight: 650;
+    transition:
+        background-color 220ms ease,
+        transform 240ms ease;
+}
+
+.ba-button:hover {
+    background: var(--ba-red);
+    transform: translateY(-2px);
+}
+
+/* Una sola entrada orquestada del título */
+@media (prefers-reduced-motion: no-preference) {
+    .ba-title {
+        animation: ba-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    @keyframes ba-rise {
+        from {
+            opacity: 0;
+            translate: 0 1rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ba-img,
+    .ba-knob,
+    .ba-stage {
+        transition: none;
+    }
+}

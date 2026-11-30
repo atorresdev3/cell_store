@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="dist/output.css" />
+        <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <title data-en="NexoTech | Phones and technical support">NexoTech | Celulares y servicio técnico</title>
+    </head>
+    <body lang="es" class="store-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+        <!--INICIO-->
+        <header id="barra-superior" class="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6 xl:px-10">
+            <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
+                <a href="#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="Tu Móvil, inicio" data-en-label="Tu Móvil, home">
+                    <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="assets/img/logo/logo.png" alt="Tu Móvil" data-optional-image hidden />
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true">
+                        <i class="bi bi-phone text-lg" aria-hidden="true"></i>
+                        <span class="text-sm font-semibold whitespace-nowrap sm:text-base" data-en="NexoTech">NexoTech</span>
+                    </span>
+                </a>
+
+                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#inicio" aria-current="location" data-en="Home">Inicio</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#productos" data-en="Products">Productos</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#servicios" data-en="Services">Servicios</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="antes-y-despues.html" data-en="Before and after">Antes y después</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="nosotros.html" data-en="About us">Nosotros</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#resenas" data-en="Reviews">Reseñas</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#preguntas-frecuentes" data-en="FAQ">Preguntas Frecuentes</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="contacto.html" data-en="Contact">Contacto</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="blog.html" data-en="Blog">Blog</a>
+                </nav>
+
+                <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish">
+                        <i class="bi bi-translate" aria-hidden="true"></i>
+                        <span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
+                    </button>
+                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal">
+                        <i class="bi bi-list text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido principal de la página de inicio -->
+        <main id="contenido" tabindex="-1">
+            <section id="inicio" class="hero relative isolate grid min-h-svh" aria-labelledby="titulo-inicio" tabindex="-1">
+                <!-- Imágenes de portada por ancho de pantalla, con escritorio como respaldo -->
+                <picture class="pointer-events-none absolute inset-0 overflow-hidden">
+                    <source media="(width < 48rem)" srcset="assets/img/inicio/mobile.png" />
+                    <source media="(48rem <= width < 64rem)" srcset="assets/img/inicio/tablet.png" />
+                    <img class="hero-image h-full w-full object-cover" src="assets/img/inicio/desktop.png" alt="iPhone en un paisaje de montañas rocosas" data-en-alt="iPhone in a rocky mountain landscape" fetchpriority="high" data-optional-image hidden />
+                </picture>
+                <div class="hero-overlay pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+                <!-- Texto principal y acción de WhatsApp -->
+                <div class="relative z-10 mx-auto grid w-full max-w-370 grid-rows-[1fr_auto] gap-10 px-5 pt-32 pb-6 sm:gap-14 sm:px-9 sm:pt-36 sm:pb-8 lg:px-14 lg:pt-[clamp(8rem,19svh,15rem)] lg:pb-10 xl:px-20">
+                    <div class="hero-intro self-start lg:-ms-4">
+                        <h1 id="titulo-inicio" class="hero-title text-[clamp(2rem,8vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.045em] lg:text-[clamp(2.8rem,4.3vw,5.1rem)]">
+                            <span class="block" data-en="Find your">Encuentra tu</span>
+                            <span class="block" data-en="next phone.">próximo celular.</span>
+                        </h1>
+                        <p class="mt-5 max-w-[36ch] text-base leading-relaxed text-white/80 sm:mt-6 sm:text-lg lg:text-xl 2xl:text-[1.375rem]" data-en="Explore mobile phones or talk to us about technical support and repairs for your device.">
+                            Explora celulares o consúltanos por servicio técnico y reparación para tu equipo.
+                        </p>
+                        <button class="glass hero-cta mt-7 inline-flex min-h-12 items-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold sm:mt-8 sm:px-6 lg:min-h-14 lg:px-7 lg:text-base 2xl:min-h-15 2xl:px-8 2xl:text-lg" type="button" data-contact="whatsapp">
+                            <i class="bi bi-whatsapp text-base lg:text-lg" aria-hidden="true"></i>
+                            <span data-en="Chat with us on WhatsApp">Escríbenos por WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- Tarjeta de ubicación con enlace directo a Pereira, Risaralda -->
+                    <div class="glass location-card grid w-full max-w-xs grid-cols-[minmax(0,1fr)_auto] items-center gap-2 justify-self-end rounded-[1.15rem] p-2 sm:gap-3 lg:-me-8 lg:-mb-2 lg:max-w-62">
+                        <p class="flex min-w-0 items-center gap-2.5 pl-2.5 text-sm font-medium sm:gap-3 sm:pl-3">
+                            <i class="bi bi-geo-alt text-lg text-white" aria-hidden="true"></i>
+                            <span data-en="Pereira, Risaralda">Pereira, Risaralda</span>
+                        </p>
+                        <a class="map-link inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 text-sm font-semibold transition-colors sm:min-h-12 sm:px-6" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener" aria-label="Ir a Pereira, Risaralda en Google Maps" data-en-label="Go to Pereira, Risaralda on Google Maps" data-en="Go">Ir</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explorador de un solo iPhone: acabados y vistas de detalle -->
+            <section id="explorar-iphone" class="iphone-explorer py-14 sm:py-20" aria-labelledby="titulo-explorador">
+                <div class="mx-auto max-w-370 px-5 sm:px-9 lg:px-14">
+                    <!-- Presentación del explorador -->
+                    <header class="ix-heading">
+                        <h2 id="titulo-explorador"><span data-en="Your iPhone,">Tu iPhone,</span> <em data-en="your way.">a tu manera.</em></h2>
+                        <p data-en="Find the finish that suits you and take a closer look at the details of your next iPhone.">Descubre el acabado que va contigo y mira de cerca los detalles de tu próximo iPhone.</p>
+                        <!-- Consulta del iPhone por WhatsApp -->
+                        <button class="product-consult ix-consult relative mt-4 inline-flex min-h-11 items-center gap-3 rounded-full px-5 py-3 text-base font-semibold" type="button" data-contact="whatsapp" data-contact-message="Hola, vi el iPhone en la página de NexoTech. ¿Qué colores tienen disponibles?" data-contact-message-en="Hi, I saw the iPhone on the NexoTech website. Which colors are available?">
+                            <span data-en="Enquire">Consultar</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </button>
+                    </header>
+
+                    <!-- Visor a la derecha en escritorio y antes de los controles en móvil -->
+                    <div class="ix-layout grid items-center gap-5 md:grid-cols-2">
+                        <figure class="ix-figure" data-ix-fallback="assets/img/iphones-custom/main.png">
+                            <div class="ix-stage">
+                                <!-- El render 3D es la vista general. El póster conserva la manzana y la sombra si falta WebGL. -->
+                                <div class="ix-overview" data-iphone-viewer>
+                                    <div class="ix-model" id="ix-model" data-iphone-stage role="group" aria-label="Vista del iPhone en color borgoña" data-en-label="View of the iPhone in Burgundy">
+                                        <picture aria-hidden="true">
+                                            <source srcset="assets/img/blog/iphone-18-burgundy.webp" type="image/webp" />
+                                            <img src="assets/img/blog/iphone-18-burgundy.svg" width="603" height="679" alt="" loading="lazy" decoding="async" />
+                                        </picture>
+                                        <canvas aria-hidden="true" hidden></canvas>
+                                    </div>
+                                    <!-- El mismo botón de giro del blog, adaptado a la tarjeta blanca. -->
+                                    <button class="ix-turn" type="button" data-iphone-turn aria-controls="ix-model" hidden>
+                                        <i class="bi bi-arrow-repeat" aria-hidden="true"></i><span data-en="Rotate">Girar</span>
+                                    </button>
+                                    <p class="sr-only" id="ix-model-hint" data-iphone-hint data-en="Drag to rotate or use the arrow keys." hidden>Arrastra para girar o usa las flechas del teclado.</p>
+                                </div>
+                            </div>
+                            <figcaption class="sr-only ix-caption" aria-live="polite" aria-atomic="true">Vista general</figcaption>
+                        </figure>
+
+                        <!-- Un solo apartado abierto a la vez -->
+                        <div class="ix-controls">
+                            <!-- Selector de acabados y rutas de sus PNG transparentes -->
+                            <div class="ix-item">
+                                <button type="button" class="ix-toggle" aria-expanded="false" aria-controls="ix-colores">
+                                    <i class="bi bi-plus-circle" aria-hidden="true"></i><span data-en="Colors">Colores</span>
+                                </button>
+                                <div id="ix-colores" class="ix-panel" hidden>
+                                    <p data-en="Choose a finish">Elige un acabado</p>
+                                    <div class="ix-swatches" role="group" aria-label="Acabados" data-en-label="Finishes">
+                                        <button type="button" class="ix-swatch" style="--swatch: #594F63" aria-label="Morado" data-en-label="Purple" aria-pressed="true" data-ix-photo="assets/img/iphones-custom/colors/morado.png" data-finish="morado"></button>
+                                        <button type="button" class="ix-swatch" style="--swatch: #F2BCCB" aria-label="Rosa" data-en-label="Rose" aria-pressed="false" data-ix-photo="assets/img/iphones-custom/colors/rose.png" data-finish="rosa"></button>
+                                        <button type="button" class="ix-swatch" style="--swatch: #BFA48C" aria-label="Desierto" data-en-label="Desert" aria-pressed="false" data-ix-photo="assets/img/iphones-custom/colors/desert.png" data-finish="desierto"></button>
+                                        <button type="button" class="ix-swatch" style="--swatch: #DE6A2D" aria-label="Naranja" data-en-label="Orange" aria-pressed="false" data-ix-photo="assets/img/iphones-custom/colors/naranja.png" data-finish="naranja"></button>
+                                        <button type="button" class="ix-swatch" style="--swatch: #6A2433" aria-label="Borgoña" data-en-label="Burgundy" aria-pressed="false" data-ix-photo="assets/img/iphones-custom/colors/bogona.png" data-finish="borgona"></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Pantalla: texto editable y vista de detalle -->
+                            <div class="ix-item">
+                                <button type="button" class="ix-toggle" aria-expanded="false" aria-controls="ix-pantalla" data-ix-photo="assets/img/iphones-custom/pantalla.png">
+                                    <i class="bi bi-plus-circle" aria-hidden="true"></i><span data-en="Display">Pantalla</span>
+                                </button>
+                                <div id="ix-pantalla" class="ix-panel" hidden><p data-en="Description of this section.">Pensada para disfrutar fotos, videos, juegos y lectura. Te ayudamos a escoger el tamaño que más se ajusta a cómo lo usas.</p></div>
+                            </div>
+                            <!-- Protección frontal: texto editable y vista de detalle -->
+                            <div class="ix-item">
+                                <button type="button" class="ix-toggle" aria-expanded="false" aria-controls="ix-proteccion" data-ix-photo="assets/img/iphones-custom/glass.png">
+                                    <i class="bi bi-plus-circle" aria-hidden="true"></i><span data-en="Front glass">Protección frontal</span>
+                                </button>
+                                <div id="ix-proteccion" class="ix-panel" hidden><p data-en="Description of this section.">Los modelos recientes incluyen un vidrio reforzado que resiste mejor los golpes y rayones del día a día. Aun así, te recomendamos un protector adicional.</p></div>
+                            </div>
+                            <!-- Cámara: texto editable y vista de detalle -->
+                            <div class="ix-item">
+                                <button type="button" class="ix-toggle" aria-expanded="false" aria-controls="ix-camara" data-ix-photo="assets/img/iphones-custom/camera.png">
+                                    <i class="bi bi-plus-circle" aria-hidden="true"></i><span data-en="Camera">Cámara</span>
+                                </button>
+                                <div id="ix-camara" class="ix-panel" hidden><p data-en="Description of this section.">Para guardar recuerdos, grabar contenido o trabajar. El número de lentes y el zoom cambian según el modelo, y te ayudamos a elegir el que encaja con lo que haces.</p></div>
+                            </div>
+                            <!-- Batería: texto editable y vista de detalle -->
+                            <div class="ix-item">
+                                <button type="button" class="ix-toggle" aria-expanded="false" aria-controls="ix-accion" data-ix-photo="assets/img/iphones-custom/batery.png">
+                                    <i class="bi bi-plus-circle" aria-hidden="true"></i><span data-en="Battery">Batería</span>
+                                </button>
+                                <div id="ix-accion" class="ix-panel" hidden><p data-en="Description of this section.">La duración depende del modelo y del uso que le des. Te contamos cuál rinde mejor para tu rutina.</p></div>
+                            </div>
+                            <!-- Almacenamiento: texto editable y vista de detalle -->
+                            <div class="ix-item">
+                                <button type="button" class="ix-toggle" aria-expanded="false" aria-controls="ix-isla" data-ix-photo="assets/img/iphones-custom/alamacenamiento.png">
+                                    <i class="bi bi-plus-circle" aria-hidden="true"></i><span data-en="Storage">Almacenamiento</span>
+                                </button>
+                                <div id="ix-isla" class="ix-panel" hidden><p data-en="Description of this section.">Desde lo esencial hasta lo que necesita quien graba mucho video. Te ayudamos a calcular cuánto espacio necesitas según tus fotos, apps y archivos.</p></div>
+                            </div>
+                        </div>
+                        <!-- En móvil se muestra el detalle debajo de la fila deslizable -->
+                        <div class="ix-mobile-detail"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Productos: un solo bloque semántico con ocho categorías -->
+            <section id="productos" class="product-showcase relative isolate py-14 sm:py-20 lg:py-24" aria-labelledby="titulo-productos" tabindex="-1">
+                <!-- Título, descripción y controles del carrusel -->
+                <header class="product-showcase-header mx-auto flex w-full max-w-370 flex-wrap items-end justify-between gap-5 px-5 sm:px-9 lg:px-14 xl:px-20">
+                    <div>
+                        <h2 id="titulo-productos" class="product-heading text-[clamp(2.25rem,5.6vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
+                            <span data-en="Technology">Tecnología</span>
+                            <span class="product-heading-accent max-sm:block" data-en="that fits your life.">que va contigo.</span>
+                        </h2>
+                        <p class="mt-4 max-w-[49ch] text-base leading-relaxed text-white/75 sm:text-lg" data-en="Explore iPhone, iPad, MacBook and more for work, play and everything you do on the move.">
+                            Explora iPhone, iPad, MacBook y más para trabajar, jugar y llevar a todas partes.
+                        </p>
+                    </div>
+
+                    <!-- Flechas con estados de inicio y fin -->
+                    <div class="flex items-center gap-2 sm:gap-3" data-product-controls hidden>
+                        <button class="product-arrow inline-grid size-11 place-items-center rounded-full text-lg sm:size-12" type="button" data-product-prev aria-controls="carrusel-productos" aria-label="Categoría anterior" data-en-label="Previous category" aria-disabled="true">
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button class="product-arrow product-arrow-next inline-grid size-11 place-items-center rounded-full text-lg sm:size-12" type="button" data-product-next aria-controls="carrusel-productos" aria-label="Siguiente categoría" data-en-label="Next category" aria-disabled="false">
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Carrusel horizontal con parte de la siguiente tarjeta a la vista -->
+                <div class="mx-auto mt-6 w-full max-w-370 px-5 sm:mt-8 sm:px-9 lg:px-14 xl:px-20">
+                    <ul id="carrusel-productos" class="product-track flex w-full snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pt-2 pb-4 sm:gap-4 [--product-card-width:82%] [--product-feature-width:88%] sm:[--product-card-width:60%] sm:[--product-feature-width:67%] md:[--product-card-width:50%] md:[--product-feature-width:58%] lg:[--product-card-width:37%] lg:[--product-feature-width:43%] xl:[--product-card-width:33.5%] xl:[--product-feature-width:39%]" tabindex="0" role="list" aria-label="Categorías de productos" data-en-label="Product categories">
+                        <!-- iPhone destacado -->
+                        <li class="product-slide product-slide-featured shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="iPhone">iPhone</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="Compare generations and find the iPhone that fits your life.">Compara generaciones y encuentra el iPhone que encaja contigo.</p>
+                                <!-- Foto PNG transparente de iPhone -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/iphone.png" alt="Teléfonos iPhone de Apple" data-en-alt="Apple iPhone phones" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-phone" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/iphone.html">
+                                    <span data-en="View iPhone">Ver iPhone</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- iPad y tablets -->
+                        <li class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="iPad and tablets">iPad y tablets</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="For studying, sketching or taking your shows anywhere.">Para estudiar, dibujar o llevar tus series a todas partes.</p>
+                                <!-- Foto PNG transparente de iPad y tablets -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/ipad-tablets.png" alt="iPad de Apple y tablets" data-en-alt="Apple iPad and tablets" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-tablet-landscape" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/ipad-tablets.html">
+                                    <span data-en="View iPad and tablets">Ver iPad y tablets</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- MacBook y portátiles -->
+                        <li id="producto-portatiles" tabindex="-1" class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="MacBook and laptops">MacBook y portátiles</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="Computers for work, study and creative projects anywhere.">Equipos para trabajar, estudiar y crear donde quieras.</p>
+                                <!-- Foto PNG transparente de MacBook y portátiles -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/macbook-portatiles.png" alt="MacBook de Apple y computadores portátiles" data-en-alt="Apple MacBook and laptop computers" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-laptop" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/macbook-portatiles.html">
+                                    <span data-en="View MacBook and laptops">Ver MacBook y portátiles</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- Apple Watch y wearables -->
+                        <li class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="Apple Watch and wearables">Apple Watch y wearables</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="Track your activity and get notifications on your wrist.">Sigue tu actividad y lleva tus notificaciones en la muñeca.</p>
+                                <!-- Foto PNG transparente de Apple Watch y wearables -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/apple-watch-wearables.png" alt="Apple Watch y relojes inteligentes" data-en-alt="Apple Watch and smartwatches" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-smartwatch" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/apple-watch-wearables.html">
+                                    <span data-en="View Apple Watch">Ver Apple Watch</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- Audio -->
+                        <li class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="Audio">Audio</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="AirPods and headphones for playlists, calls and gaming.">AirPods y audífonos para tus playlists, llamadas y partidas.</p>
+                                <!-- Foto PNG transparente de Audio -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/audio.png" alt="AirPods y audífonos inalámbricos" data-en-alt="AirPods and wireless headphones" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-earbuds" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/audio.html">
+                                    <span data-en="View audio">Ver audio</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- Otros celulares -->
+                        <li class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="Other phones">Otros celulares</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="Explore Android phones for a range of budgets.">Explora celulares Android para distintos presupuestos.</p>
+                                <!-- Foto PNG transparente de Otros celulares -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/otros-celulares.png" alt="Celulares Android de distintas marcas" data-en-alt="Android phones from different brands" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-phone-fill" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/otros-celulares.html">
+                                    <span data-en="View other phones">Ver otros celulares</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- Accesorios -->
+                        <li class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="Accessories">Accesorios</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="Cases, chargers and cables to protect and use your device.">Fundas, cargadores y cables para cuidar y usar tu equipo.</p>
+                                <!-- Foto PNG transparente de Accesorios -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/accesorios.png" alt="Fundas, cables y cargadores para dispositivos" data-en-alt="Device cases, cables and chargers" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-lightning-charge" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/accesorios.html">
+                                    <span data-en="View accessories">Ver accesorios</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+
+                        <!-- Consolas -->
+                        <li class="product-slide shrink-0 snap-start">
+                            <article class="product-card relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] p-5 sm:p-6">
+                                <h3 class="product-card-title relative z-10 text-xl leading-tight font-semibold sm:text-2xl" data-en="Consoles">Consolas</h3>
+                                <p class="relative z-10 mt-2 max-w-[32ch] text-sm leading-snug text-white/80 sm:text-base" data-en="Consoles and controllers for your next game.">Consolas y mandos para tu próxima partida.</p>
+                                <!-- Foto PNG transparente de Consolas -->
+                                <div class="product-art pointer-events-none relative mt-3 grid min-h-56 grow place-items-center sm:min-h-64 lg:min-h-68">
+                                    <img class="product-photo absolute inset-0 h-full w-full object-contain" src="assets/img/productos/consolas-ps5.png" alt="Consolas de videojuegos y mandos" data-en-alt="Video game consoles and controllers" width="640" height="640" loading="lazy" decoding="async" data-optional-image />
+                                    <i class="product-placeholder bi bi-controller" data-image-fallback aria-hidden="true"></i>
+                                </div>
+                                <a class="product-consult relative z-10 mt-4 inline-flex min-h-11 items-center justify-between gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold sm:px-5" href="productos/consolas.html">
+                                    <span data-en="View consoles">Ver consolas</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Servicios: diagnóstico, reparación, mantenimiento y compra de equipos -->
+            <section id="servicios" class="service-section relative isolate py-16 sm:py-20 lg:py-24" aria-labelledby="titulo-servicios" tabindex="-1">
+                <!-- Encabezado de Servicios -->
+                <header class="mx-auto max-w-6xl px-5 text-center sm:px-9 lg:px-14" data-service-reveal>
+                    <p class="service-eyebrow inline-flex items-center gap-2 text-xs font-bold tracking-[0.24em]" data-en="SERVICES">SERVICIOS</p>
+                    <h2 id="titulo-servicios" class="service-heading mt-4 text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[1.04] font-semibold tracking-[-0.047em] text-balance" data-en="Everything your device needs.">Todo lo que tu equipo necesita.</h2>
+                    <p class="service-intro mx-auto mt-4 max-w-[55ch] text-base leading-relaxed sm:text-lg" data-en="Clear diagnostics, careful repairs and support for every service.">Diagnóstico claro, reparación cuidadosa y respaldo en cada servicio.</p>
+                </header>
+
+                <!-- Dos tarjetas por fila en móvil y tablet, tres en escritorio -->
+                <div class="service-grid mx-auto mt-9 grid w-full max-w-370 grid-cols-2 gap-2.5 px-4 sm:mt-11 sm:gap-4 sm:px-9 lg:mt-13 lg:grid-cols-3 lg:gap-5 lg:px-14 xl:px-20">
+                    <!-- Diagnóstico -->
+                    <article id="servicio-diagnostico" tabindex="-1" class="service-card min-w-0 flex flex-col items-start rounded-[1.2rem] p-3 sm:min-h-64 sm:rounded-[1.75rem] sm:p-6 lg:p-7" data-service-reveal>
+                        <span class="service-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-12 sm:rounded-2xl sm:text-xl" aria-hidden="true">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <h3 class="service-card-title mt-2.5 text-base leading-tight font-semibold wrap-anywhere sm:mt-4 sm:text-2xl" data-en="Diagnostics">Diagnóstico</h3>
+                        <p class="service-card-description mt-1.5 max-w-[38ch] text-sm leading-snug sm:mt-2.5 sm:text-base sm:leading-relaxed" data-en="We check your device and explain what is wrong before we work on it.">Revisamos tu equipo y te decimos qué tiene antes de tocarlo.</p>
+                        <div class="mt-auto pt-3 sm:pt-5">
+                            <!-- Agrega aquí el enlace de WhatsApp para cotizar este servicio -->
+                            <button class="service-quote inline-flex min-h-9 items-center rounded-full px-3 text-xs font-semibold sm:min-h-10 sm:px-4 sm:text-sm" type="button" data-en="Get a quote" disabled>Cotizar</button>
+                        </div>
+                    </article>
+
+                    <!-- Reparación de iPhone -->
+                    <article id="servicio-iphone" tabindex="-1" class="service-card min-w-0 flex flex-col items-start rounded-[1.2rem] p-3 sm:min-h-64 sm:rounded-[1.75rem] sm:p-6 lg:p-7" data-service-reveal>
+                        <span class="service-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-12 sm:rounded-2xl sm:text-xl" aria-hidden="true">
+                            <i class="bi bi-phone"></i>
+                        </span>
+                        <h3 class="service-card-title mt-2.5 text-base leading-tight font-semibold wrap-anywhere sm:mt-4 sm:text-2xl" data-en="iPhone repair">Reparación de iPhone</h3>
+                        <p class="service-card-description mt-1.5 max-w-[38ch] text-sm leading-snug sm:mt-2.5 sm:text-base sm:leading-relaxed" data-en="Screen, battery, charging port, cameras, speaker, microphone and liquid damage.">Pantalla, batería, puerto de carga, cámaras, altavoz, micrófono y daños por líquido.</p>
+                        <div class="mt-auto pt-3 sm:pt-5">
+                            <!-- Agrega aquí el enlace de WhatsApp para cotizar este servicio -->
+                            <button class="service-quote inline-flex min-h-9 items-center rounded-full px-3 text-xs font-semibold sm:min-h-10 sm:px-4 sm:text-sm" type="button" data-en="Get a quote" disabled>Cotizar</button>
+                        </div>
+                    </article>
+
+                    <!-- Microsoldadura y placa -->
+                    <article id="servicio-placa" tabindex="-1" class="service-card min-w-0 flex flex-col items-start rounded-[1.2rem] p-3 sm:min-h-64 sm:rounded-[1.75rem] sm:p-6 lg:p-7" data-service-reveal>
+                        <span class="service-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-12 sm:rounded-2xl sm:text-xl" aria-hidden="true">
+                            <i class="bi bi-cpu"></i>
+                        </span>
+                        <h3 class="service-card-title mt-2.5 text-base leading-tight font-semibold wrap-anywhere sm:mt-4 sm:text-2xl" data-en="Microsoldering and board repair">Microsoldadura y placa</h3>
+                        <p class="service-card-description mt-1.5 max-w-[38ch] text-sm leading-snug sm:mt-2.5 sm:text-base sm:leading-relaxed" data-en="For devices that will not turn on or have circuit-level faults.">Para equipos que no encienden o con fallas a nivel de circuito.</p>
+                        <div class="mt-auto pt-3 sm:pt-5">
+                            <!-- Agrega aquí el enlace de WhatsApp para cotizar este servicio -->
+                            <button class="service-quote inline-flex min-h-9 items-center rounded-full px-3 text-xs font-semibold sm:min-h-10 sm:px-4 sm:text-sm" type="button" data-en="Get a quote" disabled>Cotizar</button>
+                        </div>
+                    </article>
+
+                    <!-- Consolas y equipos electrónicos -->
+                    <article class="service-card min-w-0 flex flex-col items-start rounded-[1.2rem] p-3 sm:min-h-64 sm:rounded-[1.75rem] sm:p-6 lg:p-7" data-service-reveal>
+                        <span class="service-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-12 sm:rounded-2xl sm:text-xl" aria-hidden="true">
+                            <i class="bi bi-controller"></i>
+                        </span>
+                        <h3 class="service-card-title mt-2.5 text-base leading-tight font-semibold wrap-anywhere sm:mt-4 sm:text-2xl" data-en="Consoles and electronic devices">Consolas y equipos electrónicos</h3>
+                        <p class="service-card-description mt-1.5 max-w-[38ch] text-sm leading-snug sm:mt-2.5 sm:text-base sm:leading-relaxed" data-en="Diagnostics and repair for PlayStation, Xbox, Nintendo and other devices.">Revisión y reparación de PlayStation, Xbox, Nintendo y otros equipos.</p>
+                        <div class="mt-auto pt-3 sm:pt-5">
+                            <!-- Agrega aquí el enlace de WhatsApp para cotizar este servicio -->
+                            <button class="service-quote inline-flex min-h-9 items-center rounded-full px-3 text-xs font-semibold sm:min-h-10 sm:px-4 sm:text-sm" type="button" data-en="Get a quote" disabled>Cotizar</button>
+                        </div>
+                    </article>
+
+                    <!-- Mantenimiento -->
+                    <article id="servicio-mantenimiento" tabindex="-1" class="service-card min-w-0 flex flex-col items-start rounded-[1.2rem] p-3 sm:min-h-64 sm:rounded-[1.75rem] sm:p-6 lg:p-7" data-service-reveal>
+                        <span class="service-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-12 sm:rounded-2xl sm:text-xl" aria-hidden="true">
+                            <i class="bi bi-tools"></i>
+                        </span>
+                        <h3 class="service-card-title mt-2.5 text-base leading-tight font-semibold wrap-anywhere sm:mt-4 sm:text-2xl" data-en="Maintenance">Mantenimiento</h3>
+                        <p class="service-card-description mt-1.5 max-w-[38ch] text-sm leading-snug sm:mt-2.5 sm:text-base sm:leading-relaxed" data-en="Cleaning, optimization, backups and data transfers to a new device.">Limpieza, optimización, copias de seguridad y traspaso de datos a un equipo nuevo.</p>
+                        <div class="mt-auto pt-3 sm:pt-5">
+                            <!-- Agrega aquí el enlace de WhatsApp para cotizar este servicio -->
+                            <button class="service-quote inline-flex min-h-9 items-center rounded-full px-3 text-xs font-semibold sm:min-h-10 sm:px-4 sm:text-sm" type="button" data-en="Get a quote" disabled>Cotizar</button>
+                        </div>
+                    </article>
+
+                    <!-- Compramos tu celular, tarjeta destacada -->
+                    <article id="compra-equipos" tabindex="-1" class="service-card service-card-featured min-w-0 flex flex-col items-start rounded-[1.2rem] p-3 sm:min-h-64 sm:rounded-[1.75rem] sm:p-6 lg:p-7" data-service-reveal>
+                        <span class="service-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-12 sm:rounded-2xl sm:text-xl" aria-hidden="true">
+                            <i class="bi bi-arrow-left-right"></i>
+                        </span>
+                        <h3 class="service-card-title mt-2.5 text-base leading-tight font-semibold wrap-anywhere sm:mt-4 sm:text-2xl" data-en="We buy your phone">Compramos tu celular</h3>
+                        <p class="service-card-description mt-1.5 max-w-[38ch] text-sm leading-snug sm:mt-2.5 sm:text-base sm:leading-relaxed" data-en="Get an offer for your device or trade it in toward a new one.">Te damos un precio por tu equipo, o lo recibimos como parte de pago de uno nuevo.</p>
+                        <div class="mt-auto pt-3 sm:pt-5">
+                            <!-- Envío de la consulta de compra al WhatsApp de la tienda -->
+                            <button class="service-sell inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-left text-xs leading-tight font-semibold sm:min-h-11 sm:gap-2 sm:px-5 sm:text-sm" type="button" data-contact="whatsapp" data-contact-message="Hola, vengo de la página de NexoTech y quiero vender mi equipo o darlo como parte de pago." data-contact-message-en="Hi, I’m visiting from the NexoTech website and would like to sell my device or trade it in.">
+                                <i class="bi bi-whatsapp max-[360px]:hidden" aria-hidden="true"></i>
+                                <span data-en="Sell my device">Vender mi equipo</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Compromisos del servicio técnico -->
+                <div class="mx-auto mt-5 w-full max-w-370 px-5 sm:mt-6 sm:px-9 lg:px-14 xl:px-20">
+                    <ul class="service-benefits grid grid-cols-2 gap-x-3 gap-y-3 rounded-[1.45rem] p-4 text-sm leading-snug font-medium sm:gap-x-5 sm:px-6 sm:py-5 sm:text-base lg:grid-cols-4 lg:px-7" role="list" aria-label="Compromisos de servicio" data-en-label="Service commitments" data-service-reveal>
+                        <li class="flex items-start gap-2.5">
+                            <i class="bi bi-check2 service-check mt-0.5 shrink-0 text-lg" aria-hidden="true"></i>
+                            <span data-en="Clear diagnostics before repairs">Diagnóstico claro antes de reparar</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="bi bi-check2 service-check mt-0.5 shrink-0 text-lg" aria-hidden="true"></i>
+                            <span data-en="Your approval before work starts">Tu autorización antes de intervenir</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="bi bi-check2 service-check mt-0.5 shrink-0 text-lg" aria-hidden="true"></i>
+                            <span data-en="Quality replacement parts">Repuestos de calidad</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="bi bi-check2 service-check mt-0.5 shrink-0 text-lg" aria-hidden="true"></i>
+                            <span data-en="Warranty on every service">Garantía en cada servicio</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Reseñas: banner, enlace de Google y testimonios de ejemplo -->
+            <section id="resenas" class="review-section relative isolate py-14 text-white sm:py-20 lg:py-24" aria-labelledby="titulo-resenas" tabindex="-1">
+                <div class="mx-auto w-full max-w-370 px-4 sm:px-8 lg:px-12 xl:px-16">
+                    <!-- Banner de reseñas con espacio para una foto del taller -->
+                    <div class="review-banner relative isolate overflow-hidden rounded-[1.7rem] px-5 pt-10 pb-14 sm:rounded-[2rem] sm:px-10 sm:pt-14 sm:pb-19 lg:px-14 lg:pt-16 lg:pb-24" data-review-reveal>
+                        <!-- Coloca la imagen del banner en esta ruta o cambia el src -->
+                        <img class="review-banner-photo pointer-events-none absolute inset-0 h-full w-full object-cover" src="assets/img/resenas/banner.png" alt="Taller de reparación de equipos electrónicos" data-en-alt="Electronics repair workshop" loading="lazy" decoding="async" data-optional-image />
+                        <i class="review-banner-mark bi bi-quote pointer-events-none absolute" aria-hidden="true"></i>
+                        <div class="review-banner-shade pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+                        <!-- Mensaje principal y acceso a las reseñas de Google -->
+                        <header class="relative z-10 max-w-2xl">
+                            <p class="review-eyebrow flex items-center gap-2.5 text-xs font-semibold tracking-[0.24em]" data-en="TESTIMONIALS">TESTIMONIOS</p>
+                            <h2 id="titulo-resenas" class="review-heading mt-4 text-[clamp(2.15rem,5.8vw,5.1rem)] leading-[1.01] font-semibold tracking-[-0.047em]">
+                                <span class="block" data-en="Your trust">Tu confianza</span>
+                                <span class="block" data-en="drives us.">nos mueve.</span>
+                            </h2>
+                            <p class="mt-4 text-base leading-relaxed text-white/76 sm:text-lg" data-en="Every experience matters.">Cada experiencia cuenta.</p>
+
+                            <!-- Pega el enlace de Google para dejar reseñas en data-google-review-url -->
+                            <button class="review-google-button mt-5 inline-flex min-h-12 items-center gap-2.5 rounded-full py-1.5 pr-3.5 pl-1.5 text-sm font-semibold sm:mt-6 sm:text-base" type="button" data-google-review-url="">
+                                <span class="review-google-logo inline-grid size-8 shrink-0 place-items-center rounded-full bg-white text-base" aria-hidden="true"><i class="bi bi-google"></i></span>
+                                <span data-en="Leave us a review">Déjanos tu opinión</span>
+                                <i class="review-google-arrow bi bi-arrow-up-right text-xs" aria-hidden="true"></i>
+                            </button>
+                        </header>
+                    </div>
+
+                    <!-- Tarjetas de ejemplo superpuestas al borde del banner -->
+                    <div class="relative z-10 -mt-7 px-2 sm:-mt-9 sm:px-4 lg:-mt-12 lg:px-5">
+                        <div class="review-grid grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Reseñas de ejemplo" data-en-label="Sample reviews">
+                            <!-- Ejemplo sobre atención y reparación -->
+                            <figure class="review-card relative isolate flex min-h-66 flex-col rounded-[1.45rem] p-5 xl:p-6" data-review-reveal>
+                                <i class="review-quote-mark bi bi-quote pointer-events-none absolute top-3 right-3 text-6xl" aria-hidden="true"></i>
+                                <div class="review-rating relative z-10 flex gap-1 text-lg" role="img" aria-label="5 de 5 estrellas" data-en-label="5 out of 5 stars">
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                </div>
+                                <blockquote class="relative z-10 mt-5 text-base leading-relaxed text-white/86">
+                                    <p data-en="“They explained what was wrong with my iPhone before repairing it. The service was clear and the phone works great now.”">“Me explicaron qué le pasaba a mi iPhone antes de repararlo. La atención fue clara y el equipo quedó funcionando muy bien.”</p>
+                                </blockquote>
+                                <figcaption class="mt-auto pt-5">
+                                    <div class="review-author flex items-center gap-2.5 pt-4 text-sm font-semibold">
+                                        <span class="review-avatar inline-grid size-9 shrink-0 place-items-center rounded-full text-base" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                        <span data-en="Customer name">Nombre del cliente</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Ejemplo sobre diagnóstico -->
+                            <figure class="review-card relative isolate flex min-h-66 flex-col rounded-[1.45rem] p-5 xl:p-6" data-review-reveal>
+                                <i class="review-quote-mark bi bi-quote pointer-events-none absolute top-3 right-3 text-6xl" aria-hidden="true"></i>
+                                <div class="review-rating relative z-10 flex gap-1 text-lg" role="img" aria-label="5 de 5 estrellas" data-en-label="5 out of 5 stars">
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                </div>
+                                <blockquote class="relative z-10 mt-5 text-base leading-relaxed text-white/86">
+                                    <p data-en="“I brought in my device because it would not turn on. They kept me updated and patiently explained each step.”">“Llevé mi equipo porque no encendía. Me mantuvieron al tanto del diagnóstico y me explicaron cada paso con paciencia.”</p>
+                                </blockquote>
+                                <figcaption class="mt-auto pt-5">
+                                    <div class="review-author flex items-center gap-2.5 pt-4 text-sm font-semibold">
+                                        <span class="review-avatar inline-grid size-9 shrink-0 place-items-center rounded-full text-base" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                        <span data-en="Customer name">Nombre del cliente</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Ejemplo sobre traspaso de datos -->
+                            <figure class="review-card relative isolate flex min-h-66 flex-col rounded-[1.45rem] p-5 xl:p-6" data-review-reveal>
+                                <i class="review-quote-mark bi bi-quote pointer-events-none absolute top-3 right-3 text-6xl" aria-hidden="true"></i>
+                                <div class="review-rating relative z-10 flex gap-1 text-lg" role="img" aria-label="5 de 5 estrellas" data-en-label="5 out of 5 stars">
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                </div>
+                                <blockquote class="relative z-10 mt-5 text-base leading-relaxed text-white/86">
+                                    <p data-en="“They helped move my photos and contacts to my new device. Everything was in place, and they answered all my questions.”">“Me ayudaron a pasar mis fotos y contactos al equipo nuevo. Todo quedó en orden y resolvieron las dudas que tenía.”</p>
+                                </blockquote>
+                                <figcaption class="mt-auto pt-5">
+                                    <div class="review-author flex items-center gap-2.5 pt-4 text-sm font-semibold">
+                                        <span class="review-avatar inline-grid size-9 shrink-0 place-items-center rounded-full text-base" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                        <span data-en="Customer name">Nombre del cliente</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+
+                            <!-- Ejemplo sobre revisión de batería -->
+                            <figure class="review-card relative isolate flex min-h-66 flex-col rounded-[1.45rem] p-5 xl:p-6" data-review-reveal>
+                                <i class="review-quote-mark bi bi-quote pointer-events-none absolute top-3 right-3 text-6xl" aria-hidden="true"></i>
+                                <div class="review-rating relative z-10 flex gap-1 text-lg" role="img" aria-label="5 de 5 estrellas" data-en-label="5 out of 5 stars">
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                </div>
+                                <blockquote class="relative z-10 mt-5 text-base leading-relaxed text-white/86">
+                                    <p data-en="“I went in for a battery check and got helpful advice. I appreciated the clear communication and attention to detail.”">“Fui por una revisión de la batería y me orientaron muy bien. Me gustó que hablaran claro y cuidaran los detalles.”</p>
+                                </blockquote>
+                                <figcaption class="mt-auto pt-5">
+                                    <div class="review-author flex items-center gap-2.5 pt-4 text-sm font-semibold">
+                                        <span class="review-avatar inline-grid size-9 shrink-0 place-items-center rounded-full text-base" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                        <span data-en="Customer name">Nombre del cliente</span>
+                                    </div>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preguntas frecuentes: respuestas de ejemplo y enlaces editables -->
+            <section id="preguntas-frecuentes" class="faq-section relative isolate py-14 sm:py-20 lg:py-24" aria-labelledby="titulo-faq" tabindex="-1">
+                <!-- Título del bloque de preguntas -->
+                <header class="mx-auto max-w-4xl px-4 text-center sm:px-8" data-faq-reveal>
+                    <h2 id="titulo-faq" class="faq-heading text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[1.03] font-semibold tracking-[-0.045em] text-balance" data-en="Frequently asked questions">Preguntas frecuentes</h2>
+                </header>
+
+                <!-- Acordeón accesible con una sola respuesta abierta a la vez -->
+                <div class="mx-auto mt-7 grid w-full max-w-4xl gap-2.5 px-4 sm:mt-10 sm:gap-3 sm:px-8">
+                    <!-- ¿Qué equipos reciben para reparación? -->
+                    <div class="faq-item" data-faq-reveal>
+                        <h3>
+                            <button id="pregunta-faq-1" class="faq-summary flex w-full text-left min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold sm:min-h-16 sm:px-6 sm:text-lg" type="button" aria-expanded="false" aria-controls="respuesta-faq-1">
+                                <span data-en="What devices do you repair?">¿Qué equipos reciben para reparación?</span>
+                                <span class="faq-toggle grid size-9 shrink-0 place-items-center rounded-full text-sm sm:size-10" aria-hidden="true">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <i class="bi bi-dash-lg"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="respuesta-faq-1" class="faq-panel" role="region" aria-labelledby="pregunta-faq-1" inert>
+                            <div class="faq-panel-clip">
+                                <div class="faq-answer px-4 pt-1 pb-5 text-base leading-relaxed sm:px-6 sm:pb-6">
+                                    <p class="max-w-[63ch]">
+                                        <span data-en="We check iPhones, consoles and other electronic devices. See our">Revisamos iPhone, consolas y otros equipos electrónicos. Puedes consultar nuestros</span>
+                                        <a class="faq-link" href="#servicios" data-en="repair services">servicios de reparación</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Qué incluye el diagnóstico? -->
+                    <div class="faq-item" data-faq-reveal>
+                        <h3>
+                            <button id="pregunta-faq-2" class="faq-summary flex w-full text-left min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold sm:min-h-16 sm:px-6 sm:text-lg" type="button" aria-expanded="false" aria-controls="respuesta-faq-2">
+                                <span data-en="What does a diagnosis include?">¿Qué incluye el diagnóstico?</span>
+                                <span class="faq-toggle grid size-9 shrink-0 place-items-center rounded-full text-sm sm:size-10" aria-hidden="true">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <i class="bi bi-dash-lg"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="respuesta-faq-2" class="faq-panel" role="region" aria-labelledby="pregunta-faq-2" inert>
+                            <div class="faq-panel-clip">
+                                <div class="faq-answer px-4 pt-1 pb-5 text-base leading-relaxed sm:px-6 sm:pb-6">
+                                    <p class="max-w-[63ch]">
+                                        <span data-en="We look into the issue, explain what we find and ask for your approval before any work. Learn about our">Revisamos la falla, te contamos qué encontramos y te pedimos autorización antes de intervenir. Conoce el</span>
+                                        <a class="faq-link" href="#servicios" data-en="diagnostics service">servicio de diagnóstico</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Cuánto tarda una reparación? -->
+                    <div class="faq-item" data-faq-reveal>
+                        <h3>
+                            <button id="pregunta-faq-3" class="faq-summary flex w-full text-left min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold sm:min-h-16 sm:px-6 sm:text-lg" type="button" aria-expanded="false" aria-controls="respuesta-faq-3">
+                                <span data-en="How long does a repair take?">¿Cuánto tarda una reparación?</span>
+                                <span class="faq-toggle grid size-9 shrink-0 place-items-center rounded-full text-sm sm:size-10" aria-hidden="true">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <i class="bi bi-dash-lg"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="respuesta-faq-3" class="faq-panel" role="region" aria-labelledby="pregunta-faq-3" inert>
+                            <div class="faq-panel-clip">
+                                <div class="faq-answer px-4 pt-1 pb-5 text-base leading-relaxed sm:px-6 sm:pb-6">
+                                    <p class="max-w-[63ch]">
+                                        <span data-en="It depends on the diagnosis and the work your device needs. To tell us what is wrong,">Depende del diagnóstico y del trabajo que necesite tu equipo. Para contarnos qué está fallando,</span>
+                                        <button class="faq-link cursor-pointer" type="button" data-contact="whatsapp" data-en="message us on WhatsApp">escríbenos por WhatsApp</button>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Puedo dar mi celular como parte de pago? -->
+                    <div class="faq-item" data-faq-reveal>
+                        <h3>
+                            <button id="pregunta-faq-4" class="faq-summary flex w-full text-left min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold sm:min-h-16 sm:px-6 sm:text-lg" type="button" aria-expanded="false" aria-controls="respuesta-faq-4">
+                                <span data-en="Can I trade in my phone?">¿Puedo dar mi celular como parte de pago?</span>
+                                <span class="faq-toggle grid size-9 shrink-0 place-items-center rounded-full text-sm sm:size-10" aria-hidden="true">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <i class="bi bi-dash-lg"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="respuesta-faq-4" class="faq-panel" role="region" aria-labelledby="pregunta-faq-4" inert>
+                            <div class="faq-panel-clip">
+                                <div class="faq-answer px-4 pt-1 pb-5 text-base leading-relaxed sm:px-6 sm:pb-6">
+                                    <p class="max-w-[63ch]">
+                                        <span data-en="Ask us about selling your device or trading it in toward a new one. Find out how to">Puedes consultar por la compra de tu equipo o por usarlo como parte del pago de uno nuevo. Revisa cómo</span>
+                                        <a class="faq-link" href="#compra-equipos" data-en="sell your device">vender tu equipo</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ¿Dónde están ubicados? -->
+                    <div class="faq-item" data-faq-reveal>
+                        <h3>
+                            <button id="pregunta-faq-5" class="faq-summary flex w-full text-left min-h-14 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-base font-semibold sm:min-h-16 sm:px-6 sm:text-lg" type="button" aria-expanded="false" aria-controls="respuesta-faq-5">
+                                <span data-en="Where are you located?">¿Dónde están ubicados?</span>
+                                <span class="faq-toggle grid size-9 shrink-0 place-items-center rounded-full text-sm sm:size-10" aria-hidden="true">
+                                    <i class="bi bi-plus-lg"></i>
+                                    <i class="bi bi-dash-lg"></i>
+                                </span>
+                            </button>
+                        </h3>
+                        <div id="respuesta-faq-5" class="faq-panel" role="region" aria-labelledby="pregunta-faq-5" inert>
+                            <div class="faq-panel-clip">
+                                <div class="faq-answer px-4 pt-1 pb-5 text-base leading-relaxed sm:px-6 sm:pb-6">
+                                    <p class="max-w-[63ch]">
+                                        <span data-en="We are in Pereira, Risaralda. You can">Estamos en Pereira, Risaralda. Puedes</span>
+                                        <a class="faq-link" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener" data-en="view the city on Google Maps">ver la ciudad en Google Maps</a>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contacto en portada: cuatro canales y mapa de Pereira -->
+            <section id="contacto" class="contact-section relative isolate py-14 text-white sm:py-20 lg:py-24" aria-labelledby="titulo-contacto">
+                <div class="mx-auto w-full max-w-370 px-4 sm:px-9 lg:px-14 xl:px-20">
+                    <!-- Encabezado de contacto -->
+                    <header class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-contact-reveal>
+                        <div>
+                            <p class="contact-eyebrow flex items-center gap-2.5 text-xs font-semibold tracking-[0.24em]" data-en="CONTACT">CONTACTO</p>
+                            <h2 id="titulo-contacto" class="contact-heading mt-3 text-[clamp(2.55rem,6.4vw,5.25rem)] leading-none font-semibold tracking-[-0.05em]" data-en="Let’s talk.">Hablemos.</h2>
+                        </div>
+                        <p class="max-w-[34ch] text-base leading-relaxed text-white/74 sm:text-lg" data-en="Call us, send us a message or find us in Pereira.">Llámanos, escríbenos o consulta nuestra ubicación en Pereira.</p>
+                    </header>
+
+                    <!-- Tarjetas en dos columnas; el mapa pasa debajo en móvil y tablet -->
+                    <div class="mt-7 grid items-stretch gap-4 sm:mt-9 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-5">
+                        <div class="contact-cards grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3.5">
+                            <!-- Teléfono fijo -->
+                            <article class="contact-card flex min-h-37 min-w-0 flex-col rounded-[1.35rem] p-3 sm:min-h-43 sm:rounded-[1.65rem] sm:p-5" data-contact-reveal>
+                                <span class="contact-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-11 sm:rounded-2xl sm:text-lg" aria-hidden="true">
+                                    <i class="bi bi-telephone"></i>
+                                </span>
+                                <h3 class="mt-2.5 text-base leading-tight font-semibold sm:text-xl"><span data-en="Landline">Teléfono fijo</span></h3>
+                                <p class="contact-detail mt-1 text-sm leading-snug wrap-anywhere sm:text-base" data-contact-value="phone" data-en="To be confirmed">Por confirmar</p>
+                                <button class="contact-action mt-auto inline-flex min-h-9 items-center gap-1.5 self-start pt-2 text-left text-sm font-semibold" type="button" data-contact="phone">
+                                    <span data-en="Call us">Llamar</span>
+                                    <i class="contact-arrow bi bi-arrow-up-right text-xs" aria-hidden="true"></i>
+                                </button>
+                            </article>
+
+                            <!-- WhatsApp -->
+                            <article class="contact-card contact-card-featured flex min-h-37 min-w-0 flex-col rounded-[1.35rem] p-3 sm:min-h-43 sm:rounded-[1.65rem] sm:p-5" data-contact-reveal>
+                                <span class="contact-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-11 sm:rounded-2xl sm:text-lg" aria-hidden="true">
+                                    <i class="bi bi-whatsapp"></i>
+                                </span>
+                                <h3 class="mt-2.5 text-base leading-tight font-semibold sm:text-xl" data-en="WhatsApp">WhatsApp</h3>
+                                <p class="contact-detail mt-1 text-sm leading-snug wrap-anywhere sm:text-base" data-contact-value="whatsapp" data-en="To be confirmed">Por confirmar</p>
+                                <button class="contact-action mt-auto inline-flex min-h-9 items-center gap-1.5 self-start pt-2 text-left text-sm font-semibold" type="button" data-contact="whatsapp">
+                                    <span data-en="Start a chat">Abrir chat</span>
+                                    <i class="contact-arrow bi bi-arrow-up-right text-xs" aria-hidden="true"></i>
+                                </button>
+                            </article>
+
+                            <!-- Correo -->
+                            <article class="contact-card flex min-h-37 min-w-0 flex-col rounded-[1.35rem] p-3 sm:min-h-43 sm:rounded-[1.65rem] sm:p-5" data-contact-reveal>
+                                <span class="contact-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-11 sm:rounded-2xl sm:text-lg" aria-hidden="true">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <h3 class="mt-2.5 text-base leading-tight font-semibold sm:text-xl"><span data-en="Email">Correo</span></h3>
+                                <p class="contact-detail mt-1 text-sm leading-snug wrap-anywhere sm:text-base" data-contact-value="email" data-en="To be confirmed">Por confirmar</p>
+                                <button class="contact-action mt-auto inline-flex min-h-9 items-center gap-1.5 self-start pt-2 text-left text-sm font-semibold" type="button" data-contact="email">
+                                    <span data-en="Send an email">Enviar correo</span>
+                                    <i class="contact-arrow bi bi-arrow-up-right text-xs" aria-hidden="true"></i>
+                                </button>
+                            </article>
+
+                            <!-- Visítanos -->
+                            <article class="contact-card flex min-h-37 min-w-0 flex-col rounded-[1.35rem] p-3 sm:min-h-43 sm:rounded-[1.65rem] sm:p-5" data-contact-reveal>
+                                <span class="contact-icon inline-grid size-9 place-items-center rounded-xl text-base sm:size-11 sm:rounded-2xl sm:text-lg" aria-hidden="true">
+                                    <i class="bi bi-geo-alt"></i>
+                                </span>
+                                <h3 class="mt-2.5 text-base leading-tight font-semibold sm:text-xl"><span data-en="Visit us">Visítanos</span></h3>
+                                <p class="contact-detail mt-1 text-sm leading-snug sm:text-base">Pereira, Risaralda</p>
+                                <a class="contact-action mt-auto inline-flex min-h-9 items-center gap-1.5 self-start pt-2 text-sm font-semibold" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener">
+                                    <span data-en="Get directions">Cómo llegar</span>
+                                    <i class="contact-arrow bi bi-arrow-up-right text-xs" aria-hidden="true"></i>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- Mapa interactivo con enlace de respaldo a Google Maps -->
+                        <figure class="contact-map flex min-w-0 flex-col rounded-[1.45rem] p-2 sm:rounded-[1.8rem] lg:order-first" data-contact-reveal>
+                            <div class="contact-map-viewport relative min-h-64 flex-1 overflow-hidden rounded-[1rem] sm:min-h-76 sm:rounded-[1.3rem] lg:min-h-0">
+                                <iframe class="absolute inset-0 block h-full w-full border-0" src="https://maps.google.com/maps?q=Pereira%2C%20Risaralda%2C%20Colombia&amp;z=13&amp;output=embed" title="Mapa de Pereira, Risaralda" data-en-title="Map of Pereira, Risaralda" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                            <figcaption class="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-2 pt-2 pb-1 text-sm sm:px-3 sm:text-base">
+                                <span class="inline-flex items-center gap-1.5 font-semibold">
+                                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                    Pereira, Risaralda
+                                </span>
+                                <a class="contact-map-link inline-flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold sm:text-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener">
+                                    <span data-en="Open in Maps">Abrir en Maps</span>
+                                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                </a>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página de NexoTech -->
+        <footer id="pie-de-pagina" class="site-footer text-white">
+            <div class="footer-shell">
+                <div class="footer-columns">
+                    <!-- Identidad de la tienda y conversación por WhatsApp -->
+                    <div id="nosotros" class="footer-brand min-w-0" tabindex="-1">
+                        <a class="inline-flex rounded" href="#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                            <img class="footer-logo" src="assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" />
+                        </a>
+                        <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
+                        <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
+                            <i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i>
+                            <span data-en="Let’s talk about your device">Hablemos de tu equipo</span>
+                            <i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Enlaces de computadores -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Computers">Computadores</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="#servicio-diagnostico" data-en="Diagnostics">Diagnóstico</a></li>
+                            <li><a class="footer-link" href="#producto-portatiles" data-en="MacBook and laptops">MacBook y portátiles</a></li>
+                            <li><a class="footer-link" href="#servicio-mantenimiento" data-en="Maintenance">Mantenimiento</a></li>
+                            <li><a class="footer-link" href="#servicio-mantenimiento" data-en="Backups">Copias de seguridad</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enlaces de celulares -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Phones">Celulares</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="#productos" data-en="iPhone and other phones">iPhone y otros celulares</a></li>
+                            <li><a class="footer-link" href="#servicio-iphone" data-en="Screens and batteries">Pantallas y baterías</a></li>
+                            <li><a class="footer-link" href="#servicio-iphone" data-en="Charging ports">Puertos de carga</a></li>
+                            <li><a class="footer-link" href="#servicio-placa" data-en="Microsoldering">Microsoldadura</a></li>
+                            <li><a class="footer-link" href="#compra-equipos" data-en="Sell your device">Vende tu equipo</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enlaces de explora -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Explore">Explora</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="#inicio" data-en="Home">Inicio</a></li>
+                            <li><a class="footer-link" href="#productos" data-en="Products">Productos</a></li>
+                            <li><a class="footer-link" href="#servicios" data-en="Services">Servicios</a></li>
+                            <li><a class="footer-link" href="antes-y-despues.html" data-en="Before and after">Antes y después</a></li>
+                            <li><a class="footer-link" href="nosotros.html" data-en="About us">Nosotros</a></li>
+                            <li><a class="footer-link" href="#resenas" data-en="Reviews">Reseñas</a></li>
+                            <li><a class="footer-link" href="#preguntas-frecuentes" data-en="Frequently asked questions">Preguntas frecuentes</a></li>
+                            <li><a class="footer-link" href="contacto.html" data-en="Contact">Contacto</a></li>
+                            <li><a class="footer-link" href="blog.html" data-en="Blog">Blog</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Canales de contacto y ubicación -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Get in touch">Hablemos</h2>
+                        <ul class="footer-list">
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="phone">
+                                    <i class="bi bi-telephone mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="Phone">Teléfono</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="whatsapp">
+                                    <i class="bi bi-whatsapp mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="WhatsApp">WhatsApp</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="email">
+                                    <i class="bi bi-envelope mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="Email">Correo</span>
+                                </button>
+                            </li>
+                            <li>
+                                <a class="footer-link inline-flex items-start gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener">
+                                    <i class="bi bi-geo-alt mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span>Pereira, Risaralda</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Redes sociales: pega la URL real de cada perfil en data-social-url -->
+                    <div class="footer-socials min-w-0">
+                        <h2 class="footer-heading" data-en="Follow us">Síguenos</h2>
+                        <ul class="footer-social-list">
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Instagram">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-instagram"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">Instagram</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Facebook">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-facebook"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">Facebook</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="TikTok">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-tiktok"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">TikTok</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Derechos y regreso al inicio -->
+                <div class="footer-bottom">
+                    <p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+                    <a class="footer-back inline-flex min-h-9 items-center gap-2" href="#inicio">
+                        <span data-en="Back to top">Volver al inicio</span>
+                        <span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- WhatsApp flotante con saludo automático y aviso de saludo pendiente -->
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden>
+            <!-- Mensaje del sitio, con cierre y acceso al WhatsApp de la tienda -->
+            <div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert>
+                <p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p>
+                <button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+                <button class="whatsapp-open-chat" type="button" data-contact="whatsapp">
+                    <span data-en="Open WhatsApp">Abrir WhatsApp</span>
+                    <i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span>
+            </button>
+            <span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span>
+        </div>
+
+        <!-- Avisos accesibles mientras se configuran los contactos y otros bloques -->
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite">
+            <p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p>
+        </div>
+
+        <!-- Script de navegación, animaciones e idioma -->
+        <script src="js/index.js" ></script>
+        <!-- Geometría, iluminación e interacción del visor 3D compartido con el blog. -->
+        <script src="js/blog-iphone-mesh.js" defer></script>
+        <script src="js/blog-iphone-studio.js" defer></script>
+        <script src="js/blog-iphone.js" defer></script>
+    </body>
+</html>

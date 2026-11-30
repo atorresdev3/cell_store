@@ -1,0 +1,457 @@
+/* Paleta clara y navegación de cristal sobre el fondo editorial */
+.about-page {
+    --about-ink: #101319;
+    --about-copy: #474f61;
+    --about-red: #b30715;
+    --about-stroke: rgb(71 79 97 / 17%);
+    background: #f8f7f6;
+    color: var(--about-ink);
+}
+
+.about-page .site-header[data-always-glass] {
+    color: #fff;
+}
+
+.about-page :is(.site-notice, .skip-link) {
+    color: #fff;
+}
+
+.about-page .site-header[data-always-glass] .site-bar {
+    background-color: rgb(16 19 25 / 92%);
+}
+
+.about-shell {
+    width: min(100% - clamp(2rem, 8vw, 8rem), 76rem);
+    margin-inline: auto;
+}
+
+/* Luz de estudio con una silueta asimétrica detrás del encabezado */
+.about-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(7.75rem, 15vh, 10.5rem) clamp(3.25rem, 7vw, 6.1rem);
+    background:
+        radial-gradient(ellipse at 87% 26%, rgb(179 7 21 / 12%), transparent 49%),
+        linear-gradient(153deg, #fff, #f6f1f1 62%, #f8f7f6);
+}
+
+.about-hero-art {
+    position: absolute;
+    z-index: -1;
+    inset: -23% -11% -40% 37%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 60% 52%, rgb(242 193 201 / 43%), transparent 58%);
+}
+
+.about-hero-art::before,
+.about-hero-art::after {
+    position: absolute;
+    border: 1px solid rgb(179 7 21 / 18%);
+    border-radius: 25% 75% 69% 31% / 27% 47% 53% 73%;
+    transform: rotate(-24deg);
+    content: "";
+}
+
+.about-hero-art::before {
+    inset: 14% 2% 13% 12%;
+    background: linear-gradient(143deg, rgb(255 255 255 / 53%), rgb(247 222 225 / 31%) 50%, rgb(255 255 255 / 61%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 93%), inset 0 0 65px rgb(255 255 255 / 39%);
+}
+
+.about-hero-art::after {
+    inset: 7% -5% 10% 8%;
+    background: repeating-linear-gradient(112deg, transparent 0 24px, rgb(179 7 21 / 7%) 24px 25px);
+    mask-image: linear-gradient(125deg, transparent 12%, #000 57%, transparent 94%);
+}
+
+.about-hero-layout {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+}
+
+.about-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.62rem;
+    color: var(--about-red);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+}
+
+.about-kicker::before {
+    width: 1.45rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.about-page h1,
+.about-page main h2 {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.052em;
+}
+
+.about-hero h1 {
+    margin-block-start: 0.65rem;
+    font-size: clamp(2.9rem, 8.25vw, 8rem);
+    line-height: 0.91;
+}
+
+.about-hero h1 span {
+    display: block;
+}
+
+.about-hero h1 span:last-child {
+    color: var(--about-red);
+}
+
+.about-hero-detail {
+    max-width: 33ch;
+    border-inline-start: 1px solid rgb(179 7 21 / 22%);
+    padding-inline-start: 0.85rem;
+}
+
+.about-hero-detail p {
+    color: #353d4d;
+    font-size: clamp(1rem, 1.6vw, 1.23rem);
+    line-height: 1.55;
+}
+
+/* Enlaces principales y foco sobre superficies claras */
+.about-link,
+.about-action {
+    display: inline-flex;
+    min-height: 2.7rem;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.about-link {
+    margin-block-start: 0.35rem;
+    color: var(--about-red);
+}
+
+.about-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+.about-page main a:focus-visible {
+    outline-color: var(--about-red);
+}
+
+/* Historia y equipo con fotos de esquinas desiguales */
+.about-story,
+.about-team {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.55rem, 4.5vw, 4.6rem);
+    padding-block: clamp(1.7rem, 5vw, 4.75rem);
+}
+
+.about-photo {
+    min-width: 0;
+    margin: 0;
+}
+
+.about-photo-frame {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow: hidden;
+    min-height: 220px;
+    aspect-ratio: 1.48;
+    place-items: center;
+    border: 1px solid var(--about-stroke);
+    border-radius: 1.5rem 1.5rem 4.8rem 1.5rem;
+    background: linear-gradient(160deg, #454a57, #151922 78%);
+    box-shadow: 0 13px 38px rgb(16 19 25 / 14%);
+}
+
+.about-photo-frame::before {
+    position: absolute;
+    z-index: -1;
+    inset: -35% 4% 1%;
+    border: 1px solid rgb(255 255 255 / 27%);
+    border-radius: 45% 55% 58% 42%;
+    background: radial-gradient(ellipse at 61% 59%, rgb(179 7 21 / 40%), transparent 58%);
+    transform: rotate(-22deg);
+    content: "";
+}
+
+.about-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    scale: 1.025;
+    transition: opacity 600ms ease, scale 750ms var(--glass-ease);
+}
+
+.about-picture[data-image-loaded] {
+    opacity: 1;
+    scale: 1;
+}
+
+.about-photo-placeholder {
+    display: grid;
+    width: clamp(4.5rem, 9vw, 7rem);
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 27%);
+    border-radius: 1.4rem;
+    background: rgb(255 255 255 / 9%);
+    color: #f5e9ec;
+    font-size: clamp(1.75rem, 4vw, 3.05rem);
+}
+
+.about-photo-placeholder[hidden] {
+    display: none;
+}
+
+.about-photo figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    margin-block-start: 0.65rem;
+    color: var(--about-copy);
+    font-size: 0.9rem;
+}
+
+.about-photo figcaption i {
+    color: var(--about-red);
+}
+
+.about-page main h2 {
+    font-size: clamp(1.85rem, 4.05vw, 4rem);
+    line-height: 1.02;
+}
+
+.about-story-copy > p,
+.about-team-copy > p:not(.about-kicker) {
+    max-width: 51ch;
+    margin-block-start: 0.75rem;
+    color: var(--about-copy);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.6;
+}
+
+/* Contadores con cifras tabulares para mantener el ancho al animarse */
+.about-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.35rem, 1.1vw, 0.8rem);
+    margin-block-start: 1.2rem;
+}
+
+.about-metric {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    border: 1px solid var(--about-stroke);
+    border-radius: clamp(0.8rem, 2vw, 1.2rem);
+    background: linear-gradient(145deg, #fff, #f7f1f1);
+    padding: clamp(0.45rem, 1.2vw, 0.88rem);
+    box-shadow: inset 0 1px 0 #fff, 0 5px 18px rgb(16 19 25 / 5%);
+}
+
+.about-metric > i {
+    color: var(--about-red);
+}
+
+.about-metric dt {
+    order: 2;
+    color: #353d4b;
+    font-size: clamp(0.73rem, 1vw, 0.95rem);
+    font-weight: 650;
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+}
+
+.about-metric dd {
+    display: grid;
+    gap: 0.12rem;
+    margin: 0;
+}
+
+.about-metric dd > span {
+    color: var(--about-red);
+    font-size: clamp(1.4rem, 3.4vw, 2.7rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.about-metric small {
+    color: var(--about-copy);
+    font-size: 0.68rem;
+    line-height: 1.22;
+}
+
+/* Tres tarjetas de cristal sobre un fondo de luz difusa */
+.about-values {
+    border-block: 1px solid rgb(71 79 97 / 10%);
+    background:
+        radial-gradient(ellipse at 92% 4%, rgb(179 7 21 / 9%), transparent 55%),
+        linear-gradient(145deg, #f4f5f7, #fff 72%);
+    padding-block: clamp(2.25rem, 6.25vw, 5.35rem);
+}
+
+.about-values h2,
+.about-team h2 {
+    margin-block-start: 0.55rem;
+}
+
+.about-values-grid {
+    display: grid;
+    gap: 0.8rem;
+    margin-block-start: clamp(1rem, 3vw, 2rem);
+}
+
+.about-value {
+    border: 1px solid var(--about-stroke);
+    border-radius: 1.55rem;
+    background: linear-gradient(148deg, #fff, rgb(255 255 255 / 56%));
+    box-shadow: inset 0 1px 0 #fff, 0 11px 28px rgb(16 19 25 / 7%);
+    backdrop-filter: blur(18px);
+    padding: clamp(1rem, 2.25vw, 1.75rem);
+    transition: transform 260ms var(--glass-ease), border-color 230ms ease, box-shadow 260ms ease;
+}
+
+.about-value-icon {
+    display: grid;
+    width: 2.55rem;
+    height: 2.55rem;
+    place-items: center;
+    border: 1px solid rgb(179 7 21 / 16%);
+    border-radius: 0.8rem;
+    background: #fff4f4;
+    color: var(--about-red);
+    font-size: 1.2rem;
+}
+
+.about-value h3 {
+    margin-block-start: 0.62rem;
+    font-size: clamp(1.13rem, 1.9vw, 1.45rem);
+    font-weight: 700;
+}
+
+.about-value p {
+    margin-block-start: 0.28rem;
+    color: var(--about-copy);
+}
+
+.about-value ul {
+    display: grid;
+    gap: 0.34rem;
+    border-top: 1px solid var(--about-stroke);
+    margin-block-start: 0.65rem;
+    padding-block-start: 0.65rem;
+    font-size: 0.91rem;
+}
+
+.about-value li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: baseline;
+    font-weight: 600;
+}
+
+.about-value li i {
+    color: var(--about-red);
+}
+
+@media (hover: hover) {
+    .about-value:hover {
+        border-color: rgb(179 7 21 / 32%);
+        box-shadow: inset 0 1px 0 #fff, 0 17px 34px rgb(16 19 25 / 11%);
+        transform: translateY(-4px);
+    }
+}
+
+/* Cierre con fotografía del equipo y acceso al formulario */
+.about-team {
+    padding-block-end: clamp(2.5rem, 7vw, 6.15rem);
+}
+
+.about-photo-team .about-photo-frame {
+    border-radius: 4.5rem 1.55rem 1.55rem;
+    background: linear-gradient(148deg, #eee4e6, #dbdfe5);
+}
+
+.about-photo-team .about-photo-frame::before {
+    border-color: rgb(179 7 21 / 19%);
+    background: radial-gradient(ellipse at 60% 59%, rgb(179 7 21 / 15%), transparent 58%);
+}
+
+.about-photo-team .about-photo-placeholder {
+    border-color: rgb(179 7 21 / 17%);
+    background: rgb(255 255 255 / 49%);
+    color: var(--about-red);
+}
+
+.about-action {
+    border: 1px solid #b30715;
+    border-radius: 999px;
+    margin-block-start: 1.2rem;
+    padding: 0.5rem 0.95rem;
+    background: var(--about-red);
+    color: #fff;
+    transition: background-color 220ms ease, transform 240ms var(--glass-ease);
+}
+
+.about-action:hover {
+    background: #8e0610;
+    transform: translateY(-2px);
+}
+
+@media (width >= 48rem) {
+    /* Tres valores en paralelo a partir de tablet */
+    .about-values-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (width >= 64rem) {
+    /* Alterna imagen y texto en composiciones de distinto ancho */
+    .about-hero-layout {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .about-hero-detail {
+        margin-block-end: 0.45rem;
+        padding-inline-start: 1.18rem;
+    }
+
+    .about-story {
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    }
+
+    .about-team {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada suave de la presentación, las fotos y las tarjetas */
+    .about-hero-layout,
+    .about-page [data-about-reveal][data-entered] {
+        animation: about-arrival 530ms var(--glass-ease) backwards;
+    }
+
+    @keyframes about-arrival {
+        from { opacity: 0.55; translate: 0 0.8rem; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}

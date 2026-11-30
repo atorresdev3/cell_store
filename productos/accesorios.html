@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="../dist/output.css" />
+        <link rel="stylesheet" href="../css/styles.css" />
+        <link rel="stylesheet" href="productos.css" />
+        <link rel="stylesheet" href="productos-fondo.css" />
+        <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <title data-en="NexoTech | Accessories">NexoTech | Accesorios</title>
+    </head>
+    <body lang="es" class="store-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
+        <!-- Acceso directo y progreso global de lectura -->
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+        <!-- Menú principal compartido con las páginas de la tienda -->
+        <header id="barra-superior" class="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6 xl:px-10">
+            <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
+                <a href="../index.html#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                    <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="../assets/img/logo/logo.png" alt="NexoTech" data-optional-image hidden />
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true"><i class="bi bi-phone text-lg" aria-hidden="true"></i><span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span></span>
+                </a>
+                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#inicio" data-en="Home">Inicio</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#productos" data-en="Products">Productos</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#servicios" data-en="Services">Servicios</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../antes-y-despues.html" data-en="Before and after">Antes y después</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../nosotros.html" data-en="About us">Nosotros</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#resenas" data-en="Reviews">Reseñas</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#preguntas-frecuentes" data-en="FAQ">Preguntas Frecuentes</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../contacto.html" data-en="Contact">Contacto</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../blog.html" data-en="Blog">Blog</a>
+                </nav>
+                <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish"><i class="bi bi-translate" aria-hidden="true"></i><span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span></button>
+                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal"><i class="bi bi-list text-2xl" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Catálogo de demostración con fichas visibles y buscador de modelos -->
+        <main id="contenido" class="catalog-page" tabindex="-1">
+            <section id="categoria-producto" class="catalog-shell mx-auto" aria-labelledby="titulo-categoria"
+                data-capacity-label="Tipo" data-capacity-label-en="Type" data-feature-label="Compatibilidad" data-feature-label-en="Compatibility">
+                <!-- Presentación de la categoría -->
+                <header class="catalog-intro">
+                    <h1 id="titulo-categoria" data-en="Accessories">Accesorios</h1>
+                    <p data-en="Compare models, conditions and options before asking about availability.">Compara modelos, estados y opciones antes de preguntar por disponibilidad.</p>
+                </header>
+
+                <!-- Navegación de categorías y búsqueda dentro de la página -->
+                <div class="catalog-toolbar">
+                    <div class="catalog-toolbar__top flex flex-wrap items-center">
+                        <label class="catalog-search">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <span class="sr-only" data-en="Search this category">Buscar en esta categoría</span>
+                            <input id="catalog-search" type="search" placeholder="Busca modelo o color" data-en-placeholder="Search model or color" autocomplete="off" aria-controls="catalog-grid" />
+                        </label>
+                        <p class="catalog-results" id="catalog-results" role="status" data-en="12 products">12 productos</p>
+                    </div>
+                    <nav class="catalog-chips flex items-center overflow-x-auto" aria-label="Categorías del catálogo" data-en-label="Catalog categories">
+                            <a class="catalog-chip shrink-0 rounded-full" href="iphone.html" data-en="iPhone">iPhone</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="apple-watch-wearables.html" data-en="Apple Watch and wearables">Apple Watch y wearables</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="audio.html" data-en="Audio">Audio</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="otros-celulares.html" data-en="Other phones">Otros celulares</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="accesorios.html" aria-current="page" data-en="Accessories">Accesorios</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="consolas.html" data-en="Consoles">Consolas</a>
+                    </nav>
+                </div>
+
+                <!-- Fichas de la categoría. Cada botón abre el detalle de su producto. -->
+                <div class="catalog-grid grid grid-cols-2 lg:grid-cols-4" id="catalog-grid">
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="89000"
+                        data-capacity="Adaptador" data-capacity-en="Power adapter" data-color="Blanco" data-color-en="White"
+                        data-feature="Dispositivos USB-C" data-feature-en="USB-C devices">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="USB-C charger">Cargador USB-C</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="A20 · 20 W">A20 · 20 W</span></p>
+                            <p class="catalog-card__price"><span data-en="$89,000">$89.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Cargador%20USB-C%20(A20%20%C2%B7%2020%20W%2C%20Adaptador%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="119000"
+                        data-capacity="Adaptador" data-capacity-en="Power adapter" data-color="Blanco" data-color-en="White"
+                        data-feature="Dispositivos USB-C" data-feature-en="USB-C devices">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Dual USB-C charger">Cargador doble USB-C</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="D35 · 35 W">D35 · 35 W</span></p>
+                            <p class="catalog-card__price"><span data-en="$119,000">$119.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Cargador%20doble%20USB-C%20(D35%20%C2%B7%2035%20W%2C%20Adaptador%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="159000"
+                        data-capacity="Adaptador" data-capacity-en="Power adapter" data-color="Negro" data-color-en="Black"
+                        data-feature="Dispositivos USB-C" data-feature-en="USB-C devices">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Compact GaN charger">Cargador compacto GaN</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="G65 · 65 W">G65 · 65 W</span></p>
+                            <p class="catalog-card__price"><span data-en="$159,000">$159.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Cargador%20compacto%20GaN%20(G65%20%C2%B7%2065%20W%2C%20Adaptador%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="39000"
+                        data-capacity="Cable de carga" data-capacity-en="Charging cable" data-color="Blanco" data-color-en="White"
+                        data-feature="USB-C a USB-C" data-feature-en="USB-C to USB-C">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Braided USB-C cable">Cable USB-C trenzado</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="C100 · 1 m">C100 · 1 m</span></p>
+                            <p class="catalog-card__price"><span data-en="$39,000">$39.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Cable%20USB-C%20trenzado%20(C100%20%C2%B7%201%20m%2C%20Cable%20de%20carga%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="49000"
+                        data-capacity="Cable de carga" data-capacity-en="Charging cable" data-color="Blanco" data-color-en="White"
+                        data-feature="Equipos con Lightning" data-feature-en="Lightning devices">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="USB-C to Lightning cable">Cable USB-C a Lightning</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="L100 · 1 m">L100 · 1 m</span></p>
+                            <p class="catalog-card__price"><span data-en="$49,000">$49.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Cable%20USB-C%20a%20Lightning%20(L100%20%C2%B7%201%20m%2C%20Cable%20de%20carga%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="59000"
+                        data-capacity="Funda" data-capacity-en="Case" data-color="Transparente" data-color-en="Clear"
+                        data-feature="iPhone 16" data-feature-en="iPhone 16">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Clear case">Funda transparente</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Series Clear · 16">Serie Clear · 16</span></p>
+                            <p class="catalog-card__price"><span data-en="$59,000">$59.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Funda%20transparente%20(Serie%20Clear%20%C2%B7%2016%2C%20Funda%2C%20Transparente)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="69000"
+                        data-capacity="Funda" data-capacity-en="Case" data-color="Negro" data-color-en="Black"
+                        data-feature="iPhone 15 Pro" data-feature-en="iPhone 15 Pro">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Silicone case">Funda de silicona</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Series Soft · 15 Pro">Serie Soft · 15 Pro</span></p>
+                            <p class="catalog-card__price"><span data-en="$69,000">$69.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Funda%20de%20silicona%20(Serie%20Soft%20%C2%B7%2015%20Pro%2C%20Funda%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="39000"
+                        data-capacity="Protector" data-capacity-en="Screen protector" data-color="Transparente" data-color-en="Clear"
+                        data-feature="iPhone 16 Pro" data-feature-en="iPhone 16 Pro">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Tempered glass">Vidrio templado</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Series Glass · 16 Pro">Serie Glass · 16 Pro</span></p>
+                            <p class="catalog-card__price"><span data-en="$39,000">$39.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Vidrio%20templado%20(Serie%20Glass%20%C2%B7%2016%20Pro%2C%20Protector%2C%20Transparente)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="79000"
+                        data-capacity="Soporte de escritorio" data-capacity-en="Desk stand" data-color="Grafito" data-color-en="Graphite"
+                        data-feature="Fundas magnéticas compatibles" data-feature-en="Compatible magnetic cases">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Magnetic stand">Soporte magnético</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Series Desk · M1">Serie Desk · M1</span></p>
+                            <p class="catalog-card__price"><span data-en="$79,000">$79.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Soporte%20magn%C3%A9tico%20(Serie%20Desk%20%C2%B7%20M1%2C%20Soporte%20de%20escritorio%2C%20Grafito)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="129000"
+                        data-capacity="Batería externa" data-capacity-en="Portable battery" data-color="Negro" data-color-en="Black"
+                        data-feature="Dispositivos USB-C" data-feature-en="USB-C devices">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Power bank">Batería portátil</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="PB10 · 10.000 mAh">PB10 · 10.000 mAh</span></p>
+                            <p class="catalog-card__price"><span data-en="$129,000">$129.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Bater%C3%ADa%20port%C3%A1til%20(PB10%20%C2%B7%2010.000%20mAh%2C%20Bater%C3%ADa%20externa%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="149000"
+                        data-capacity="Adaptador multipuerto" data-capacity-en="Multiport adapter" data-color="Gris" data-color-en="Gray"
+                        data-feature="Portátiles con USB-C" data-feature-en="Laptops with USB-C">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="USB-C hub">Hub USB-C</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="H06 · 6 ports">H06 · 6 puertos</span></p>
+                            <p class="catalog-card__price"><span data-en="$149,000">$149.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Hub%20USB-C%20(H06%20%C2%B7%206%20puertos%2C%20Adaptador%20multipuerto%2C%20Gris)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="49000"
+                        data-capacity="Correa" data-capacity-en="Watch band" data-color="Rojo" data-color-en="Red"
+                        data-feature="Apple Watch de 44 mm" data-feature-en="44 mm Apple Watch">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/accesorios/accesorios.png" alt="Imagen de referencia de Accesorios" data-en-alt="Reference image for Accessories" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Sport band">Correa deportiva</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Series Sport · 44 mm">Serie Sport · 44 mm</span></p>
+                            <p class="catalog-card__price"><span data-en="$49,000">$49.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Correa%20deportiva%20(Serie%20Sport%20%C2%B7%2044%20mm%2C%20Correa%2C%20Rojo)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <p class="catalog-empty" hidden data-en="No products match your search. Try a model or a color.">No encontramos productos. Prueba con otro modelo o color.</p>
+                <p class="catalog-demo" data-en="Demo catalog. Images, prices and specifications are for illustration.">Catálogo demo. Imágenes, precios y especificaciones de referencia.</p>
+            </section>
+        </main>
+
+        <!-- Footer compartido y WhatsApp flotante -->
+        <footer id="pie-de-pagina" class="site-footer text-white"><div class="footer-shell"><div class="footer-columns"><div class="footer-brand min-w-0"><a class="inline-flex rounded" href="../index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home"><img class="footer-logo" src="../assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" /></a><p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p><button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp"><i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i><span data-en="Let’s talk about your device">Hablemos de tu equipo</span><i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i></button></div><div><h2 class="footer-heading" data-en="Computers">Computadores</h2><ul class="footer-list"><li><a class="footer-link" href="../index.html#servicios" data-en="Diagnostics">Diagnóstico</a></li><li><a class="footer-link" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a></li><li><a class="footer-link" href="../index.html#servicios" data-en="Maintenance">Mantenimiento</a></li></ul></div><div><h2 class="footer-heading" data-en="Phones">Celulares</h2><ul class="footer-list"><li><a class="footer-link" href="iphone.html" data-en="iPhone">iPhone</a></li><li><a class="footer-link" href="otros-celulares.html" data-en="Other phones">Otros celulares</a></li><li><a class="footer-link" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a></li></ul></div><div><h2 class="footer-heading" data-en="Explore">Explora</h2><ul class="footer-list"><li><a class="footer-link" href="../index.html#inicio" data-en="Home">Inicio</a></li><li><a class="footer-link" href="../index.html#servicios" data-en="Services">Servicios</a></li><li><a class="footer-link" href="../nosotros.html" data-en="About us">Nosotros</a></li><li><a class="footer-link" href="../contacto.html" data-en="Contact">Contacto</a></li>
+                            <li><a class="footer-link" href="../blog.html" data-en="Blog">Blog</a></li>
+                        </ul></div><div><h2 class="footer-heading" data-en="Get in touch">Hablemos</h2><ul class="footer-list"><li><button class="footer-link" type="button" data-contact="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button></li><li><button class="footer-link" type="button" data-contact="email"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</button></li><li><span class="footer-link"><i class="bi bi-geo-alt" aria-hidden="true"></i> Pereira, Risaralda</span></li></ul></div></div><div class="footer-bottom"><p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p><a class="footer-back inline-flex min-h-9 items-center gap-2" href="#contenido"><span data-en="Back to top">Volver al inicio</span><span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span></a></div></div></footer>
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden><div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert><p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p><button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting"><i class="bi bi-x-lg" aria-hidden="true"></i></button><button class="whatsapp-open-chat" type="button" data-contact="whatsapp"><span data-en="Open WhatsApp">Abrir WhatsApp</span><i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i></button></div><button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help"><i class="bi bi-whatsapp" aria-hidden="true"></i><span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span></button><span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span></div>
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite"><p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p></div>
+        <script src="../js/index.js"></script>
+        <script src="productos.js"></script>
+        <!-- Fondo decorativo compartido del catálogo -->
+        <script src="productos-fondo.js" defer></script>
+    </body>
+</html>

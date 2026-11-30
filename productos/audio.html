@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="../dist/output.css" />
+        <link rel="stylesheet" href="../css/styles.css" />
+        <link rel="stylesheet" href="productos.css" />
+        <link rel="stylesheet" href="productos-fondo.css" />
+        <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <title data-en="NexoTech | Audio">NexoTech | Audio</title>
+    </head>
+    <body lang="es" class="store-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
+        <!-- Acceso directo y progreso global de lectura -->
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+        <!-- Menú principal compartido con las páginas de la tienda -->
+        <header id="barra-superior" class="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6 xl:px-10">
+            <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
+                <a href="../index.html#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                    <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="../assets/img/logo/logo.png" alt="NexoTech" data-optional-image hidden />
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true"><i class="bi bi-phone text-lg" aria-hidden="true"></i><span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span></span>
+                </a>
+                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#inicio" data-en="Home">Inicio</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="#productos" data-en="Products">Productos</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#servicios" data-en="Services">Servicios</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../antes-y-despues.html" data-en="Before and after">Antes y después</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../nosotros.html" data-en="About us">Nosotros</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#resenas" data-en="Reviews">Reseñas</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../index.html#preguntas-frecuentes" data-en="FAQ">Preguntas Frecuentes</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../contacto.html" data-en="Contact">Contacto</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="../blog.html" data-en="Blog">Blog</a>
+                </nav>
+                <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish"><i class="bi bi-translate" aria-hidden="true"></i><span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span></button>
+                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal"><i class="bi bi-list text-2xl" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Catálogo de demostración con fichas visibles y buscador de modelos -->
+        <main id="contenido" class="catalog-page" tabindex="-1">
+            <section id="categoria-producto" class="catalog-shell mx-auto" aria-labelledby="titulo-categoria"
+                data-capacity-label="Formato" data-capacity-label-en="Form factor" data-feature-label="Conectividad" data-feature-label-en="Connectivity">
+                <!-- Presentación de la categoría -->
+                <header class="catalog-intro">
+                    <h1 id="titulo-categoria" data-en="Audio">Audio</h1>
+                    <p data-en="AirPods, headphones and speakers for different ways to listen.">AirPods, audífonos y parlantes para distintas formas de escuchar.</p>
+                </header>
+
+                <!-- Navegación de categorías y búsqueda dentro de la página -->
+                <div class="catalog-toolbar">
+                    <div class="catalog-toolbar__top flex flex-wrap items-center">
+                        <label class="catalog-search">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <span class="sr-only" data-en="Search this category">Buscar en esta categoría</span>
+                            <input id="catalog-search" type="search" placeholder="Busca modelo o color" data-en-placeholder="Search model or color" autocomplete="off" aria-controls="catalog-grid" />
+                        </label>
+                        <p class="catalog-results" id="catalog-results" role="status" data-en="12 products">12 productos</p>
+                    </div>
+                    <nav class="catalog-chips flex items-center overflow-x-auto" aria-label="Categorías del catálogo" data-en-label="Catalog categories">
+                            <a class="catalog-chip shrink-0 rounded-full" href="iphone.html" data-en="iPhone">iPhone</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="apple-watch-wearables.html" data-en="Apple Watch and wearables">Apple Watch y wearables</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="audio.html" aria-current="page" data-en="Audio">Audio</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="otros-celulares.html" data-en="Other phones">Otros celulares</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="accesorios.html" data-en="Accessories">Accesorios</a>
+                            <a class="catalog-chip shrink-0 rounded-full" href="consolas.html" data-en="Consoles">Consolas</a>
+                    </nav>
+                </div>
+
+                <!-- Fichas de la categoría. Cada botón abre el detalle de su producto. -->
+                <div class="catalog-grid grid grid-cols-2 lg:grid-cols-4" id="catalog-grid">
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="999000"
+                        data-capacity="Intraurales" data-capacity-en="In-ear" data-color="Blanco" data-color-en="White"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="AirPods Pro">AirPods Pro</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Pro · Gen 2">Pro · 2.ª generación</span></p>
+                            <p class="catalog-card__price"><span data-en="$999,000">$999.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20AirPods%20Pro%20(Pro%20%C2%B7%202.%C2%AA%20generaci%C3%B3n%2C%20Intraurales%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="849000"
+                        data-capacity="Abiertos" data-capacity-en="Open-fit" data-color="Blanco" data-color-en="White"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="AirPods 4">AirPods 4</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Gen 4 · ANC">4.ª generación · ANC</span></p>
+                            <p class="catalog-card__price"><span data-en="$849,000">$849.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20AirPods%204%20(4.%C2%AA%20generaci%C3%B3n%20%C2%B7%20ANC%2C%20Abiertos%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="679000"
+                        data-capacity="Abiertos" data-capacity-en="Open-fit" data-color="Blanco" data-color-en="White"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="AirPods 4">AirPods 4</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Gen 4">4.ª generación</span></p>
+                            <p class="catalog-card__price"><span data-en="$679,000">$679.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20AirPods%204%20(4.%C2%AA%20generaci%C3%B3n%2C%20Abiertos%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="499000"
+                        data-capacity="Abiertos" data-capacity-en="Open-fit" data-color="Blanco" data-color-en="White"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="AirPods 3">AirPods 3</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Gen 3">3.ª generación</span></p>
+                            <p class="catalog-card__price"><span data-en="$499,000">$499.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20AirPods%203%20(3.%C2%AA%20generaci%C3%B3n%2C%20Abiertos%2C%20Blanco)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="2499000"
+                        data-capacity="Diadema" data-capacity-en="Over-ear" data-color="Medianoche" data-color-en="Midnight"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="AirPods Max">AirPods Max</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Max · USB-C">Max · USB-C</span></p>
+                            <p class="catalog-card__price"><span data-en="$2,499,000">$2.499.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20AirPods%20Max%20(Max%20%C2%B7%20USB-C%2C%20Diadema%2C%20Medianoche)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="1499000"
+                        data-capacity="Diadema" data-capacity-en="Over-ear" data-color="Negro" data-color-en="Black"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Sony WH-1000XM5">Sony WH-1000XM5</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Sony · XM5">Sony · XM5</span></p>
+                            <p class="catalog-card__price"><span data-en="$1,499,000">$1.499.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Sony%20WH-1000XM5%20(Sony%20%C2%B7%20XM5%2C%20Diadema%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="899000"
+                        data-capacity="Intraurales" data-capacity-en="In-ear" data-color="Negro" data-color-en="Black"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Sony WF-1000XM5">Sony WF-1000XM5</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Sony · XM5">Sony · XM5</span></p>
+                            <p class="catalog-card__price"><span data-en="$899,000">$899.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Sony%20WF-1000XM5%20(Sony%20%C2%B7%20XM5%2C%20Intraurales%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="449000"
+                        data-capacity="Diadema" data-capacity-en="Over-ear" data-color="Azul" data-color-en="Blue"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="JBL Tune 770NC">JBL Tune 770NC</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="JBL · 770NC">JBL · 770NC</span></p>
+                            <p class="catalog-card__price"><span data-en="$449,000">$449.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20JBL%20Tune%20770NC%20(JBL%20%C2%B7%20770NC%2C%20Diadema%2C%20Azul)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="499000"
+                        data-capacity="Parlante portátil" data-capacity-en="Portable speaker" data-color="Negro" data-color-en="Black"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="JBL Flip 6">JBL Flip 6</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="JBL · Flip 6">JBL · Flip 6</span></p>
+                            <p class="catalog-card__price"><span data-en="$499,000">$499.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20JBL%20Flip%206%20(JBL%20%C2%B7%20Flip%206%2C%20Parlante%20port%C3%A1til%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="n" data-amount="599000"
+                        data-capacity="Abiertos" data-capacity-en="Open-fit" data-color="Plata" data-color-en="Silver"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Galaxy Buds3">Galaxy Buds3</button></h2>
+                            <p class="catalog-card__condition" data-en="New">Nuevo</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Samsung · Buds3">Samsung · Buds3</span></p>
+                            <p class="catalog-card__price"><span data-en="$599,000">$599.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Galaxy%20Buds3%20(Samsung%20%C2%B7%20Buds3%2C%20Abiertos%2C%20Plata)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="999000"
+                        data-capacity="Diadema" data-capacity-en="Over-ear" data-color="Negro" data-color-en="Black"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Beats Studio Pro">Beats Studio Pro</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Beats · Studio Pro">Beats · Studio Pro</span></p>
+                            <p class="catalog-card__price"><span data-en="$999,000">$999.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Beats%20Studio%20Pro%20(Beats%20%C2%B7%20Studio%20Pro%2C%20Diadema%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                    <article class="catalog-card flex min-w-0 flex-col" data-catalog-card data-condition="e" data-amount="699000"
+                        data-capacity="Intraurales" data-capacity-en="In-ear" data-color="Negro" data-color-en="Black"
+                        data-feature="Bluetooth" data-feature-en="Bluetooth">
+                        <div class="catalog-card__photo grid place-items-center">
+                            <img src="imagenes/audio/audio.png" alt="Imagen de referencia de Audio" data-en-alt="Reference image for Audio" width="640" height="640" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="catalog-card__body flex grow flex-col">
+                            <h2 class="catalog-card__title"><button type="button" class="catalog-card__open" aria-haspopup="dialog" aria-controls="catalog-detail" data-en="Beats Fit Pro">Beats Fit Pro</button></h2>
+                            <p class="catalog-card__condition" data-en="Display unit">De exhibición</p>
+                            <p class="catalog-card__model"><span data-en="Model">Modelo</span> <span class="catalog-card__model-value" data-en="Beats · Fit Pro">Beats · Fit Pro</span></p>
+                            <p class="catalog-card__price"><span data-en="$699,000">$699.000</span> <small>COP</small></p>
+                            <a class="catalog-ask catalog-card__ask inline-flex items-center justify-center rounded-full" href="https://wa.me/573136647878?text=Hola%2C%20vi%20Beats%20Fit%20Pro%20(Beats%20%C2%B7%20Fit%20Pro%2C%20Intraurales%2C%20Negro)%20en%20el%20cat%C3%A1logo%20de%20NexoTech.%20%C2%BFMe%20confirmas%20si%20est%C3%A1%20disponible%3F" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Ask">Preguntar</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+                <p class="catalog-empty" hidden data-en="No products match your search. Try a model or a color.">No encontramos productos. Prueba con otro modelo o color.</p>
+                <p class="catalog-demo" data-en="Demo catalog. Images, prices and specifications are for illustration.">Catálogo demo. Imágenes, precios y especificaciones de referencia.</p>
+            </section>
+        </main>
+
+        <!-- Footer compartido y WhatsApp flotante -->
+        <footer id="pie-de-pagina" class="site-footer text-white"><div class="footer-shell"><div class="footer-columns"><div class="footer-brand min-w-0"><a class="inline-flex rounded" href="../index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home"><img class="footer-logo" src="../assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" /></a><p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p><button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp"><i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i><span data-en="Let’s talk about your device">Hablemos de tu equipo</span><i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i></button></div><div><h2 class="footer-heading" data-en="Computers">Computadores</h2><ul class="footer-list"><li><a class="footer-link" href="../index.html#servicios" data-en="Diagnostics">Diagnóstico</a></li><li><a class="footer-link" href="macbook-portatiles.html" data-en="MacBook and laptops">MacBook y portátiles</a></li><li><a class="footer-link" href="../index.html#servicios" data-en="Maintenance">Mantenimiento</a></li></ul></div><div><h2 class="footer-heading" data-en="Phones">Celulares</h2><ul class="footer-list"><li><a class="footer-link" href="iphone.html" data-en="iPhone">iPhone</a></li><li><a class="footer-link" href="otros-celulares.html" data-en="Other phones">Otros celulares</a></li><li><a class="footer-link" href="ipad-tablets.html" data-en="iPad and tablets">iPad y tablets</a></li></ul></div><div><h2 class="footer-heading" data-en="Explore">Explora</h2><ul class="footer-list"><li><a class="footer-link" href="../index.html#inicio" data-en="Home">Inicio</a></li><li><a class="footer-link" href="../index.html#servicios" data-en="Services">Servicios</a></li><li><a class="footer-link" href="../nosotros.html" data-en="About us">Nosotros</a></li><li><a class="footer-link" href="../contacto.html" data-en="Contact">Contacto</a></li>
+                            <li><a class="footer-link" href="../blog.html" data-en="Blog">Blog</a></li>
+                        </ul></div><div><h2 class="footer-heading" data-en="Get in touch">Hablemos</h2><ul class="footer-list"><li><button class="footer-link" type="button" data-contact="whatsapp"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button></li><li><button class="footer-link" type="button" data-contact="email"><i class="bi bi-envelope" aria-hidden="true"></i> Correo</button></li><li><span class="footer-link"><i class="bi bi-geo-alt" aria-hidden="true"></i> Pereira, Risaralda</span></li></ul></div></div><div class="footer-bottom"><p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p><a class="footer-back inline-flex min-h-9 items-center gap-2" href="#contenido"><span data-en="Back to top">Volver al inicio</span><span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span></a></div></div></footer>
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden><div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert><p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p><button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting"><i class="bi bi-x-lg" aria-hidden="true"></i></button><button class="whatsapp-open-chat" type="button" data-contact="whatsapp"><span data-en="Open WhatsApp">Abrir WhatsApp</span><i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i></button></div><button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help"><i class="bi bi-whatsapp" aria-hidden="true"></i><span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span></button><span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span></div>
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite"><p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p></div>
+        <script src="../js/index.js"></script>
+        <script src="productos.js"></script>
+        <!-- Fondo decorativo compartido del catálogo -->
+        <script src="productos-fondo.js" defer></script>
+    </body>
+</html>

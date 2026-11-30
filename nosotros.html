@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="dist/output.css" />
+        <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="css/nosotros.css" />
+        <link rel="stylesheet" href="efects/nosotros-fondo.css" />
+        <meta name="description" content="Conoce NexoTech en Pereira, nuestra forma de trabajar y el equipo detrás del servicio técnico." />
+        <title data-en="About us | NexoTech">Nosotros | NexoTech</title>
+    </head>
+    <body lang="es" class="store-page about-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
+        <!-- Configura arriba WhatsApp, correo y teléfono fijo de la tienda -->
+        <!-- Acceso directo al contenido con teclado -->
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <!-- Progreso global de lectura que acompaña el desplazamiento -->
+        <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+        <!-- Menú compartido con la píldora de cristal visible desde el inicio -->
+        <header id="barra-superior" data-always-glass data-scrolled="true" class="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6 xl:px-10">
+            <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
+                <!-- Logo de la tienda -->
+                <a href="index.html#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                    <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="assets/img/logo/logo.png" alt="NexoTech" data-optional-image hidden />
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true">
+                        <i class="bi bi-phone text-lg" aria-hidden="true"></i>
+                        <span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span>
+                    </span>
+                </a>
+
+                <!-- Menú compartido entre el panel móvil y la barra de escritorio -->
+                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#inicio" data-en="Home">Inicio</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#productos" data-en="Products">Productos</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#servicios" data-en="Services">Servicios</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="antes-y-despues.html" data-en="Before and after">Antes y después</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="nosotros.html" aria-current="page" data-en="About us">Nosotros</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#resenas" data-en="Reviews">Reseñas</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#preguntas-frecuentes" data-en="FAQ">Preguntas Frecuentes</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="contacto.html" data-en="Contact">Contacto</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="blog.html" data-en="Blog">Blog</a>
+                </nav>
+
+                <!-- Acciones visibles en móvil, tablet y escritorio -->
+                <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish">
+                        <i class="bi bi-translate" aria-hidden="true"></i>
+                        <span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
+                    </button>
+                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal">
+                        <i class="bi bi-list text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" tabindex="-1">
+            <!-- Presentación editorial con fondo claro y marcas de luz -->
+            <section id="arriba-nosotros" class="about-hero" aria-labelledby="titulo-nosotros" tabindex="-1">
+                <div class="about-hero-art" aria-hidden="true"></div>
+                <div class="about-shell about-hero-layout">
+                    <div class="about-hero-title">
+                        <p class="about-kicker" data-en="NEXOTECH · PEREIRA">NEXOTECH · PEREIRA</p>
+                        <h1 id="titulo-nosotros">
+                            <span data-en="Technology">Tecnología</span>
+                            <span data-en="with craft.">con oficio.</span>
+                        </h1>
+                    </div>
+                    <div class="about-hero-detail">
+                        <p data-en="A technology shop and repair workshop in Pereira. We help you take care of the devices you already use and choose your next one.">Somos una tienda de tecnología y taller en Pereira. Te ayudamos a cuidar el equipo que ya usas y a elegir el siguiente.</p>
+                        <a class="about-link" href="#nuestro-equipo"><span data-en="Meet the team">Conoce al equipo</span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historia del negocio, foto del taller y contadores -->
+            <section class="about-shell about-story" aria-labelledby="titulo-historia">
+                <!-- Coloca la foto del negocio en assets/img/nosotros/negocio.png -->
+                <figure class="about-photo about-photo-shop" data-about-reveal>
+                    <div class="about-photo-frame">
+                        <img class="about-picture" src="assets/img/nosotros/store.png" alt="Tienda y taller de NexoTech en Pereira" data-en-alt="NexoTech shop and workshop in Pereira" loading="lazy" decoding="async" data-optional-image />
+                        <div class="about-photo-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-shop"></i></div>
+                    </div>
+                    <figcaption><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-en="Our workshop in Pereira">Nuestro taller en Pereira</span></figcaption>
+                </figure>
+
+                <div class="about-story-copy" data-about-reveal>
+                    <h2 id="titulo-historia" data-en="We take care of what keeps you connected.">Cuidamos lo que te conecta.</h2>
+                    <p data-en="We work with phones, computers and other electronic devices. When you bring us a device, we start by listening, checking what is wrong and explaining the next step.">Trabajamos con celulares, computadores y otros equipos electrónicos. Cuando nos traes un equipo, primero te escuchamos, revisamos la falla y te explicamos el siguiente paso.</p>
+
+                    <!-- Reemplaza los data-count vacíos por tus cifras confirmadas; para satisfacción escribe el valor sin % -->
+                    <dl class="about-metrics" aria-label="Cifras de NexoTech" data-en-label="NexoTech figures">
+                        <!-- Años de experiencia -->
+                        <div class="about-metric">
+                            <i class="bi bi-calendar3" aria-hidden="true"></i>
+                            <dt data-en="Years of experience">Años de experiencia</dt>
+                            <dd><span data-count="8">—</span><small data-count-pending data-en="To be confirmed">Por confirmar</small></dd>
+                        </div>
+                        <!-- Satisfacción -->
+                        <div class="about-metric">
+                            <i class="bi bi-star" aria-hidden="true"></i>
+                            <dt data-en="Satisfaction">Satisfacción</dt>
+                            <dd><span data-count="97" data-suffix="%">—</span><small data-count-pending data-en="To be confirmed">Por confirmar</small></dd>
+                        </div>
+                        <!-- Áreas de servicio -->
+                        <div class="about-metric">
+                            <i class="bi bi-tools" aria-hidden="true"></i>
+                            <dt data-en="Service areas">Áreas de servicio</dt>
+                            <dd><span data-count="6">6</span></dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- Tres tarjetas de cristal sobre la forma de trabajar -->
+            <section class="about-values" aria-labelledby="titulo-valores">
+                <div class="about-shell">
+                    <header data-about-reveal>
+                        <p class="about-kicker" data-en="HOW WE WORK">CÓMO TRABAJAMOS</p>
+                        <h2 id="titulo-valores" data-en="Care you can see.">El cuidado se nota.</h2>
+                    </header>
+                    <div class="about-values-grid grid">
+                        <!-- Atención clara -->
+                        <article class="about-value" data-about-reveal>
+                            <span class="about-value-icon" aria-hidden="true"><i class="bi bi-chat-heart"></i></span>
+                            <h3 data-en="Clear service">Atención clara</h3>
+                            <p data-en="We explain the issue and your options before working on your device.">Te explicamos la falla y las opciones antes de intervenir tu equipo.</p>
+                            <ul>
+                                <li><i class="bi bi-check2" aria-hidden="true"></i><span data-en="Clear diagnosis">Diagnóstico explicado</span></li>
+                                <li><i class="bi bi-check2" aria-hidden="true"></i><span data-en="Your permission first">Tu autorización primero</span></li>
+                            </ul>
+                        </article>
+                        <!-- Calidad técnica -->
+                        <article class="about-value" data-about-reveal>
+                            <span class="about-value-icon" aria-hidden="true"><i class="bi bi-clipboard2-check"></i></span>
+                            <h3 data-en="Technical quality">Calidad técnica</h3>
+                            <p data-en="We match the work and replacement parts to what each device needs.">Elegimos el trabajo y los repuestos según lo que necesita cada equipo.</p>
+                            <ul>
+                                <li><i class="bi bi-check2" aria-hidden="true"></i><span data-en="Quality replacement parts">Repuestos de calidad</span></li>
+                                <li><i class="bi bi-check2" aria-hidden="true"></i><span data-en="Repair and maintenance">Reparación y mantenimiento</span></li>
+                            </ul>
+                        </article>
+                        <!-- Respaldo -->
+                        <article class="about-value" data-about-reveal>
+                            <span class="about-value-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                            <h3 data-en="Support">Respaldo</h3>
+                            <p data-en="We also help when it is time to move to a new device.">Te acompañamos también cuando toca hacer el cambio a un equipo nuevo.</p>
+                            <ul>
+                                <li><i class="bi bi-check2" aria-hidden="true"></i><span data-en="Warranty with each service">Garantía en cada servicio</span></li>
+                                <li><i class="bi bi-check2" aria-hidden="true"></i><span data-en="Backups and data transfer">Copias y traspaso de datos</span></li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Foto y presentación del equipo -->
+            <section id="nuestro-equipo" class="about-shell about-team" aria-labelledby="titulo-equipo">
+                <div class="about-team-copy" data-about-reveal>
+                    <p class="about-kicker" data-en="OUR TEAM">NUESTRO EQUIPO</p>
+                    <h2 id="titulo-equipo" data-en="The people behind each repair.">Las personas detrás de cada reparación.</h2>
+                    <p data-en="From checking an iPhone to moving your data to a new device, our team explains what we will do and asks for your approval before getting to work.">Desde revisar un iPhone hasta pasar tus datos a un equipo nuevo, te contamos qué vamos a hacer y pedimos tu autorización antes de empezar.</p>
+                    <a class="about-action" href="contacto.html"><span data-en="Talk to the team">Habla con el equipo</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+                <!-- Coloca la foto del equipo en assets/img/nosotros/equipo.png -->
+                <figure class="about-photo about-photo-team" data-about-reveal>
+                    <div class="about-photo-frame">
+                        <img class="about-picture" src="assets/img/nosotros/team.png" alt="Equipo de servicio técnico de NexoTech" data-en-alt="NexoTech technical support team" loading="lazy" decoding="async" data-optional-image />
+                        <div class="about-photo-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-people"></i></div>
+                    </div>
+                        <figcaption><i class="bi bi-people" aria-hidden="true"></i><span data-en="NexoTech team">Equipo NexoTech</span></figcaption>
+                </figure>
+            </section>
+        </main>
+
+        <!-- Pie de página de NexoTech -->
+        <footer id="pie-de-pagina" class="site-footer text-white">
+            <div class="footer-shell">
+                <div class="footer-columns">
+                    <!-- Identidad de la tienda y conversación por WhatsApp -->
+                    <div id="nosotros" class="footer-brand min-w-0" tabindex="-1">
+                        <a class="inline-flex rounded" href="index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                            <img class="footer-logo" src="assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" />
+                        </a>
+                        <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
+                        <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
+                            <i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i>
+                            <span data-en="Let’s talk about your device">Hablemos de tu equipo</span>
+                            <i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Enlaces de computadores -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Computers">Computadores</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#servicio-diagnostico" data-en="Diagnostics">Diagnóstico</a></li>
+                            <li><a class="footer-link" href="index.html#producto-portatiles" data-en="MacBook and laptops">MacBook y portátiles</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-mantenimiento" data-en="Maintenance">Mantenimiento</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-mantenimiento" data-en="Backups">Copias de seguridad</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enlaces de celulares -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Phones">Celulares</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#productos" data-en="iPhone and other phones">iPhone y otros celulares</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-iphone" data-en="Screens and batteries">Pantallas y baterías</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-iphone" data-en="Charging ports">Puertos de carga</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-placa" data-en="Microsoldering">Microsoldadura</a></li>
+                            <li><a class="footer-link" href="index.html#compra-equipos" data-en="Sell your device">Vende tu equipo</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enlaces de explora -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Explore">Explora</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#inicio" data-en="Home">Inicio</a></li>
+                            <li><a class="footer-link" href="index.html#productos" data-en="Products">Productos</a></li>
+                            <li><a class="footer-link" href="index.html#servicios" data-en="Services">Servicios</a></li>
+                            <li><a class="footer-link" href="antes-y-despues.html" data-en="Before and after">Antes y después</a></li>
+                            <li><a class="footer-link" href="nosotros.html" data-en="About us">Nosotros</a></li>
+                            <li><a class="footer-link" href="index.html#resenas" data-en="Reviews">Reseñas</a></li>
+                            <li><a class="footer-link" href="index.html#preguntas-frecuentes" data-en="Frequently asked questions">Preguntas frecuentes</a></li>
+                            <li><a class="footer-link" href="contacto.html" data-en="Contact">Contacto</a></li>
+                            <li><a class="footer-link" href="blog.html" data-en="Blog">Blog</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Canales de contacto y ubicación -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Get in touch">Hablemos</h2>
+                        <ul class="footer-list">
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="phone">
+                                    <i class="bi bi-telephone mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="Phone">Teléfono</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="whatsapp">
+                                    <i class="bi bi-whatsapp mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="WhatsApp">WhatsApp</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="email">
+                                    <i class="bi bi-envelope mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="Email">Correo</span>
+                                </button>
+                            </li>
+                            <li>
+                                <a class="footer-link inline-flex items-start gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener">
+                                    <i class="bi bi-geo-alt mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span>Pereira, Risaralda</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Redes sociales: pega la URL real de cada perfil en data-social-url -->
+                    <div class="footer-socials min-w-0">
+                        <h2 class="footer-heading" data-en="Follow us">Síguenos</h2>
+                        <ul class="footer-social-list">
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Instagram">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-instagram"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">Instagram</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Facebook">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-facebook"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">Facebook</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="TikTok">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-tiktok"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">TikTok</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Derechos y regreso al inicio -->
+                <div class="footer-bottom">
+                    <p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+                    <a class="footer-back inline-flex min-h-9 items-center gap-2" href="#arriba-nosotros">
+                        <span data-en="Back to top">Volver al inicio</span>
+                        <span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- WhatsApp flotante con saludo automático y aviso de saludo pendiente -->
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden>
+            <!-- Mensaje del sitio, con cierre y acceso al WhatsApp de la tienda -->
+            <div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert>
+                <p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p>
+                <button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+                <button class="whatsapp-open-chat" type="button" data-contact="whatsapp">
+                    <span data-en="Open WhatsApp">Abrir WhatsApp</span>
+                    <i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span>
+            </button>
+            <span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span>
+        </div>
+
+        <!-- Avisos accesibles mientras se configuran los contactos y otros bloques -->
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite">
+            <p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p>
+        </div>
+
+        <!-- Scripts de interfaz compartida y contadores de Nosotros -->
+        <script src="js/index.js"></script>
+        <script src="js/nosotros.js"></script>
+        <!-- Fondo decorativo de aluminio, portátil y teclas -->
+        <script src="efects/nosotros-fondo.js" defer></script>
+    </body>
+</html>

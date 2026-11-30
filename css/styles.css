@@ -1,0 +1,1700 @@
+/* Tipografía del encabezado y del cuerpo de la tienda */
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Fahkwang:wght@600&display=swap");
+
+/* Ritmo de las transiciones y desplazamiento dentro de la página */
+:root {
+    --color-noche: #101319;
+    --color-pizarra: #1e242d;
+    --color-rojo-oscuro: #b30715;
+    --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+}
+
+/* La portada usa una fuente de exhibición para el título y Barlow para el resto */
+.store-page {
+    background-color: var(--color-noche);
+    font-family: "Barlow", "Trebuchet MS", sans-serif;
+}
+
+.hero-title {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.skip-link {
+    background-color: var(--color-rojo-oscuro);
+}
+
+/* Barra fija de lectura: el riel queda discreto y el avance se pinta de rojo. */
+.scroll-progress {
+    position: fixed;
+    z-index: 70;
+    inset: 0 0 auto;
+    height: 3px;
+    overflow: hidden;
+    background: rgb(255 255 255 / 14%);
+    pointer-events: none;
+}
+
+.scroll-progress span {
+    display: block;
+    width: var(--scroll-progress, 0%);
+    height: 100%;
+    background: linear-gradient(90deg, #fd0002, #ff5961 78%, #fff);
+    box-shadow: 0 0 14px rgb(253 0 2 / 82%);
+    transition: width 160ms linear;
+}
+
+/* Indicador visible para navegación con teclado */
+:where(a, button):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Superficie de cristal del CTA, la ubicación y los avisos */
+.glass {
+    border: 1px solid rgb(255 255 255 / 22%);
+    background: linear-gradient(150deg, rgb(255 255 255 / 16%), transparent 64%), rgb(22 26 35 / 75%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), inset 0 -1px 0 rgb(255 255 255 / 6%), 0 10px 32px rgb(0 0 0 / 23%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+}
+
+/* La navegación empieza transparente y adquiere cristal al desplazarse */
+.site-header {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.9rem);
+    transition: padding-top 420ms var(--glass-ease);
+}
+
+.site-bar {
+    width: 100%;
+    isolation: isolate;
+    border: 1px solid transparent;
+    transition: width 420ms var(--glass-ease), max-width 420ms var(--glass-ease), border-radius 420ms var(--glass-ease), border-color 420ms var(--glass-ease), background-color 420ms var(--glass-ease), box-shadow 420ms var(--glass-ease), backdrop-filter 420ms var(--glass-ease), -webkit-backdrop-filter 420ms var(--glass-ease);
+}
+
+.site-bar::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgb(255 255 255 / 17%), transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+    transition: opacity 420ms var(--glass-ease);
+}
+
+.site-header[data-scrolled="true"] {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.55rem);
+}
+
+.site-header[data-scrolled="true"] .site-bar {
+    width: calc(100% - clamp(0.25rem, 2vw, 2.5rem));
+    max-width: 96rem;
+    border-radius: 999px;
+    border-color: rgb(255 255 255 / 25%);
+    background-color: rgb(16 19 25 / 62%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), inset 0 -1px 0 rgb(255 255 255 / 9%), 0 12px 40px rgb(0 0 0 / 38%);
+    -webkit-backdrop-filter: blur(34px) saturate(175%);
+    backdrop-filter: blur(34px) saturate(175%);
+}
+
+.site-header[data-scrolled="true"] .site-bar::before {
+    opacity: 1;
+}
+
+/* Los enlaces y los iconos se mantienen sueltos y cambian de tono al interactuar */
+.site-link,
+.nav-action {
+    color: rgb(255 255 255 / 87%);
+    text-shadow: 0 1px 7px rgb(0 0 0 / 70%);
+    transition: color 200ms ease;
+}
+
+.site-link {
+    font-weight: 500;
+}
+
+.site-link[aria-current] {
+    color: #fff;
+    font-weight: 700;
+}
+
+.nav-action {
+    cursor: pointer;
+}
+
+.site-link:hover,
+.nav-action:hover {
+    color: #ff7a83;
+}
+
+/* Entrada y salida del panel móvil, con enlaces visibles en escritorio */
+.mobile-menu {
+    visibility: hidden;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    background-color: var(--color-noche);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 32%);
+    opacity: 0;
+    transform: translateY(-0.4rem) scale(0.98);
+    transform-origin: top center;
+    transition: opacity 240ms var(--glass-ease), transform 280ms var(--glass-ease), visibility 240ms;
+}
+
+.mobile-menu[data-open="true"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-property: opacity, transform;
+}
+
+/* Fondo provisional y sombras de la portada */
+.hero {
+    background:
+        radial-gradient(ellipse at 80% 34%, rgb(179 7 21 / 39%), transparent 45%),
+        radial-gradient(ellipse at 67% 102%, rgb(76 11 20 / 76%), transparent 46%),
+        linear-gradient(142deg, var(--color-noche) 22%, var(--color-pizarra) 68%, var(--color-noche));
+}
+
+.hero-overlay {
+    background: linear-gradient(180deg, rgb(16 19 25 / 46%), rgb(16 19 25 / 18%) 38%, transparent 60%, transparent 84%, rgb(16 19 25 / 18%));
+}
+
+@media (width < 64rem) {
+    /* La foto horizontal de respaldo queda debajo del texto en pantallas estrechas */
+    .hero-image[data-desktop-photo] {
+        position: absolute;
+        inset-block-end: clamp(1.25rem, 4svh, 2.5rem);
+        height: clamp(18rem, 52%, 34rem);
+        object-position: 77% bottom;
+        mask-image: linear-gradient(transparent, #000 27%, #000 91%, transparent);
+    }
+}
+
+/* La curva cierra la portada por debajo de sus elementos interactivos */
+.hero::after {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: clamp(1.5rem, 7vw, 6rem);
+    background-color: #f5f5f5;
+    clip-path: polygon(0 0, 9% 17%, 20% 35%, 31% 52%, 43% 68%, 54% 81%, 65% 91%, 76% 97%, 85% 97%, 94% 92%, 100% 80%, 100% 100%, 0 100%);
+    clip-path: shape(from 0 0, curve to 100% 80% with 29% 56% / 82% 133%, line to 100% 100%, line to 0 100%, close);
+    pointer-events: none;
+    content: "";
+}
+
+/* Cristal con tinte rojo para WhatsApp y cristal neutro para la ubicación */
+.hero-cta {
+    border-color: rgb(255 143 149 / 43%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 16%), transparent 65%), rgb(179 7 21 / 78%);
+    cursor: pointer;
+    transition: transform 300ms var(--glass-ease), box-shadow 300ms var(--glass-ease), border-color 300ms var(--glass-ease);
+}
+
+.hero-cta:hover {
+    transform: translateY(-2px);
+    border-color: rgb(255 173 178 / 72%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 10px 34px rgb(179 7 21 / 45%);
+}
+
+.hero-cta:active {
+    transform: translateY(0);
+}
+
+/* La tarjeta gana contraste en el borde y al interactuar con ella */
+.location-card {
+    border-color: rgb(255 255 255 / 37%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 24%), transparent 70%), rgb(32 38 49 / 72%);
+    transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.location-card:is(:hover, :focus-within) {
+    border-color: rgb(255 255 255 / 62%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), 0 12px 36px rgb(0 0 0 / 40%);
+}
+
+/* El botón blanco abre la ubicación en Google Maps */
+.map-link {
+    color: var(--color-noche);
+}
+
+.map-link:hover {
+    background-color: #e1e7f2;
+}
+
+/* Entrada escalonada de las dos líneas del título, la descripción y las acciones */
+.hero-title > span {
+    animation: hero-content-in 640ms var(--glass-ease) 60ms backwards;
+}
+
+.hero-title > span + span {
+    animation-delay: 125ms;
+}
+
+.hero-intro > p {
+    animation: hero-content-in 640ms var(--glass-ease) 190ms backwards;
+}
+
+.hero-cta {
+    animation: hero-content-in 640ms var(--glass-ease) 260ms backwards;
+}
+
+.location-card {
+    animation: hero-content-in 640ms var(--glass-ease) 330ms backwards;
+}
+
+@keyframes hero-content-in {
+    from { opacity: 0; translate: 0 0.85rem; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+/* La foto aparece gradualmente y vuelve a su escala natural */
+.hero-image:not([hidden]) {
+    animation: hero-photo-in 950ms var(--glass-ease) both;
+}
+
+@keyframes hero-photo-in {
+    from { opacity: 0; scale: 1.025; }
+    to { opacity: 1; scale: 1; }
+}
+
+/* Aparición de avisos de contacto y navegación */
+.site-notice {
+    padding-block: 0.7rem;
+    opacity: 0;
+    transform: translateY(0.4rem);
+    transition: opacity 220ms ease, transform 220ms var(--glass-ease);
+}
+
+.site-notice[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (width >= 64rem) {
+    /* La sombra se concentra donde se lee el título y deja los celulares más claros */
+    .hero-overlay {
+        background:
+            linear-gradient(90deg, rgb(16 19 25 / 46%), rgb(16 19 25 / 21%) 26%, transparent 46%),
+            linear-gradient(180deg, rgb(16 19 25 / 24%), transparent 23%, transparent 89%, rgb(16 19 25 / 16%));
+    }
+
+    .hero-image {
+        object-position: 44% center;
+    }
+
+    /* La curva gana profundidad en pantallas anchas */
+    .hero::after {
+        height: clamp(5rem, 11vw, 10rem);
+    }
+
+    /* Los enlaces de escritorio no usan el panel desplegable móvil */
+    .mobile-menu {
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        min-width: 0;
+        justify-content: center;
+        gap: clamp(0rem, 0.12vw, 0.15rem);
+        visibility: visible;
+        max-height: none;
+        overflow: visible;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        transition: none;
+    }
+
+    /* El menú crece con sus enlaces y reduce solo el espacio interno cuando faltan píxeles. */
+    .site-link {
+        flex: 0 1 auto;
+        min-width: 0;
+        padding-inline: clamp(0.2rem, 0.32vw, 0.5rem) !important;
+        font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+    }
+
+    .mobile-menu > :is(.site-link, .products-menu-group) {
+        flex: 0 0 auto;
+    }
+
+    .site-bar > :first-child {
+        flex-shrink: 1;
+    }
+
+    .site-bar > .flex:last-child {
+        flex-shrink: 0;
+    }
+}
+
+@media (width >= 80rem) {
+    /* En escritorio amplio los enlaces recuperan una lectura cómoda de 16 px. */
+    .site-link {
+        padding-inline: 0.49rem !important;
+        font-size: 1rem;
+        letter-spacing: 0;
+    }
+
+    /* Ancla la tarjeta cerca del borde derecho aun con el contenido centrado */
+    .location-card {
+        margin-inline-end: calc(min(0rem, (92.5rem - 100vw) / 2) - 3rem);
+    }
+}
+
+@media (width >= 92.5rem) {
+    /* Compensa el margen del contenedor centrado para acercar el texto al borde izquierdo */
+    .hero-intro {
+        margin-inline-start: calc((92.5rem - 100vw) * 0.4 - 1rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* La interfaz conserva sus estados con el movimiento reducido */
+    :root {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Transición desde la curva de portada al explorador blanco */
+.iphone-explorer {
+    background: #f5f5f6;
+    color: var(--color-noche);
+}
+
+.ix-heading h2 {
+    font: 600 clamp(2rem, 4.2vw, 3.9rem)/1.06 "Fahkwang", sans-serif;
+    letter-spacing: -.055em;
+    text-wrap: balance;
+}
+
+.ix-heading em { color: var(--color-rojo-oscuro); font-style: normal; }
+.ix-heading p { margin-top: .8rem; max-width: 53ch; color: #474f61; font-size: clamp(1rem, 1.4vw, 1.18rem); }
+/* CTA principal del explorador: contraste y profundidad propios sin cambiar los botones del catálogo. */
+.ix-consult {
+    border: 1px solid rgb(255 255 255 / 72%);
+    color: #fff;
+    background: linear-gradient(135deg, #fd0002, #b30715 70%, #4c0b16);
+    box-shadow: 0 10px 24px rgb(179 7 21 / 28%), inset 0 1px 0 rgb(255 255 255 / 42%);
+    transition: transform 220ms var(--glass-ease), box-shadow 220ms var(--glass-ease), filter 220ms ease;
+}
+.ix-consult:hover { transform: translateY(-3px); filter: saturate(1.12); box-shadow: 0 15px 30px rgb(179 7 21 / 38%), inset 0 1px 0 rgb(255 255 255 / 55%); }
+.ix-consult:active { transform: translateY(-1px) scale(.98); }
+/* Tarjeta blanca compartida por el visor y los controles */
+.ix-layout { margin-top: clamp(1.25rem, 3vw, 2rem); padding: clamp(1.25rem, 3vw, 3rem); background: white; border-radius: 1.65rem; }
+.ix-mobile-detail { display: none; }
+.ix-layout { overflow: hidden; }
+
+/* Escenario común del modelo 3D y las fotos de detalle. */
+.ix-figure { min-width: 0; }
+.ix-stage { position: relative; isolation: isolate; height: clamp(19rem, 40vw, 36rem); overflow: hidden; container-type: size; }
+.ix-overview {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+}
+.ix-model { position: relative; min-block-size: 0; border-radius: 1.35rem; }
+.ix-model :is(canvas, picture) { position: absolute; inset: 0; pointer-events: none; }
+.ix-model :is(canvas, img) { display: block; width: 100%; height: 100%; }
+.ix-model img { object-fit: contain; }
+.ix-overview[data-rendered] .ix-model { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; }
+.ix-overview[data-dragging] .ix-model { cursor: grabbing; }
+.ix-model:focus-visible { outline: 2px solid var(--color-rojo-oscuro); outline-offset: -5px; }
+
+/* Botón de giro con cristal claro sobre la tarjeta blanca. */
+.ix-turn {
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    justify-self: center;
+    gap: .45rem;
+    margin-block-end: .65rem;
+    padding-inline: .9rem;
+    border: 1px solid rgb(71 79 97 / 20%);
+    border-radius: 999px;
+    background: linear-gradient(160deg, #fff, #f1eef0);
+    box-shadow: 0 4px 12px rgb(16 19 25 / 9%), inset 0 1px 1px #fff;
+    color: var(--color-noche);
+    font-size: .9rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: color 200ms ease, border-color 200ms ease;
+}
+.ix-turn:hover { border-color: var(--color-rojo-oscuro); color: var(--color-rojo-oscuro); }
+
+.ix-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* Compensa los márgenes transparentes del PNG provisional en pantallas estrechas. */
+.ix-photo[src$="/productos/iphone.png"] { width: max(100%, 100cqh); left: 50%; translate: -50% 0; }
+
+/* Tintes y encuadres provisionales de la foto de catálogo mientras se añaden los PNG */
+.ix-photo[data-color-view] { object-position: center bottom; }
+/* Acerca las cámaras de la foto provisional; los PNG definitivos llevan su propio recorte. */
+.ix-photo[data-preview] { scale: 1.8; transform-origin: 50% 9%; }
+.ix-photo[data-preview="lavanda"] { filter: sepia(.55) hue-rotate(218deg) saturate(1.5); }
+.ix-photo[data-preview="salvia"] { filter: sepia(.6) hue-rotate(52deg); }
+.ix-photo[data-preview="azul"] { filter: sepia(.62) hue-rotate(165deg) saturate(1.65); }
+.ix-photo[data-preview="blanco"] { filter: grayscale(1) brightness(1.23); }
+.ix-photo[data-preview="grafito"] { filter: grayscale(1) brightness(.58); }
+.ix-photo[data-detail] { scale: 1.16; transform-origin: center 38%; }
+.ix-photo[data-detail="ix-camara"] { scale: 1.65; transform-origin: center 18%; }
+
+/* Cápsulas de función y panel desplegado */
+.ix-controls { display: grid; min-width: 0; justify-items: start; align-content: center; gap: .55rem; }
+.ix-item { max-width: 100%; border-radius: 2rem; background: #f2f2f4; }
+.ix-item:has(.ix-toggle[aria-expanded="true"]) { background: #fcf6f6; box-shadow: inset 0 0 0 1px #edd9da; }
+.ix-toggle { display: inline-flex; gap: .65rem; align-items: center; min-height: 3rem; padding: .55rem 1.1rem; font-size: 1rem; font-weight: 600; cursor: pointer; border-radius: inherit; }
+.ix-toggle i { font-size: 1.25em; line-height: 1; }
+.ix-toggle[aria-expanded="true"] { color: var(--color-rojo-oscuro); }
+.ix-panel { padding: 0 1.4rem 1.15rem; color: #474f61; font-size: 1.1rem; }
+.ix-panel[hidden] { display: none; }
+.ix-swatches { display: flex; flex-wrap: wrap; }
+.ix-swatch { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.ix-swatch::before { content: ""; width: 30px; height: 30px; border-radius: 50%; background: var(--swatch); border: 1px solid #0002; }
+.ix-swatch[aria-pressed="true"]::before { outline: 2px solid var(--color-rojo-oscuro); outline-offset: 3px; }
+.iphone-explorer button:focus-visible { outline: 2px solid var(--color-rojo-oscuro); outline-offset: 2px; }
+/* En móvil solo la fila de botones se desplaza; la foto y el panel quedan centrados. */
+@media (width < 48rem) {
+    .ix-layout { grid-template-columns: minmax(0, 1fr); gap: .65rem; padding: 0; background: transparent; border-radius: 0; overflow: visible; }
+    .ix-figure { overflow: hidden; border-radius: 1.65rem; background: white; }
+    .ix-stage { height: clamp(16rem, 82vw, 24rem); }
+    .ix-controls { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #c7c7cb transparent; padding: .3rem; }
+    .ix-item { flex: none; scroll-snap-align: center; }
+    /* Deja recorrido suficiente para centrar también la primera y la última opción. */
+    .ix-controls[data-centered] .ix-item:first-child { margin-inline-start: max(0px, calc(50% - var(--ix-first-half))); }
+    .ix-controls[data-centered] .ix-item:last-child { margin-inline-end: max(0px, calc(50% - var(--ix-last-half))); }
+    .ix-toggle { white-space: nowrap; }
+    .ix-mobile-detail:has(.ix-panel:not([hidden])) { display: block; }
+    .ix-mobile-detail .ix-panel { border-radius: 1rem; background: #f7f6f7; padding: .85rem 1rem; font-size: 1rem; }
+}
+@media (min-width: 48rem) {
+    .ix-layout { grid-template-columns: minmax(15rem, .75fr) minmax(0, 1.25fr); padding-bottom: 0; }
+    .ix-figure { grid-area: 1 / 2; align-self: end; }
+    .ix-controls { grid-area: 1 / 1; margin-bottom: clamp(1.25rem, 3vw, 3rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .ix-panel:not([hidden]) { animation: ix-panel-in 220ms var(--glass-ease); }
+    @keyframes ix-panel-in { from { opacity: .2; transform: translateY(-4px); } }
+}
+
+/* Fondo del catálogo y acento rojo del título */
+.product-showcase {
+    --product-red: #fd0002;
+    --product-steel: #474f61;
+    background:
+        radial-gradient(ellipse at 22% 12%, rgb(179 7 21 / 20%), transparent 46%),
+        radial-gradient(ellipse at 90% 66%, rgb(71 79 97 / 29%), transparent 52%),
+        var(--color-noche);
+}
+
+/* Submenú de categorías de productos: hover en escritorio y apertura táctil en móvil. */
+.products-menu-group { position: relative; }
+.products-menu-chevron { margin-left: .35rem; font-size: .7em; transition: transform 180ms ease; }
+.products-menu-group:hover .products-menu-chevron, .products-menu-group[data-open] .products-menu-chevron, .products-menu-group:focus-within .products-menu-chevron { transform: rotate(180deg); }
+.products-submenu {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + .65rem);
+    left: 50%;
+    display: grid;
+    min-width: 15rem;
+    padding: .55rem;
+    gap: .2rem;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 1.25rem;
+    background: rgb(16 20 28 / 86%);
+    box-shadow: 0 18px 42px rgb(0 0 0 / 25%), inset 0 1px 0 rgb(255 255 255 / 15%);
+    backdrop-filter: blur(22px) saturate(135%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -.4rem);
+    transition: opacity 180ms ease, transform 220ms var(--glass-ease);
+}
+.products-menu-group:hover .products-submenu,
+.products-menu-group[data-open] .products-submenu,
+.products-menu-group:focus-within .products-submenu { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.products-submenu a { padding: .62rem .75rem; border-radius: .75rem; color: rgb(255 255 255 / 78%); font-size: .9rem; white-space: nowrap; transition: background 160ms ease, color 160ms ease; }
+.products-submenu a:hover, .products-submenu a:focus-visible { color: #fff; background: rgb(253 0 2 / 25%); }
+@media (width < 64rem) {
+    .products-menu-group { display: contents; }
+    .products-submenu { position: static; grid-column: 1 / -1; min-width: 0; margin: 0 .25rem .3rem; transform: none; border-radius: 1rem; opacity: 1; pointer-events: auto; display: none; }
+    .products-menu-group[data-open] .products-submenu { display: grid; }
+    .products-submenu a { white-space: normal; }
+}
+
+.product-heading,
+.product-card-title {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.product-heading-accent {
+    color: var(--product-red);
+}
+
+/* Flechas del carrusel con contraste, foco y estados desactivados */
+.product-arrow {
+    border: 1px solid rgb(255 255 255 / 22%);
+    background: linear-gradient(155deg, rgb(255 255 255 / 13%), transparent 72%), var(--color-pizarra);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
+    cursor: pointer;
+    transition: transform 240ms var(--glass-ease), opacity 180ms ease, border-color 180ms ease, box-shadow 240ms var(--glass-ease);
+}
+
+.product-arrow-next {
+    border-color: rgb(253 0 2 / 80%);
+    background: linear-gradient(155deg, rgb(255 255 255 / 19%), transparent 65%), var(--color-rojo-oscuro);
+}
+
+.product-arrow[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.product-arrow[aria-disabled="false"]:hover {
+    transform: translateY(-2px);
+    border-color: rgb(255 255 255 / 52%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 6px 20px rgb(179 7 21 / 30%);
+}
+
+.product-arrow[aria-disabled="false"]:active {
+    transform: translateY(0);
+}
+
+/* Ancho de las tarjetas por dispositivo y foco del carrusel */
+.product-track {
+    scrollbar-width: thin;
+    scrollbar-color: var(--product-steel) transparent;
+}
+
+.product-track:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+    border-radius: 0.5rem;
+}
+
+.product-slide {
+    width: var(--product-card-width, 82%);
+}
+
+.product-slide-featured {
+    width: var(--product-feature-width, 88%);
+}
+
+/* Borde doble, reflejo interior y fondo translúcido de las tarjetas */
+.product-card {
+    border: 1px solid rgb(255 255 255 / 21%);
+    background:
+        radial-gradient(ellipse at 92% 100%, rgb(71 79 97 / 80%), transparent 66%),
+        linear-gradient(145deg, rgb(255 255 255 / 16%), transparent 54%),
+        rgb(30 36 45 / 78%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 23%), inset 0 -8px 20px rgb(16 19 25 / 24%), 0 8px 14px rgb(0 0 0 / 24%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
+    transition: border-color 250ms ease;
+}
+
+.product-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 4px;
+    border: 1px solid rgb(255 255 255 / 9%);
+    border-radius: inherit;
+    content: "";
+}
+
+.product-slide-featured .product-card {
+    border-color: rgb(253 0 2 / 66%);
+    background:
+        radial-gradient(ellipse at 88% 94%, rgb(179 7 21 / 76%), transparent 70%),
+        linear-gradient(145deg, rgb(255 255 255 / 19%), transparent 58%),
+        rgb(30 36 45 / 84%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), inset 0 -8px 22px rgb(16 19 25 / 25%), 0 8px 16px rgb(179 7 21 / 20%);
+}
+
+/* Cápsula plateada ajustada al texto, con espacio para saltos de línea en móvil. */
+.product-consult {
+    align-self: flex-start;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    isolation: isolate;
+    border: 1px solid rgb(255 255 255 / 76%);
+    background:
+        radial-gradient(ellipse at 65% 54%, rgb(250 252 255 / 78%), transparent 72%),
+        linear-gradient(175deg, rgb(169 177 188 / 86%), rgb(220 225 232 / 84%) 48%, rgb(166 174 186 / 79%));
+    color: #141922;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 30%);
+    cursor: pointer;
+    transition: transform 260ms var(--glass-ease), box-shadow 260ms var(--glass-ease);
+}
+
+/* El bisel interior y dos reflejos en extremos opuestos le dan volumen al vidrio. */
+.product-consult::before {
+    position: absolute;
+    z-index: -1;
+    inset: 1px;
+    border-radius: inherit;
+    background:
+        radial-gradient(ellipse at 16% 10%, #fff 0%, rgb(255 255 255 / 88%) 8%, transparent 35%),
+        radial-gradient(ellipse at 94% 73%, #fff 0%, rgb(255 255 255 / 81%) 5%, transparent 23%);
+    box-shadow:
+        inset 0 1px 1px rgb(255 255 255 / 92%),
+        inset 0 6px 7px -4px rgb(15 20 29 / 78%),
+        inset 0 -5px 6px -3px rgb(26 33 43 / 58%),
+        inset -3px 0 4px rgb(35 41 50 / 27%);
+    pointer-events: none;
+    content: "";
+}
+
+.product-consult span {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.product-consult i {
+    flex: none;
+    font-size: 0.75em;
+    transition: transform 260ms var(--glass-ease);
+}
+
+@media (hover: hover) {
+    /* El brillo exterior acompaña un movimiento corto al pasar el cursor. */
+    .product-consult:hover {
+        box-shadow: 0 6px 15px rgb(0 0 0 / 32%), 0 0 12px rgb(229 238 255 / 18%);
+        transform: translateY(-2px);
+    }
+
+    .product-consult:hover i {
+        transform: translate(1px, -1px);
+    }
+}
+
+.product-consult:active {
+    transform: translateY(0) scale(0.985);
+}
+
+/* Área amplia para el producto, con un reflejo detrás del PNG transparente */
+.product-art {
+    transition: translate 350ms var(--glass-ease);
+}
+
+.product-art::before {
+    position: absolute;
+    inset: 8% 2% 0;
+    background: radial-gradient(ellipse, rgb(255 255 255 / 22%), transparent 70%);
+    content: "";
+}
+
+.product-placeholder {
+    position: relative;
+    color: rgb(255 255 255 / 85%);
+    font-size: clamp(3.7rem, 8.5vw, 6rem);
+    line-height: 1;
+    filter: drop-shadow(0 7px 9px rgb(0 0 0 / 48%));
+}
+
+.product-slide-featured .product-placeholder {
+    font-size: clamp(4.5rem, 10vw, 7.25rem);
+}
+
+.product-photo {
+    opacity: 0;
+    filter: drop-shadow(0 9px 12px rgb(0 0 0 / 40%));
+    transition: opacity 300ms ease;
+}
+
+.product-photo[data-image-loaded] {
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    /* La arista y el producto reciben un movimiento leve con el cursor */
+    .product-card:hover {
+        border-color: rgb(255 255 255 / 47%);
+    }
+
+    .product-slide-featured .product-card:hover {
+        border-color: var(--product-red);
+    }
+
+    .product-card:hover .product-art {
+        translate: 0 -4px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada breve del encabezado y la fila al llegar a Productos */
+    .product-showcase[data-entered] .product-showcase-header {
+        animation: product-arrival 480ms var(--glass-ease) both;
+    }
+
+    .product-showcase[data-entered] .product-track {
+        animation: product-arrival 550ms var(--glass-ease) 75ms both;
+    }
+
+    @keyframes product-arrival {
+        from { opacity: 0.75; translate: 0 0.6rem; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}
+
+/* Fondo claro y tipografía de la sección de servicios */
+.service-section {
+    --service-steel: #474f61;
+    color: var(--color-noche);
+    background:
+        radial-gradient(ellipse at 88% 6%, rgb(179 7 21 / 7%), transparent 38%),
+        radial-gradient(ellipse at 10% 76%, rgb(71 79 97 / 11%), transparent 48%),
+        linear-gradient(155deg, #fafafa, #f4f5f7 62%, #fff);
+}
+
+.service-heading,
+.service-card-title {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.service-eyebrow,
+.service-check {
+    color: var(--color-rojo-oscuro);
+}
+
+@media (width < 40rem) {
+    /* Barlow deja espacio a los nombres largos en las dos columnas de móvil */
+    .service-card-title {
+        font-family: inherit;
+    }
+}
+
+.service-eyebrow::before {
+    width: 1.5rem;
+    height: 1px;
+    background-color: currentColor;
+    content: "";
+}
+
+.service-intro,
+.service-card-description {
+    color: var(--service-steel);
+}
+
+/* Cristal blanco con un reflejo suave y un borde definido */
+.service-card {
+    border: 1px solid rgb(71 79 97 / 15%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(255 255 255 / 62%));
+    box-shadow: inset 0 1px 0 #fff, 0 10px 28px rgb(16 19 25 / 5%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
+    transition: transform 300ms var(--glass-ease), border-color 250ms ease, box-shadow 300ms var(--glass-ease);
+}
+
+.service-icon {
+    border: 1px solid rgb(179 7 21 / 13%);
+    background: linear-gradient(145deg, #fff, rgb(179 7 21 / 6%));
+    color: var(--color-rojo-oscuro);
+}
+
+/* Destaca la compra de equipos con cristal oscuro y un reflejo rojo */
+.service-card-featured {
+    border-color: rgb(253 0 2 / 32%);
+    background:
+        radial-gradient(ellipse at 99% 100%, rgb(179 7 21 / 42%), transparent 64%),
+        linear-gradient(145deg, var(--color-pizarra), var(--color-noche) 74%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 17%), 0 12px 28px rgb(16 19 25 / 16%);
+    color: #fff;
+}
+
+.service-card-featured .service-icon {
+    border-color: rgb(255 255 255 / 23%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 14%), rgb(179 7 21 / 25%));
+    color: #fff;
+}
+
+.service-card-featured .service-card-description {
+    color: rgb(255 255 255 / 83%);
+}
+
+/* Botones de cotización reservados y acción principal de venta */
+.service-quote {
+    border: 1px solid rgb(71 79 97 / 20%);
+    background: rgb(255 255 255 / 56%);
+    color: var(--service-steel);
+    cursor: default;
+}
+
+.service-sell {
+    border: 1px solid rgb(255 255 255 / 24%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 17%), transparent 72%), var(--color-rojo-oscuro);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 240ms var(--glass-ease), box-shadow 240ms var(--glass-ease);
+}
+
+.service-sell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgb(179 7 21 / 40%);
+}
+
+.service-sell:active {
+    transform: translateY(0);
+}
+
+/* Franja de compromisos con una superficie más discreta */
+.service-benefits {
+    border: 1px solid rgb(71 79 97 / 14%);
+    background: rgb(255 255 255 / 68%);
+    box-shadow: inset 0 1px 0 #fff;
+    color: var(--color-pizarra);
+}
+
+@media (hover: hover) {
+    /* Levanta levemente la tarjeta cuando el cursor pasa por ella */
+    .service-card:hover {
+        transform: translateY(-3px);
+        border-color: rgb(179 7 21 / 26%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%), 0 14px 36px rgb(16 19 25 / 11%);
+    }
+
+    .service-card-featured:hover {
+        border-color: rgb(253 0 2 / 62%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 16px 32px rgb(16 19 25 / 22%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada de cada bloque la primera vez que aparece durante el scroll */
+    .service-section [data-service-reveal][data-entered] {
+        animation: service-arrival 540ms var(--glass-ease) var(--service-delay, 0ms) backwards;
+    }
+
+    @keyframes service-arrival {
+        from { opacity: 0.68; translate: 0 0.9rem; }
+        to { opacity: 1; translate: 0 0; }
+    }
+
+    @media (40rem <= width < 64rem) {
+        /* Desfase entre las dos tarjetas de cada fila en tablet */
+        .service-grid > :nth-child(2n) {
+            --service-delay: 75ms;
+        }
+    }
+
+    @media (width >= 64rem) {
+        /* Desfase entre las tres tarjetas de cada fila en escritorio */
+        .service-grid > :nth-child(3n + 2) {
+            --service-delay: 65ms;
+        }
+
+        .service-grid > :nth-child(3n) {
+            --service-delay: 130ms;
+        }
+    }
+}
+
+/* Fondo, marco y fotografía del banner de reseñas */
+.review-section {
+    background:
+        radial-gradient(ellipse at 94% 96%, rgb(179 7 21 / 16%), transparent 48%),
+        radial-gradient(ellipse at 9% 14%, rgb(71 79 97 / 21%), transparent 42%),
+        var(--color-noche);
+}
+
+.review-banner {
+    border: 1px solid rgb(255 255 255 / 23%);
+    background:
+        radial-gradient(ellipse at 79% 25%, rgb(179 7 21 / 37%), transparent 62%),
+        linear-gradient(140deg, var(--color-noche) 21%, var(--color-pizarra));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 13%), 0 19px 52px rgb(0 0 0 / 23%);
+}
+
+.review-banner-photo {
+    opacity: 0;
+    scale: 1.035;
+    object-position: 63% center;
+    transition: opacity 640ms ease, scale 800ms var(--glass-ease);
+}
+
+.review-banner-photo[data-image-loaded] {
+    opacity: 1;
+    scale: 1;
+}
+
+.review-banner-mark {
+    top: 50%;
+    right: 7%;
+    transform: translateY(-50%);
+    color: rgb(255 255 255 / 11%);
+    font-size: clamp(8rem, 27vw, 24rem);
+    line-height: 1;
+    transition: opacity 450ms ease;
+}
+
+.review-banner-photo[data-image-loaded] ~ .review-banner-mark {
+    opacity: 0;
+}
+
+.review-banner-shade {
+    background:
+        linear-gradient(90deg, rgb(11 13 18 / 89%), rgb(16 19 25 / 43%) 61%, rgb(16 19 25 / 8%)),
+        linear-gradient(0deg, rgb(16 19 25 / 88%), transparent 63%);
+}
+
+/* Tipografía de la portada y línea roja de Testimonios */
+.review-heading {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.review-eyebrow {
+    color: rgb(255 255 255 / 77%);
+}
+
+.review-eyebrow::before {
+    width: 1.6rem;
+    height: 1px;
+    background: #fd0002;
+    content: "";
+}
+
+/* Píldora de Google con icono multicolor y apertura en otra pestaña */
+.review-google-button {
+    border: 1px solid rgb(255 255 255 / 43%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 19%), rgb(255 255 255 / 7%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 21%);
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: transform 260ms var(--glass-ease), border-color 240ms ease, box-shadow 260ms var(--glass-ease);
+}
+
+.review-google-logo .bi::before {
+    background: conic-gradient(#ea4335 0 45deg, #4285f4 45deg 137deg, #34a853 137deg 244deg, #fbbc05 244deg 297deg, #ea4335 297deg);
+    background-clip: text;
+    color: transparent;
+    vertical-align: 0;
+}
+
+.review-google-arrow {
+    color: rgb(255 255 255 / 57%);
+    transition: transform 260ms var(--glass-ease), color 240ms ease;
+}
+
+.review-google-button:is(:hover, :focus-visible) {
+    border-color: rgb(255 255 255 / 78%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 31%), 0 8px 26px rgb(0 0 0 / 29%);
+    transform: translateY(-2px);
+}
+
+.review-google-button:is(:hover, :focus-visible) .review-google-arrow {
+    transform: translate(2px, -2px);
+    color: #fff;
+}
+
+/* Cristal de las tarjetas, comillas de fondo y firma del cliente */
+.review-card {
+    border: 1px solid rgb(255 255 255 / 25%);
+    background:
+        radial-gradient(ellipse at 100% 100%, rgb(179 7 21 / 19%), transparent 72%),
+        linear-gradient(145deg, rgb(255 255 255 / 12%), transparent 70%),
+        rgb(24 25 32 / 88%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 21%), 0 10px 30px rgb(0 0 0 / 23%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    transition: transform 280ms var(--glass-ease), border-color 240ms ease;
+}
+
+.review-quote-mark {
+    color: rgb(255 255 255 / 12%);
+    line-height: 1;
+}
+
+.review-author {
+    border-top: 1px solid rgb(255 255 255 / 13%);
+}
+
+.review-avatar {
+    border: 1px solid rgb(255 255 255 / 21%);
+    background: linear-gradient(145deg, rgb(179 7 21 / 38%), rgb(255 255 255 / 7%));
+}
+
+/* Estrellas doradas con reflejo y relieve */
+.review-rating .bi {
+    color: #f2c66e;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 36%));
+}
+
+.review-rating .bi::before {
+    background: linear-gradient(156deg, #fff0bd 8%, #f5d283 43%, #dca745 59%, #ffe5a0 96%);
+    background-clip: text;
+    color: transparent;
+}
+
+@media (hover: hover) {
+    /* Eleva cada testimonial al pasar el cursor */
+    .review-card:hover {
+        transform: translateY(-3px);
+        border-color: rgb(255 255 255 / 43%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada única del banner y las tarjetas al desplazarse */
+    .review-section [data-review-reveal][data-entered] {
+        animation: review-arrival 570ms var(--glass-ease) var(--review-delay, 0ms) backwards;
+    }
+
+    @keyframes review-arrival {
+        from { opacity: 0.68; translate: 0 0.85rem; }
+        to { opacity: 1; translate: 0 0; }
+    }
+
+    @media (width >= 40rem) {
+        /* Desfase entre tarjetas que comparten fila */
+        .review-grid > :nth-child(2n) {
+            --review-delay: 70ms;
+        }
+    }
+
+    @media (width >= 64rem) {
+        .review-grid > :nth-child(3) {
+            --review-delay: 140ms;
+        }
+
+        .review-grid > :nth-child(4) {
+            --review-delay: 210ms;
+        }
+    }
+}
+
+/* Fondo claro y tipografía de las preguntas frecuentes */
+.faq-section {
+    color: var(--color-noche);
+    background:
+        radial-gradient(ellipse at 91% 18%, rgb(179 7 21 / 7%), transparent 40%),
+        radial-gradient(ellipse at 12% 78%, rgb(71 79 97 / 10%), transparent 48%),
+        linear-gradient(155deg, #fff, #f4f5f7 68%, #fafafa);
+}
+
+.faq-heading {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+/* Píldoras de cristal y borde rojo de la pregunta abierta */
+.faq-item {
+    overflow: hidden;
+    border: 1px solid rgb(71 79 97 / 17%);
+    border-radius: 2rem;
+    background: linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(255 255 255 / 69%));
+    box-shadow: inset 0 1px 0 #fff, 0 6px 18px rgb(16 19 25 / 6%);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
+    transition: border-color 260ms ease, border-radius 320ms var(--glass-ease), box-shadow 320ms var(--glass-ease);
+}
+
+.faq-item[data-open] {
+    border-color: rgb(179 7 21 / 47%);
+    border-radius: 1.65rem;
+    box-shadow: inset 0 1px 0 #fff, 0 12px 28px rgb(179 7 21 / 8%);
+}
+
+.faq-summary {
+    border-radius: inherit;
+}
+
+.faq-summary:focus-visible {
+    outline: 2px solid var(--color-rojo-oscuro);
+    outline-offset: -4px;
+}
+
+/* El botón circular transforma el signo más en menos */
+.faq-toggle {
+    border: 1px solid rgb(255 255 255 / 19%);
+    background: linear-gradient(145deg, var(--color-pizarra), var(--color-noche));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 21%);
+    color: #fff;
+    transition: background-color 220ms ease, box-shadow 260ms var(--glass-ease), color 220ms ease;
+}
+
+.faq-toggle .bi {
+    grid-area: 1 / 1;
+    transition: opacity 200ms ease, transform 300ms var(--glass-ease);
+}
+
+.faq-toggle .bi-dash-lg {
+    opacity: 0;
+    transform: rotate(-75deg) scale(0.8);
+}
+
+.faq-item[data-open] .faq-toggle {
+    border-color: rgb(179 7 21 / 37%);
+    background: linear-gradient(145deg, #fff, #f7e9eb);
+    color: var(--color-rojo-oscuro);
+}
+
+.faq-item[data-open] .bi-plus-lg {
+    opacity: 0;
+    transform: rotate(75deg) scale(0.8);
+}
+
+.faq-item[data-open] .bi-dash-lg {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+.faq-summary:hover .faq-toggle {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 21%), 0 4px 12px rgb(179 7 21 / 20%);
+}
+
+/* Respuestas con enlaces distinguidos por color, subrayado y foco visible */
+.faq-answer {
+    color: #474f61;
+}
+
+.faq-link {
+    color: var(--color-rojo-oscuro);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.19em;
+    transition: color 180ms ease;
+}
+
+.faq-link:hover {
+    color: var(--color-noche);
+}
+
+.faq-link:focus-visible {
+    outline-color: var(--color-rojo-oscuro);
+}
+
+/* La fila de la respuesta crece al abrir y vuelve a cero al cerrar */
+.faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 350ms var(--glass-ease), opacity 240ms ease;
+}
+
+.faq-panel-clip {
+    min-block-size: 0;
+    overflow: hidden;
+}
+
+.faq-item[data-open] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada ligera al llegar al bloque de preguntas */
+    .faq-section [data-faq-reveal][data-entered] {
+        animation: faq-arrival 480ms var(--glass-ease) backwards;
+    }
+
+    @keyframes faq-arrival {
+        from { opacity: 0.72; translate: 0 0.7rem; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}
+
+/* Composición de contacto con fondo grafito y un acento rojo en el encabezado */
+.contact-section {
+    background: linear-gradient(155deg, var(--color-noche) 18%, var(--color-pizarra));
+}
+
+.contact-heading {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+}
+
+.contact-eyebrow {
+    color: rgb(255 255 255 / 75%);
+}
+
+.contact-eyebrow::before {
+    width: 1.75rem;
+    height: 1px;
+    background-color: #fd0002;
+    content: "";
+}
+
+/* Tarjetas claras con relieve discreto y WhatsApp contrastado en grafito */
+.contact-card {
+    border: 1px solid rgb(255 255 255 / 56%);
+    background: linear-gradient(148deg, #fcfbfa, #e9ebef);
+    box-shadow: inset 0 1px 0 #fff, 0 9px 24px rgb(0 0 0 / 17%);
+    color: var(--color-noche);
+    transition: transform 280ms var(--glass-ease), border-color 200ms ease, box-shadow 280ms var(--glass-ease);
+}
+
+.contact-card-featured {
+    border-color: rgb(255 255 255 / 25%);
+    background: linear-gradient(148deg, #2a303a, var(--color-noche));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 9px 24px rgb(0 0 0 / 22%);
+    color: #fff;
+}
+
+.contact-icon {
+    border: 1px solid rgb(179 7 21 / 14%);
+    background: rgb(255 255 255 / 77%);
+    color: var(--color-rojo-oscuro);
+}
+
+.contact-card-featured .contact-icon {
+    border-color: rgb(255 255 255 / 23%);
+    background: var(--color-rojo-oscuro);
+    color: #fff;
+}
+
+.contact-detail {
+    color: #474f61;
+}
+
+.contact-card-featured .contact-detail {
+    color: rgb(255 255 255 / 71%);
+}
+
+/* Acciones de contacto y movimiento corto de la flecha al interactuar */
+.contact-action {
+    color: var(--color-rojo-oscuro);
+    cursor: pointer;
+}
+
+.contact-action:focus-visible {
+    outline-color: var(--color-rojo-oscuro);
+}
+
+.contact-card-featured .contact-action {
+    color: #fff;
+}
+
+.contact-card-featured .contact-action:focus-visible {
+    outline-color: #fff;
+}
+
+.contact-arrow {
+    transition: transform 260ms var(--glass-ease);
+}
+
+.contact-action:is(:hover, :focus-visible) .contact-arrow {
+    transform: translate(2px, -2px);
+}
+
+@media (hover: hover) {
+    /* Levanta suavemente la tarjeta al pasar el cursor */
+    .contact-card:hover {
+        border-color: rgb(179 7 21 / 58%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 42%), 0 13px 28px rgb(0 0 0 / 24%);
+        transform: translateY(-3px);
+    }
+}
+
+/* Marco del mapa y enlace visible para abrir la ubicación en Google Maps */
+.contact-map {
+    border: 1px solid rgb(255 255 255 / 21%);
+    background: linear-gradient(154deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 12px 30px rgb(0 0 0 / 21%);
+}
+
+.contact-map-viewport {
+    background-color: #eeece8;
+}
+
+.contact-map-link {
+    border: 1px solid rgb(255 255 255 / 27%);
+    background: rgb(255 255 255 / 7%);
+    transition: background-color 210ms ease, border-color 210ms ease;
+}
+
+.contact-map-link:is(:hover, :focus-visible) {
+    border-color: rgb(255 255 255 / 66%);
+    background: rgb(255 255 255 / 14%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Entrada única de las tarjetas y del mapa al llegar a Contacto */
+    .contact-section [data-contact-reveal][data-entered] {
+        animation: contact-arrival 540ms var(--glass-ease) var(--contact-delay, 0ms) backwards;
+    }
+
+    .contact-cards > :nth-child(even) {
+        --contact-delay: 70ms;
+    }
+
+    @keyframes contact-arrival {
+        from { opacity: 0.72; translate: 0 0.75rem; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}
+
+/* Pie negro con enlaces y controles en tonos neutros */
+.site-footer {
+    border-top: 1px solid rgb(255 255 255 / 13%);
+    background-color: #000;
+}
+
+/* Grilla del pie y tamaño del logo con los estilos propios del componente */
+.footer-shell {
+    width: min(100%, 92.5rem);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4.5vw, 4rem);
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.35rem 1rem;
+    padding-block: 2rem 1.5rem;
+}
+
+.footer-brand,
+.footer-socials {
+    grid-column: 1 / -1;
+}
+
+.footer-logo {
+    display: block;
+    width: 9.5rem;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer-heading {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.footer-copy,
+.footer-list,
+.footer-social-list {
+    margin-block-start: 0.65rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.footer-list {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.footer-social-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+}
+
+.footer-social-label {
+    display: none;
+}
+
+@media (width >= 48rem) {
+    /* Tres columnas intermedias con el logo independiente */
+    .footer-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.85rem 1.5rem;
+        padding-block: 3rem 2.35rem;
+    }
+
+    .footer-socials {
+        grid-column: auto;
+    }
+
+    .footer-social-list {
+        display: grid;
+    }
+
+    .footer-social-label {
+        display: inline;
+    }
+}
+
+@media (width >= 80rem) {
+    /* Columna principal más amplia y cinco grupos en una sola fila */
+    .footer-columns {
+        grid-template-columns: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr));
+        gap: 1.75rem;
+        padding-block: 3.75rem 3rem;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-logo {
+        width: 10.5rem;
+    }
+
+    .footer-list {
+        gap: 0.5rem;
+    }
+}
+
+.footer-copy,
+.footer-link,
+.footer-bottom {
+    color: rgb(255 255 255 / 67%);
+}
+
+.footer-link,
+.footer-back {
+    transition: color 200ms ease;
+}
+
+button.footer-link,
+.footer-cta {
+    cursor: pointer;
+}
+
+.footer-link:is(:hover, :focus-visible),
+.footer-back:is(:hover, :focus-visible) {
+    color: #fff;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+    border-top: 1px solid rgb(255 255 255 / 14%);
+    padding-block: 1rem;
+    padding-inline-end: 4rem;
+    font-size: 0.75rem;
+}
+
+@media (width >= 80rem) {
+    .footer-bottom {
+        padding-inline-end: 1.75rem;
+    }
+}
+
+/* Relieve discreto del CTA, los íconos sociales y el regreso al inicio */
+.footer-cta,
+.footer-social-icon,
+.footer-back-icon {
+    border: 1px solid rgb(255 255 255 / 17%);
+    background: rgb(255 255 255 / 6%);
+    color: rgb(255 255 255 / 86%);
+    transition: border-color 220ms ease, background-color 220ms ease, transform 250ms var(--glass-ease);
+}
+
+.footer-cta:is(:hover, :focus-visible),
+.footer-social:is(:hover, :focus-visible) .footer-social-icon,
+.footer-back:is(:hover, :focus-visible) .footer-back-icon {
+    border-color: rgb(253 0 2 / 43%);
+    background: rgb(179 7 21 / 22%);
+    transform: translateY(-2px);
+}
+
+/* Posición fija del botón de WhatsApp, separada de las zonas seguras del teléfono */
+.whatsapp-widget {
+    position: fixed;
+    z-index: 60;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    line-height: 1;
+    translate: 0 calc(-1 * var(--whatsapp-lift, 0px));
+    transition: translate 220ms var(--glass-ease);
+}
+
+@media (width >= 40rem) {
+    .whatsapp-widget {
+        right: max(1.5rem, env(safe-area-inset-right, 0px));
+        bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    .whatsapp-widget .whatsapp-launcher {
+        width: 3.75rem;
+        height: 3.75rem;
+    }
+}
+
+.whatsapp-launcher {
+    position: relative;
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    border: 1px solid rgb(149 255 193 / 42%);
+    border-radius: 50%;
+    background: linear-gradient(151deg, #20aa61, #087449 84%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), 0 7px 23px rgb(10 128 70 / 42%), 0 0 0 4px rgb(37 211 102 / 8%);
+    cursor: pointer;
+    color: #fff;
+    font-size: 1.7rem;
+    transition: transform 260ms var(--glass-ease), box-shadow 260ms var(--glass-ease);
+}
+
+.whatsapp-launcher:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 31%), 0 8px 30px rgb(10 128 70 / 60%), 0 0 0 5px rgb(37 211 102 / 12%);
+}
+
+.whatsapp-launcher:focus-visible {
+    outline-color: #169456;
+}
+
+.whatsapp-badge {
+    position: absolute;
+    top: -0.2rem;
+    right: -0.16rem;
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #c62235;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 29%);
+    color: #fff;
+    font-size: 0.69rem;
+    font-weight: 700;
+}
+
+.whatsapp-widget[hidden],
+.whatsapp-badge[hidden] {
+    display: none;
+}
+
+/* Burbuja clara con entrada y salida sin desplazar la página */
+.whatsapp-greeting {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.85rem);
+    width: min(17rem, calc(100vw - 2.5rem));
+    border: 1px solid rgb(13 95 61 / 14%);
+    border-radius: 1rem;
+    background: #fbfffc;
+    box-shadow: 0 12px 32px rgb(8 30 24 / 24%);
+    color: #142c27;
+    padding: 0.85rem 1rem 0.65rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.45rem) scale(0.98);
+    transform-origin: bottom right;
+    transition: opacity 230ms ease, transform 300ms var(--glass-ease), visibility 230ms;
+}
+
+.whatsapp-message {
+    padding-inline-end: 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.whatsapp-greeting::after {
+    position: absolute;
+    right: 1.15rem;
+    bottom: -0.35rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-right: 1px solid rgb(13 95 61 / 14%);
+    border-bottom: 1px solid rgb(13 95 61 / 14%);
+    background: #fbfffc;
+    transform: rotate(45deg);
+    content: "";
+}
+
+.whatsapp-greeting[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-property: opacity, transform;
+}
+
+.whatsapp-close,
+.whatsapp-open-chat {
+    cursor: pointer;
+}
+
+.whatsapp-close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.45rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    color: #4a6660;
+    font-size: 0.75rem;
+    transition: background-color 180ms ease;
+}
+
+.whatsapp-close:is(:hover, :focus-visible) {
+    background: #e8f1ed;
+}
+
+.whatsapp-open-chat {
+    display: inline-flex;
+    min-height: 1.85rem;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: 0.15rem;
+    color: #076641;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.whatsapp-open-chat:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.whatsapp-greeting button:focus-visible {
+    outline-color: #076641;
+}
+
+/* Entrada compartida de alto impacto con propiedades ligeras y escalonadas. */
+@media (prefers-reduced-motion: no-preference) {
+    .store-page :is([data-service-reveal], [data-review-reveal], [data-faq-reveal], [data-contact-reveal], [data-about-reveal])[data-entered] {
+        animation: premium-reveal 720ms var(--glass-ease) var(--reveal-delay, 0ms) both;
+    }
+
+    @keyframes premium-reveal {
+        from {
+            opacity: 0;
+            filter: blur(7px);
+            transform: translate3d(0, 1.2rem, 0) scale(0.985);
+        }
+        58% {
+            opacity: 1;
+            filter: blur(0);
+        }
+        to {
+            opacity: 1;
+            filter: blur(0);
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Aparición del botón verde y del indicador rojo */
+    .whatsapp-widget:not([hidden]) .whatsapp-launcher {
+        animation: whatsapp-appear 440ms var(--glass-ease) backwards;
+    }
+
+    .whatsapp-badge:not([hidden]) {
+        animation: whatsapp-appear 310ms var(--glass-ease) backwards;
+    }
+
+    @keyframes whatsapp-appear {
+        from { opacity: 0; scale: 0.82; translate: 0 0.35rem; }
+        to { opacity: 1; scale: 1; translate: 0 0; }
+    }
+}
+

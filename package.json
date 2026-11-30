@@ -1,0 +1,19 @@
+{
+    "name": "version-01",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
+        "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify"
+    },
+    "keywords": [],
+    "type": "commonjs",
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+    },
+    "dependencies": {
+        "bootstrap-icons": "^1.13.2"
+    }
+}

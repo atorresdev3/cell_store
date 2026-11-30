@@ -1,0 +1,535 @@
+/* Placa de fondo y superficies de la página de contacto. */
+.contact-page {
+    --request-base: #111014;
+    --request-paper: #f7f3ef;
+    --request-muted: #bfb9bd;
+    --request-stroke: rgb(247 243 239 / 18%);
+    --request-red-light: #ffadb2;
+    --request-dock-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+    isolation: isolate;
+    background: #121115;
+    color: var(--request-paper);
+}
+
+.request-circuit {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 70% 16%, #212025, transparent 61%), linear-gradient(155deg, #17161a, #131216 65%);
+}
+
+.request-circuit canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+}
+
+.request-circuit__halo {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: clamp(13rem, 33vw, 30rem);
+    aspect-ratio: 1;
+    background: radial-gradient(circle closest-side, rgb(253 17 46 / 15%), transparent);
+    opacity: 0;
+}
+
+.contact-page .request-shell {
+    width: min(100% - clamp(1.5rem, 8vw, 8rem), 76rem);
+}
+
+.contact-page :is(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+    outline: 2px solid #ffadb2;
+    outline-offset: 3px;
+}
+
+/* Titular editorial en dos líneas y entrada de cada palabra bajo su máscara. */
+.contact-page .request-hero {
+    padding-block: clamp(7.1rem, 16vh, 10rem) clamp(3.6rem, 8vw, 7rem);
+    background: transparent;
+}
+
+.request-hero .request-hero-content {
+    animation: none;
+}
+
+.contact-page .request-hero h1 {
+    margin-block-start: .9rem;
+    font-size: clamp(2.03rem, 7.25vw, 7rem);
+    line-height: 1.02;
+}
+
+.request-hero h1 .request-title-line {
+    display: block;
+    color: var(--request-paper);
+}
+
+.request-hero h1 .request-title-line--accent {
+    color: #ff8998;
+}
+
+.request-hero h1 .request-title-line .request-word {
+    display: inline-block;
+    overflow: clip;
+    padding-block: .035em .13em;
+    margin-block-end: -.11em;
+    color: inherit;
+    vertical-align: bottom;
+}
+
+.request-hero h1 .request-word > span {
+    display: block;
+    color: inherit;
+}
+
+.contact-page .request-lead {
+    max-inline-size: 42ch;
+    color: #dfd8dc;
+}
+
+/* El cristal separa el formulario del fondo y deja visible su borde iluminado. */
+.contact-page .request-intake {
+    margin-block-start: 0;
+}
+
+.contact-page .request-workbench {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    border-color: rgb(255 237 237 / 25%);
+    background: linear-gradient(149deg, rgb(66 53 60 / 88%), rgb(33 29 35 / 97%) 45%, rgb(29 26 31 / 98%));
+    box-shadow: inset 0 1px 0 rgb(255 239 239 / 16%), 0 30px 78px rgb(5 3 7 / 53%);
+    backdrop-filter: blur(20px);
+}
+
+.request-workbench::before,
+.request-primary::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    content: "";
+}
+
+.request-workbench::before {
+    background: conic-gradient(from var(--request-beam-angle, 0deg), transparent 0deg 119deg, #ffc1c0 174deg, #ff516d 187deg, transparent 242deg);
+    opacity: var(--request-beam-opacity, 0);
+}
+
+.contact-page .request-form-area,
+.contact-page .request-summary {
+    padding: clamp(.95rem, 3.8vw, 2.8rem);
+}
+
+.contact-page .request-summary {
+    background: rgb(17 15 20 / 55%);
+    border-radius: 0 0 clamp(1.4rem, 3vw, 2.3rem) clamp(1.4rem, 3vw, 2.3rem);
+}
+
+/* Sigue estando disponible el progreso nativo; la barra visual se anima con scale. */
+.contact-page #progreso-solicitud {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.contact-page .request-progress-wrap {
+    margin: 0;
+}
+
+.request-progress-slot {
+    margin-block: 1.15rem 1.45rem;
+}
+
+.request-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-block-end: .55rem;
+    color: #e9c1c5;
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.request-preview-jump {
+    display: none;
+    color: #ffe1e4;
+    text-underline-offset: 3px;
+}
+
+.request-preview-return {
+    margin-block-start: .45rem;
+}
+
+.request-progress-visual {
+    block-size: .26rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 240 240 / 15%);
+}
+
+.request-progress-visual span {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ca1d3b, #ff8595);
+    transform: scaleX(var(--request-progress-scale, .3333));
+    transform-origin: left center;
+    transition: transform 390ms var(--glass-ease, ease);
+}
+
+.contact-page .request-steps li[data-completed] > span:first-child {
+    color: #ffadb2;
+}
+
+.contact-page .request-panel {
+    scroll-margin-block-start: 2rem;
+}
+
+.contact-page .request-panel legend {
+    scroll-margin-block-start: 1.5rem;
+}
+
+.contact-page .request-choice {
+    min-block-size: 7.25rem;
+    align-content: center;
+    background: linear-gradient(145deg, rgb(255 237 241 / 7%), rgb(255 237 241 / 2%));
+    box-shadow: inset 0 1px 0 rgb(255 227 235 / 8%);
+    translate: var(--request-magnet-x, 0) var(--request-magnet-y, 0);
+    transition: transform 220ms var(--glass-ease), translate 190ms ease, box-shadow 220ms ease, border-color 200ms ease;
+}
+
+.contact-page .request-choice:has(input:checked) {
+    border-color: #ed7183;
+    background: linear-gradient(145deg, #532631, #36262d);
+    box-shadow: inset 0 0 18px rgb(255 92 112 / 13%), 0 8px 23px rgb(15 5 13 / 25%);
+}
+
+.contact-page .request-option-copy {
+    color: #d1c9ce;
+}
+
+.contact-page .request-field :is(input, textarea, select),
+.contact-page .request-draft textarea,
+.contact-page .request-upload,
+.contact-page .request-choice input:not(:checked) {
+    border-color: #a08a94;
+}
+
+.contact-page .request-primary {
+    position: relative;
+    isolation: isolate;
+    border-color: #d95062;
+    background: linear-gradient(148deg, #b2203b, #930c25 74%);
+    color: #fff8f7;
+}
+
+.request-primary::after {
+    background: conic-gradient(from var(--request-sweep), transparent 0deg 135deg, #ffd4ca 175deg, #ff92a0 190deg, transparent 228deg);
+    opacity: .76;
+}
+
+@property --request-sweep {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+/* Globo de vista previa, con texto completo disponible para lectores de pantalla. */
+.request-summary-inner {
+    min-inline-size: 0;
+}
+
+.request-message-preview {
+    min-block-size: 5.3rem;
+    max-block-size: 15rem;
+    margin-block-start: .9rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    border: 1px solid rgb(255 179 190 / 28%);
+    border-radius: .2rem 1rem 1rem 1rem;
+    padding: .78rem .87rem;
+    background: linear-gradient(145deg, #3c282f, #2b2229);
+}
+
+.request-message-preview #request-message-typing {
+    color: #f9eeef;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.52;
+}
+
+.request-message-preview[data-typing] #request-message-typing::after {
+    display: inline-block;
+    inline-size: 1px;
+    block-size: .95em;
+    margin-inline-start: .18rem;
+    background: #ff96a3;
+    vertical-align: -.12em;
+    content: "";
+}
+
+.contact-page .request-summary dl {
+    gap: .2rem;
+}
+
+.request-success {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .65rem;
+    margin-block: .2rem 1rem;
+    border: 1px solid rgb(255 173 186 / 25%);
+    border-radius: 1rem;
+    padding: .7rem;
+    background: #38232d;
+}
+
+.request-success strong {
+    color: #fff5f3;
+}
+
+.request-success p {
+    margin-block-start: .1rem;
+}
+
+.request-success-icon {
+    inline-size: 2.6rem;
+    fill: none;
+    stroke: #ffadb2;
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.request-success-icon circle {
+    opacity: .55;
+}
+
+/* Los canales alternativos mantienen la estética negra y roja de la placa. */
+.contact-page .request-channel {
+    background: linear-gradient(145deg, rgb(52 44 51 / 95%), rgb(30 28 32 / 96%));
+}
+
+.contact-page .request-chat {
+    background: radial-gradient(circle, rgb(237 202 205 / 10%) 1px, transparent 1px) 0 0 / 19px 19px, #201a21;
+}
+
+.contact-page .request-chat-top,
+.contact-page .request-chat-message,
+.contact-page .request-typing {
+    border-color: rgb(250 176 185 / 20%);
+    background: #372630;
+    color: #f9e9eb;
+}
+
+.contact-page .request-chat-avatar,
+.contact-page .request-chat-action,
+.contact-page .request-wa-icon {
+    border-color: #ac5361;
+    background: #6b2739;
+    color: #fff5f4;
+}
+
+@media (width >= 64rem) {
+    .contact-page .request-summary {
+        border-radius: 0 clamp(1.4rem, 3vw, 2.3rem) clamp(1.4rem, 3vw, 2.3rem) 0;
+    }
+
+    .request-summary-inner {
+        position: sticky;
+        top: calc(5.6rem + env(safe-area-inset-top, 0px));
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (width >= 64rem) {
+    .request-workbench {
+        transform: perspective(1250px) rotateX(var(--request-tilt-x, 0deg)) rotateY(var(--request-tilt-y, 0deg));
+    }
+
+    .contact-page .request-choice:hover {
+        transform: translateY(-3px);
+    }
+}
+
+/* En móvil las acciones originales se fijan sin duplicar botones ni pasos. */
+@media (width < 48rem) {
+    .contact-page .request-workbench {
+        /* Un filtro en este ancestro convertiría las barras fijas en barras locales. */
+        backdrop-filter: none;
+    }
+
+    .contact-page .request-hero h1 {
+        font-size: clamp(2.03rem, 9.6vw, 4.2rem);
+    }
+
+    .contact-page .request-choice {
+        min-block-size: 7rem;
+    }
+
+    .contact-page .request-form-area {
+        scroll-margin-block-start: .75rem;
+    }
+
+    .contact-page #formulario-contacto {
+        scroll-margin-block-start: 5.4rem;
+    }
+
+    .contact-page .request-panel legend,
+    .contact-page .request-form-area :is(input, textarea, select, button, summary) {
+        scroll-margin-block-start: 6rem;
+        scroll-margin-block-end: 5.7rem;
+    }
+
+    .request-preview-jump {
+        display: inline-flex;
+        min-block-size: 2.75rem;
+        align-items: center;
+        text-decoration: underline;
+    }
+
+    .request-progress-slot {
+        min-block-size: 4.95rem;
+    }
+
+    .request-actions-slot {
+        min-block-size: 3.65rem;
+    }
+
+    .contact-page[data-request-progress-dock] .request-progress-wrap,
+    .contact-page[data-request-dock]:not([data-request-ready]) .request-form-actions,
+    .contact-page[data-request-dock][data-request-ready] .request-draft-actions {
+        position: fixed;
+        z-index: 35;
+        inset-inline: .65rem;
+        margin: 0;
+        border: 1px solid #5e4b56;
+        border-radius: .95rem;
+        padding: .48rem .7rem;
+        background: #2a2028;
+        box-shadow: 0 8px 24px rgb(7 4 9 / 52%);
+    }
+
+    .contact-page[data-request-progress-dock] .request-progress-wrap {
+        top: var(--request-dock-top);
+    }
+
+    .contact-page[data-request-dock] :is(.request-form-actions, .request-draft-actions) {
+        bottom: max(calc(.65rem + env(safe-area-inset-bottom, 0px)), var(--request-keyboard-inset, 0px));
+        display: flex;
+        flex-wrap: nowrap;
+        gap: .4rem;
+    }
+
+    .contact-page[data-request-dock][data-request-ready] .request-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .contact-page[data-request-dock] :is(.request-form-actions, .request-draft-actions) > .request-action {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        padding-inline: .55rem;
+    }
+
+    .contact-page .request-consent {
+        min-block-size: 2.75rem;
+        align-items: center;
+    }
+
+    .contact-page .request-photo-list button {
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+    }
+
+    .contact-page[data-request-dock] #whatsapp-widget {
+        display: none;
+    }
+}
+
+/* Movimiento decorativo limitado al texto, los bordes y la entrada del paso. */
+@media (prefers-reduced-motion: no-preference) {
+    .request-title-line[data-word-enter] .request-word > span {
+        animation: request-word-entry 760ms var(--glass-ease) calc(65ms + var(--request-word-index) * 90ms) backwards;
+    }
+
+    .request-hero h1 .request-title-line--accent .request-word > span {
+        background: linear-gradient(105deg, #ff8d9b 36%, #ffe0db 47%, #ff8d9b 61%) 100% / 260% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: request-title-sheen 7s ease-in-out calc(2s + var(--request-word-index) * 115ms) infinite;
+    }
+
+    .request-hero h1 .request-title-line--accent[data-word-enter] .request-word > span {
+        animation: request-word-entry 760ms var(--glass-ease) calc(65ms + var(--request-word-index) * 90ms) backwards,
+            request-title-sheen 7s ease-in-out calc(2s + var(--request-word-index) * 115ms) infinite;
+    }
+
+    .request-form-actions .request-primary::after,
+    .request-draft-actions .request-primary::after {
+        animation: request-button-beam 5s linear infinite;
+    }
+
+    .contact-page[data-request-direction] .request-panel:not([hidden]) {
+        animation: request-panel-slide 340ms var(--glass-ease) backwards;
+    }
+
+    .contact-page[data-request-direction="back"] {
+        --request-slide-from: -1.35rem;
+    }
+
+    .request-success-icon path {
+        stroke-dasharray: 1;
+        animation: request-draw-check 580ms var(--glass-ease) 90ms backwards;
+    }
+
+    @keyframes request-word-entry {
+        from { opacity: 0; transform: translateY(106%); }
+    }
+
+    @keyframes request-title-sheen {
+        0%, 31% { background-position: 100% 0; }
+        69%, 100% { background-position: 0% 0; }
+    }
+
+    @keyframes request-button-beam {
+        to { --request-sweep: 360deg; }
+    }
+
+    @keyframes request-panel-slide {
+        from { opacity: 0; transform: translateX(var(--request-slide-from, 1.35rem)); }
+    }
+
+    @keyframes request-draw-check {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+}
+
+.contact-page[data-effects-paused] :is(.request-word > span, .request-panel, .request-success-icon path, .request-typing i),
+.contact-page[data-effects-paused] .request-primary::after {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:has(.contact-page) {
+        scroll-behavior: auto;
+    }
+
+    .contact-page :is(.request-progress-visual span, .request-choice, .request-action) {
+        transition: none;
+    }
+
+    .contact-page .request-action:hover {
+        transform: none;
+    }
+}

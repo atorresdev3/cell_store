@@ -1,0 +1,705 @@
+/* Fondo de respaldo. El lienzo queda detrás del contenido y el menú compartido. */
+.blog-page {
+    --blog-paper: #f7f3ef;
+    --blog-copy: #cec7cd;
+    --blog-accent: #ffadb2;
+    --blog-surface: #17171f;
+    isolation: isolate;
+    background: var(--color-noche) radial-gradient(ellipse at 78% 14%, #380e19 0, #1c101a 41%, var(--color-noche) 74%) fixed;
+    color: var(--blog-paper);
+}
+
+.blog-page [hidden] {
+    display: none !important;
+}
+
+.blog-page :is(main, #blog-chapters) {
+    min-inline-size: 0;
+}
+
+.blog-aurora {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+}
+
+.blog-shell {
+    inline-size: min(calc(100% - clamp(1.5rem, 7vw, 7rem)), 76rem);
+    margin-inline: auto;
+}
+
+.blog-page :is(a, button, [tabindex="0"]):focus-visible {
+    outline: 2px solid var(--blog-accent);
+    outline-offset: 3px;
+}
+
+.blog-page :is(.nav-action, .whatsapp-launcher) {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+}
+
+.blog-page #menu-principal .site-link {
+    min-block-size: 2.75rem;
+    align-content: center;
+}
+
+@media (width < 25rem) {
+    .blog-page .site-bar > a img {
+        max-inline-size: 5rem;
+    }
+}
+
+@media (pointer: coarse) {
+    .blog-page .site-footer :is(.footer-link, .footer-back, .footer-cta) {
+        display: inline-flex;
+        min-block-size: 2.75rem;
+        min-inline-size: 2.75rem;
+        align-items: center;
+    }
+}
+
+/* Portada editorial con una línea de lectura y entrada bajo máscara por palabra. */
+.blog-hero {
+    position: relative;
+    display: grid;
+    min-block-size: clamp(29rem, 84svh, 53rem);
+    align-content: center;
+    padding-block: clamp(7.8rem, 19svh, 12rem) clamp(4rem, 10vh, 7rem);
+}
+
+.blog-hero__content {
+    position: relative;
+    max-inline-size: 63rem;
+    min-inline-size: 0;
+}
+
+/* Visor editorial. El lienzo dibuja la sombra sobre una luz difusa de estudio. */
+.blog-device {
+    position: relative;
+    min-inline-size: 0;
+    inline-size: min(100%, 33rem);
+    margin: 0;
+    justify-self: center;
+}
+
+.blog-device__stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    block-size: clamp(19.5rem, 95vw, 28rem);
+    place-items: center;
+    border-radius: 1.45rem;
+}
+
+.blog-device__stage::before {
+    position: absolute;
+    z-index: -1;
+    inset: -4% 0 0;
+    pointer-events: none;
+    content: "";
+    background: radial-gradient(ellipse closest-side at 53% 43%, rgb(225 158 174 / 28%), rgb(138 58 76 / 13%) 63%, transparent);
+}
+
+.blog-device__canvas,
+.blog-device__still {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    pointer-events: none;
+}
+
+.blog-device__canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.blog-device__still {
+    position: absolute;
+    inset: 0;
+    visibility: visible;
+}
+
+.blog-device__still img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+}
+
+.blog-device[data-rendered] .blog-device__stage {
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+}
+
+.blog-device[data-dragging] .blog-device__stage {
+    cursor: grabbing;
+}
+
+/* Único control visible del visor. */
+.blog-device__turn {
+    display: flex;
+    inline-size: max-content;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    margin: .35rem auto 0;
+    border-radius: 999px;
+    padding-inline: .9rem;
+    color: var(--blog-paper);
+    font-size: .89rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.blog-device__turn:hover {
+    border-color: var(--blog-accent);
+}
+
+@media (width < 52rem) {
+    .blog-hero {
+        gap: 1.4rem;
+        padding-block: clamp(6.15rem, 15svh, 9rem) 2.65rem;
+    }
+
+    .blog-page[data-device-in-view] #whatsapp-widget {
+        display: none;
+    }
+}
+
+@media (width >= 52rem) {
+    .blog-hero {
+        grid-template-columns: minmax(0, 1.48fr) minmax(17rem, 1fr);
+        align-items: center;
+        gap: clamp(1rem, 3.5vw, 3.1rem);
+        padding-block: clamp(7.2rem, 15svh, 10.25rem) clamp(3.5rem, 8vh, 5.5rem);
+    }
+
+    .blog-hero .blog-hero__content h1 {
+        font-size: clamp(3.15rem, 6.65vw, 7rem);
+    }
+
+    .blog-device__stage {
+        block-size: clamp(23rem, 38vw, 35rem);
+    }
+}
+
+.blog-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--blog-accent);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .25em;
+}
+
+.blog-eyebrow::before {
+    inline-size: 1.5rem;
+    block-size: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.blog-page main :is(h1, h2) {
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.blog-hero h1 {
+    max-inline-size: 13ch;
+    margin-block-start: .85rem;
+    font-size: clamp(2.4rem, 8.7vw, 8rem);
+    line-height: 1.02;
+    letter-spacing: -.058em;
+}
+
+.blog-word {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow: clip;
+    margin-block-end: -.1em;
+    padding-block-end: .12em;
+    vertical-align: bottom;
+}
+
+.blog-word > span {
+    display: block;
+}
+
+.blog-hero__lead,
+.blog-section__heading p {
+    max-inline-size: 44ch;
+    margin-block-start: .85rem;
+    color: var(--blog-copy);
+    font-size: clamp(1rem, 1.6vw, 1.21rem);
+    line-height: 1.55;
+}
+
+.blog-down,
+.blog-ask {
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .48rem 1rem;
+    border-radius: 999px;
+    color: var(--blog-paper);
+    font-size: .94rem;
+    font-weight: 650;
+}
+
+.blog-down {
+    margin-block-start: 1.55rem;
+}
+
+.blog-down:hover {
+    border-color: var(--blog-accent);
+}
+
+.blog-page :is(h1, h2, h3, p, .blog-card__label):empty,
+.blog-down:has(> span:empty),
+.blog-ask:has(> span:empty) {
+    display: none;
+}
+
+/* Ritmo de los capítulos y superficies de vidrio oscuro para las imágenes vacías. */
+.blog-section {
+    padding-block: clamp(2.35rem, 7vw, 6.6rem);
+    border-block-start: 1px solid rgb(255 255 255 / 14%);
+}
+
+.blog-section__heading {
+    margin-block-end: clamp(1.4rem, 3.4vw, 3.2rem);
+}
+
+.blog-section__heading h2 {
+    font-size: clamp(1.85rem, 4.95vw, 4.2rem);
+    line-height: 1.04;
+    letter-spacing: -.05em;
+}
+
+.blog-glass {
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: clamp(1rem, 2vw, 1.7rem);
+    background: linear-gradient(150deg, rgb(54 43 52 / 91%), rgb(24 23 30 / 94%) 68%);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 9%);
+}
+
+.blog-media {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: clamp(.72rem, 1.3vw, 1.2rem);
+    background: radial-gradient(ellipse at 38% 18%, rgb(255 255 255 / 7%), transparent 72%),
+        linear-gradient(147deg, #28252e, #17171f);
+}
+
+.blog-media > img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: saturate(.32) brightness(var(--blog-photo-exposure, .9));
+}
+
+/* Gradúa las fotos hacia un rojo cálido y conserva el cristal cuando no hay imagen. */
+.blog-media:has(> img)::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 14% 0%, rgb(114 24 40 / 28%), transparent 72%),
+        linear-gradient(158deg, rgb(20 13 17 / 8%), rgb(11 8 13 / 36%));
+    pointer-events: none;
+    content: "";
+}
+
+/* Equilibra los fondos claros y recupera el reflejo de los audífonos en penumbra. */
+:is(.blog-sequence__row:first-child, .blog-carousel__slide:nth-child(2), .blog-bento__card:last-child) .blog-media {
+    --blog-photo-exposure: .68;
+}
+
+.blog-carousel__slide:nth-child(3) .blog-media {
+    --blog-photo-exposure: 1.95;
+}
+
+.blog-media > i {
+    color: rgb(245 235 242 / 31%);
+    font-size: clamp(1.3rem, 3vw, 2.15rem);
+}
+
+.blog-card h3,
+.blog-sequence h3 {
+    color: var(--blog-paper);
+    font-size: clamp(1.08rem, 2.1vw, 1.56rem);
+    font-weight: 650;
+    line-height: 1.17;
+    overflow-wrap: anywhere;
+}
+
+.blog-card p,
+.blog-sequence p {
+    margin-block-start: .42rem;
+    color: var(--blog-copy);
+    font-size: 1rem;
+    line-height: 1.48;
+    overflow-wrap: anywhere;
+}
+
+/* Línea de tiempo alterna y trazado proporcional a la lectura. */
+.blog-sequence {
+    --blog-axis: .44rem;
+    position: relative;
+    display: grid;
+    gap: clamp(1.4rem, 4vw, 3.25rem);
+    margin: 0;
+    padding: 0 0 0 1.55rem;
+    list-style: none;
+}
+
+.blog-sequence::before,
+.blog-sequence::after {
+    position: absolute;
+    inset-block: .65rem calc(var(--blog-last-row, 0px) - .65rem);
+    inset-inline-start: var(--blog-axis);
+    inline-size: 1px;
+    background: rgb(255 255 255 / 26%);
+    content: "";
+}
+
+.blog-sequence::after {
+    background: linear-gradient(var(--blog-accent), #b30715);
+    box-shadow: 0 0 10px rgb(255 89 113 / 62%);
+    transform: scaleY(var(--blog-timeline-progress, 0));
+    transform-origin: top;
+}
+
+.blog-sequence__row {
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    gap: .65rem;
+}
+
+.blog-sequence__node {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: .3rem;
+    inset-inline-start: -1.5rem;
+    inline-size: .8rem;
+    aspect-ratio: 1;
+    border: 1px solid #a89aa5;
+    border-radius: 50%;
+    background: var(--blog-surface);
+}
+
+.blog-sequence__row[data-reached] .blog-sequence__node {
+    border-color: #ffb0b9;
+    background: #b30715;
+    box-shadow: 0 0 0 4px rgb(255 107 130 / 17%);
+}
+
+.blog-sequence__copy {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(.85rem, 2.5vw, 2rem);
+}
+
+.blog-sequence__row[aria-current] .blog-sequence__copy {
+    border-color: rgb(255 155 167 / 52%);
+}
+
+/* Perspectiva del carrusel, con un área de scroll contenida dentro de la página. */
+.blog-carousel__track {
+    --blog-slide-width: min(78%, 32rem);
+    --blog-slide-gap: clamp(.75rem, 2vw, 1.55rem);
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    gap: var(--blog-slide-gap);
+    margin: 0;
+    overflow-x: auto;
+    padding-block: 1rem 1.55rem;
+    list-style: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #957783 #231c26;
+}
+
+.blog-carousel__track::before,
+.blog-carousel__track::after {
+    flex: 0 0 max(0px, calc((100% - var(--blog-slide-width)) / 2 - var(--blog-slide-gap)));
+    content: "";
+}
+
+.blog-carousel__track[data-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .blog-carousel__track:not([data-dragging]) {
+        cursor: grab;
+    }
+}
+
+.blog-carousel__track img {
+    -webkit-user-drag: none;
+}
+
+.blog-carousel__slide {
+    --blog-card-scale: .91;
+    display: grid;
+    flex: 0 0 var(--blog-slide-width);
+    min-inline-size: 0;
+    scroll-snap-align: center;
+}
+
+.blog-carousel__slide[data-centered] {
+    --blog-card-scale: 1;
+}
+
+.blog-carousel__card {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    padding: clamp(.65rem, 1.35vw, 1.08rem);
+    transform: perspective(900px) rotateY(calc(var(--blog-slide-angle, 0deg) + var(--blog-tilt-y, 0deg)))
+        rotateX(var(--blog-tilt-x, 0deg)) scale(var(--blog-card-scale));
+    transition: transform 270ms var(--glass-ease), border-color 250ms ease;
+}
+
+.blog-carousel__slide[data-centered] .blog-carousel__card {
+    border-color: rgb(255 178 191 / 46%);
+}
+
+.blog-card {
+    position: relative;
+    isolation: isolate;
+    min-inline-size: 0;
+}
+
+.blog-card::after {
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--blog-glow-x, 50%) var(--blog-glow-y, 50%), #ffc3cc, #b53046 20%, transparent 49%);
+    opacity: 0;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: opacity 230ms ease;
+    content: "";
+}
+
+.blog-card[data-shine]::after {
+    opacity: .85;
+}
+
+.blog-card__body {
+    padding: .26rem .3rem .3rem;
+}
+
+.blog-card__label {
+    display: inline-flex;
+    margin-block-end: .52rem;
+    border: 1px solid rgb(255 162 177 / 26%);
+    border-radius: 999px;
+    padding: .2rem .52rem;
+    color: #ffc4ce;
+    font-size: .78rem;
+    font-weight: 650;
+}
+
+.blog-ask {
+    margin-block-start: .9rem;
+    cursor: default;
+}
+
+.blog-carousel__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .85rem;
+    margin-block-start: .9rem;
+}
+
+.blog-carousel__status {
+    min-inline-size: 8.5rem;
+    color: var(--blog-copy);
+    text-align: center;
+    font-size: .93rem;
+}
+
+.blog-carousel__button {
+    display: grid;
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    place-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.blog-carousel__button:hover:not(:disabled) {
+    border-color: var(--blog-accent);
+}
+
+.blog-carousel__button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* Bento con jerarquías distintas en escritorio y una sola pista en el móvil estrecho. */
+.blog-bento__grid {
+    display: grid;
+    gap: clamp(.8rem, 1.7vw, 1.4rem);
+}
+
+.blog-bento__card {
+    display: grid;
+    align-content: start;
+    gap: .68rem;
+    padding: clamp(.65rem, 1.3vw, 1.1rem);
+}
+
+.blog-bento__card .blog-media {
+    aspect-ratio: 2.15;
+}
+
+.blog-bento__card p.blog-bento__count {
+    margin-block: 0 .38rem;
+    color: var(--blog-accent);
+    font-family: "Fahkwang", "Century Gothic", "Trebuchet MS", sans-serif;
+    font-size: clamp(1.75rem, 4vw, 3.65rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.06;
+}
+
+@media (width >= 40rem) {
+    .blog-bento__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .blog-bento__card:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .blog-bento__card:first-child .blog-media {
+        aspect-ratio: 2.3;
+    }
+}
+
+@media (width >= 52rem) {
+    .blog-sequence {
+        --blog-axis: 50%;
+        padding-inline-start: 0;
+    }
+
+    .blog-sequence__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        column-gap: clamp(2.15rem, 6.4vw, 5.5rem);
+    }
+
+    .blog-sequence__row:nth-child(even) .blog-media {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .blog-sequence__row:nth-child(even) .blog-sequence__copy {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .blog-sequence__node {
+        inset-inline-start: calc(50% - .37rem);
+    }
+
+    .blog-carousel__track {
+        --blog-slide-width: min(50%, 32rem);
+    }
+}
+
+@media (width >= 64rem) {
+    .blog-bento__grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .blog-bento__card {
+        grid-column: span 5;
+    }
+
+    .blog-bento__card:first-child {
+        grid-column: span 7;
+        grid-row: span 2;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .blog-bento__card:first-child .blog-media {
+        aspect-ratio: auto;
+        min-block-size: 12rem;
+    }
+
+    .blog-bento__card:nth-child(5) {
+        grid-column: span 7;
+    }
+}
+
+/* Revelados decorativos que conservan el flujo y el contenido de cada tarjeta. */
+@media (prefers-reduced-motion: no-preference) {
+    .blog-hero [data-word-enter] .blog-word > span {
+        animation: blog-word-entry 700ms var(--glass-ease) calc(65ms + var(--blog-word-index, 0) * 94ms) backwards;
+    }
+
+    [data-blog-reveal][data-blog-visible] {
+        animation: blog-reveal 650ms var(--glass-ease) var(--blog-reveal-delay, 0ms) backwards;
+    }
+
+    [data-blog-visible] .blog-bento__count {
+        animation: blog-reveal 540ms var(--glass-ease) calc(150ms + var(--blog-reveal-delay, 0ms)) backwards;
+    }
+
+    @keyframes blog-word-entry {
+        from { opacity: 0; transform: translateY(110%); }
+    }
+
+    @keyframes blog-reveal {
+        from { opacity: .16; transform: translateY(1.1rem); }
+    }
+
+    .blog-page[data-blog-paused] :is(.blog-word > span, [data-blog-reveal], .blog-bento__count) {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:has(.blog-page) {
+        scroll-behavior: auto;
+    }
+
+    .blog-aurora {
+        display: none;
+    }
+
+    .blog-carousel__card {
+        transform: none;
+        transition: none;
+    }
+}

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="dist/output.css" />
+        <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="css/a-d.css" />
+        <link rel="stylesheet" href="efects/antes-despues-fondo.css" />
+        <meta name="description" content="Reparaciones reales de NexoTech en Pereira: compara el antes y el después de cada equipo." />
+        <title data-en="Before and after | NexoTech">Antes y después | NexoTech</title>
+    </head>
+    <body lang="es" class="store-page ba-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content"
+            >Saltar al contenido</a
+        >
+        <!-- Progreso global de lectura que acompaña el desplazamiento -->
+        <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+        <!-- Menú compartido -->
+        <header id="barra-superior" data-always-glass data-scrolled="true" class="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6 xl:px-10">
+            <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
+                <a href="index.html#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                    <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="assets/img/logo/logo.png" alt="NexoTech" data-optional-image hidden />
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true">
+                        <i class="bi bi-phone text-lg" aria-hidden="true"></i>
+                        <span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span>
+                    </span>
+                </a>
+                <nav
+                    id="menu-principal"
+                    class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3"
+                    aria-label="Navegación principal"
+                    data-en-label="Main navigation"
+                    data-open="false">
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#inicio" data-en="Home">Inicio</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#productos" data-en="Products">Productos</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#servicios" data-en="Services">Servicios</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="antes-y-despues.html" aria-current="page" data-en="Before and after">Antes y después</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="nosotros.html" data-en="About us">Nosotros</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#resenas" data-en="Reviews">Reseñas</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#preguntas-frecuentes" data-en="FAQ">Preguntas Frecuentes</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="contacto.html" data-en="Contact">Contacto</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="blog.html" data-en="Blog">Blog</a>
+                </nav>
+                <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="whatsapp"
+                        aria-label="Abrir WhatsApp"
+                        data-en-label="Open WhatsApp">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11"
+                        type="button"
+                        data-contact="email"
+                        aria-label="Enviar un correo"
+                        data-en-label="Send an email">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        id="cambiar-idioma"
+                        class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2"
+                        type="button"
+                        aria-label="Cambiar a inglés"
+                        data-en-label="Switch to Spanish">
+                        <i class="bi bi-translate" aria-hidden="true"></i>
+                        <span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
+                    </button>
+                    <button
+                        id="alternar-menu"
+                        class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden"
+                        type="button"
+                        aria-label="Menú principal"
+                        data-en-label="Main menu"
+                        aria-expanded="false"
+                        aria-controls="menu-principal">
+                        <i class="bi bi-list text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="contenido" tabindex="-1">
+            <section id="arriba-antes-despues" class="ba-hero" aria-labelledby="titulo-ba" tabindex="-1">
+                <div class="ba-glow" aria-hidden="true"></div>
+                <div class="ba-shell">
+                    <h1 id="titulo-ba" class="ba-title"><span data-en="Before and after.">Antes y después.</span></h1>
+                    <p class="mt-4 max-w-[46ch] text-base text-slate-300 sm:text-lg lg:text-xl" data-en="Repairs done in our workshop, from the fault to the result. Drag to compare.">
+                    <span data-en="Repairs done in our workshop, from the fault to the result. Drag to compare.">Reparaciones hechas en nuestro taller, de la falla al resultado. Arrastra para comparar.</span>
+                    </p>
+
+                    <div
+                        class="ba-filters mt-8 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+                        role="group"
+                    aria-label="Filtrar por tipo de equipo"
+                    data-en-label="Filter by device type"
+                        data-en-label="Filter by device type">
+                        <button class="ba-chip" type="button" data-filter="all" aria-pressed="true" data-en="All">Todos</button>
+                        <button class="ba-chip" type="button" data-filter="iphone" aria-pressed="false" data-en="iPhone">iPhone</button>
+                        <button class="ba-chip" type="button" data-filter="celulares" aria-pressed="false" data-en="Phones">Celulares</button>
+                        <button class="ba-chip" type="button" data-filter="portatiles" aria-pressed="false" data-en="Laptops">Portátiles</button>
+                        <button class="ba-chip" type="button" data-filter="placa" aria-pressed="false" data-en="Microsoldering">Microsoldadura</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="ba-shell pb-16 sm:pb-24" aria-label="Galería de reparaciones" data-en-label="Repairs gallery">
+                <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+                    <article class="ba-card" data-category="iphone" data-ba>
+                        <div class="ba-stage" style="--pos: 50%">
+                            <img
+                                class="ba-img ba-after"
+                                src="assets/img/a-d/01/despues.png"
+                                alt="Pantalla de iPhone: después de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <img
+                                class="ba-img ba-before"
+                                src="assets/img/a-d/01/antes.png"
+                                alt="Pantalla de iPhone: antes de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <div class="ba-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-image"></i></div>
+                            <span class="ba-tag ba-tag-before" data-en="Before">Antes</span>
+                            <span class="ba-tag ba-tag-after" data-en="After">Después</span>
+                            <span class="ba-seam" aria-hidden="true"
+                                ><span class="ba-knob"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span
+                            ></span>
+                            <input
+                                class="ba-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                step="0.5"
+                                aria-label="Comparar antes y después: Pantalla de iPhone"
+                                data-en-label="Compare before and after" />
+                        </div>
+                        <div class="ba-caption">
+                            <h3 class="text-base font-semibold sm:text-lg" data-en="iPhone screen">Pantalla de iPhone</h3>
+                            <p class="text-sm text-slate-400" data-en="Broken screen, image and touch restored">Pantalla rota, imagen y tacto restaurados</p>
+                        </div>
+                    </article>
+                    <article class="ba-card" data-category="celulares" data-ba>
+                        <div class="ba-stage" style="--pos: 50%">
+                            <img
+                                class="ba-img ba-after"
+                                src="assets/img/a-d/02/despues.png"
+                                alt="Batería y puerto de carga: después de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <img
+                                class="ba-img ba-before"
+                                src="assets/img/a-d/02/antes.png"
+                                alt="Batería y puerto de carga: antes de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <div class="ba-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-image"></i></div>
+                            <span class="ba-tag ba-tag-before" data-en="Before">Antes</span>
+                            <span class="ba-tag ba-tag-after" data-en="After">Después</span>
+                            <span class="ba-seam" aria-hidden="true"
+                                ><span class="ba-knob"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span
+                            ></span>
+                            <input
+                                class="ba-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                step="0.5"
+                                aria-label="Comparar antes y después: Batería y puerto de carga"
+                                data-en-label="Compare before and after" />
+                        </div>
+                        <div class="ba-caption">
+                            <h3 class="text-base font-semibold sm:text-lg" data-en="Battery and charging port">Batería y puerto de carga</h3>
+                            <p class="text-sm text-slate-400" data-en="Stable charging and a battery like new">Carga estable y batería como nueva</p>
+                        </div>
+                    </article>
+                    <article class="ba-card" data-category="portatiles" data-ba>
+                        <div class="ba-stage" style="--pos: 50%">
+                            <img
+                                class="ba-img ba-after"
+                                src="assets/img/a-d/03/despues.png"
+                                alt="MacBook con líquido: después de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <img
+                                class="ba-img ba-before"
+                                src="assets/img/a-d/03/antes.png"
+                                alt="MacBook con líquido: antes de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <div class="ba-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-image"></i></div>
+                            <span class="ba-tag ba-tag-before" data-en="Before">Antes</span>
+                            <span class="ba-tag ba-tag-after" data-en="After">Después</span>
+                            <span class="ba-seam" aria-hidden="true"
+                                ><span class="ba-knob"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span
+                            ></span>
+                            <input
+                                class="ba-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                step="0.5"
+                                aria-label="Comparar antes y después: MacBook con líquido"
+                                data-en-label="Compare before and after" />
+                        </div>
+                        <div class="ba-caption">
+                            <h3 class="text-base font-semibold sm:text-lg" data-en="MacBook with liquid damage">MacBook con líquido</h3>
+                            <p class="text-sm text-slate-400" data-en="Deep cleaning and a working device">Limpieza profunda y equipo encendiendo</p>
+                        </div>
+                    </article>
+                    <article class="ba-card" data-category="placa" data-ba>
+                        <div class="ba-stage" style="--pos: 50%">
+                            <img
+                                class="ba-img ba-after"
+                                src="assets/img/a-d/04/despues.png"
+                                alt="Microsoldadura de placa: después de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <img
+                                class="ba-img ba-before"
+                                src="assets/img/a-d/04/antes.png"
+                                alt="Microsoldadura de placa: antes de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <div class="ba-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-image"></i></div>
+                            <span class="ba-tag ba-tag-before" data-en="Before">Antes</span>
+                            <span class="ba-tag ba-tag-after" data-en="After">Después</span>
+                            <span class="ba-seam" aria-hidden="true"
+                                ><span class="ba-knob"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span
+                            ></span>
+                            <input
+                                class="ba-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                step="0.5"
+                                aria-label="Comparar antes y después: Microsoldadura de placa"
+                                data-en-label="Compare before and after" />
+                        </div>
+                        <div class="ba-caption">
+                            <h3 class="text-base font-semibold sm:text-lg" data-en="Board microsoldering">Microsoldadura de placa</h3>
+                            <p class="text-sm text-slate-400" data-en="Board repaired at component level">Placa reparada a nivel de componente</p>
+                        </div>
+                    </article>
+                    <article class="ba-card" data-category="portatiles" data-ba>
+                        <div class="ba-stage" style="--pos: 50%">
+                            <img
+                                class="ba-img ba-after"
+                                src="assets/img/a-d/05/despues.png"
+                                alt="Mantenimiento de portátil: después de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <img
+                                class="ba-img ba-before"
+                                src="assets/img/a-d/05/antes.png"
+                                alt="Mantenimiento de portátil: antes de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <div class="ba-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-image"></i></div>
+                            <span class="ba-tag ba-tag-before" data-en="Before">Antes</span>
+                            <span class="ba-tag ba-tag-after" data-en="After">Después</span>
+                            <span class="ba-seam" aria-hidden="true"
+                                ><span class="ba-knob"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span
+                            ></span>
+                            <input
+                                class="ba-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                step="0.5"
+                                aria-label="Comparar antes y después: Mantenimiento de portátil"
+                                data-en-label="Compare before and after" />
+                        </div>
+                        <div class="ba-caption">
+                            <h3 class="text-base font-semibold sm:text-lg" data-en="Laptop maintenance">Mantenimiento de portátil</h3>
+                            <p class="text-sm text-slate-400" data-en="Lower temperatures and clean ventilation">Temperaturas bajas y ventilación limpia</p>
+                        </div>
+                    </article>
+                    <article class="ba-card" data-category="iphone" data-ba>
+                        <div class="ba-stage" style="--pos: 50%">
+                            <img
+                                class="ba-img ba-after"
+                                src="assets/img/a-d/06/despues.png"
+                                alt="Carcasa y cámara de iPhone: después de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <img
+                                class="ba-img ba-before"
+                                src="assets/img/a-d/06/antes.png"
+                                alt="Carcasa y cámara de iPhone: antes de la reparación"
+                                loading="lazy"
+                                decoding="async"
+                                data-optional-image />
+                            <div class="ba-placeholder" data-image-fallback aria-hidden="true"><i class="bi bi-image"></i></div>
+                            <span class="ba-tag ba-tag-before" data-en="Before">Antes</span>
+                            <span class="ba-tag ba-tag-after" data-en="After">Después</span>
+                            <span class="ba-seam" aria-hidden="true"
+                                ><span class="ba-knob"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span
+                            ></span>
+                            <input
+                                class="ba-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                step="0.5"
+                                aria-label="Comparar antes y después: Carcasa y cámara de iPhone"
+                                data-en-label="Compare before and after" />
+                        </div>
+                        <div class="ba-caption">
+                            <h3 class="text-base font-semibold sm:text-lg" data-en="iPhone housing and camera">Carcasa y cámara de iPhone</h3>
+                            <p class="text-sm text-slate-400" data-en="Restored finish and a sharp camera">Estética recuperada y cámara nítida</p>
+                        </div>
+                    </article>
+                </div>
+                <p id="ba-vacio" class="mt-10 text-center text-slate-400" hidden data-en="No repairs in this category yet.">Aún no hay reparaciones en esta categoría.</p>
+
+                <div class="ba-cta mt-14 flex flex-col items-start justify-between gap-5 sm:mt-20 md:flex-row md:items-center">
+                    <h2 class="ba-cta-title" data-en="Is yours next?">¿El siguiente es el tuyo?</h2>
+                    <button class="ba-button" type="button" data-contact="whatsapp">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i><span data-en="Tell us what happened">Cuéntanos qué le pasó</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Pie de página -->
+        <footer id="pie-de-pagina" class="site-footer text-white">
+            <div class="footer-shell">
+                <div class="footer-columns">
+                    <div id="nosotros" class="footer-brand min-w-0" tabindex="-1">
+                        <a class="inline-flex rounded" href="index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                            <img
+                                class="footer-logo"
+                                src="assets/img/logo/logo.png"
+                                alt="NexoTech — Servicio técnico"
+                                data-en-alt="NexoTech — Technical support"
+                                width="216"
+                                height="72"
+                                loading="lazy"
+                                decoding="async" />
+                        </a>
+                        <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
+                        <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
+                            <i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i>
+                            <span data-en="Let’s talk about your device">Hablemos de tu equipo</span>
+                            <i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Computers">Computadores</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#servicio-diagnostico" data-en="Diagnostics">Diagnóstico</a></li>
+                            <li><a class="footer-link" href="index.html#producto-portatiles" data-en="MacBook and laptops">MacBook y portátiles</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-mantenimiento" data-en="Maintenance">Mantenimiento</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-mantenimiento" data-en="Backups">Copias de seguridad</a></li>
+                        </ul>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Phones">Celulares</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#productos" data-en="iPhone and other phones">iPhone y otros celulares</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-iphone" data-en="Screens and batteries">Pantallas y baterías</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-iphone" data-en="Charging ports">Puertos de carga</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-placa" data-en="Microsoldering">Microsoldadura</a></li>
+                            <li><a class="footer-link" href="index.html#compra-equipos" data-en="Sell your device">Vende tu equipo</a></li>
+                        </ul>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Explore">Explora</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#inicio" data-en="Home">Inicio</a></li>
+                            <li><a class="footer-link" href="index.html#productos" data-en="Products">Productos</a></li>
+                            <li><a class="footer-link" href="index.html#servicios" data-en="Services">Servicios</a></li>
+                            <li><a class="footer-link" href="antes-y-despues.html" data-en="Before and after">Antes y después</a></li>
+                            <li><a class="footer-link" href="nosotros.html" data-en="About us">Nosotros</a></li>
+                            <li><a class="footer-link" href="index.html#resenas" data-en="Reviews">Reseñas</a></li>
+                            <li><a class="footer-link" href="index.html#preguntas-frecuentes" data-en="Frequently asked questions">Preguntas frecuentes</a></li>
+                            <li><a class="footer-link" href="contacto.html" data-en="Contact">Contacto</a></li>
+                            <li><a class="footer-link" href="blog.html" data-en="Blog">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Get in touch">Hablemos</h2>
+                        <ul class="footer-list">
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="phone">
+                                    <i class="bi bi-telephone mt-0.5 shrink-0" aria-hidden="true"></i><span data-en="Phone">Teléfono</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="whatsapp">
+                                    <i class="bi bi-whatsapp mt-0.5 shrink-0" aria-hidden="true"></i><span data-en="WhatsApp">WhatsApp</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="email">
+                                    <i class="bi bi-envelope mt-0.5 shrink-0" aria-hidden="true"></i><span data-en="Email">Correo</span>
+                                </button>
+                            </li>
+                            <li>
+                                <a class="footer-link inline-flex items-start gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener"
+                                    ><i class="bi bi-geo-alt mt-0.5 shrink-0" aria-hidden="true"></i><span>Pereira, Risaralda</span></a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="footer-socials min-w-0">
+                        <h2 class="footer-heading" data-en="Follow us">Síguenos</h2>
+                        <ul class="footer-social-list">
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Instagram">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-instagram"></i></span
+                                    ><span class="footer-social-label" aria-hidden="true">Instagram</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Facebook">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-facebook"></i></span
+                                    ><span class="footer-social-label" aria-hidden="true">Facebook</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="TikTok">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-tiktok"></i></span
+                                    ><span class="footer-social-label" aria-hidden="true">TikTok</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+                    <a class="footer-back inline-flex min-h-9 items-center gap-2" href="#arriba-antes-despues">
+                        <span data-en="Back to top">Volver al inicio</span>
+                        <span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- WhatsApp flotante -->
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden>
+            <div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert>
+                <p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p>
+                <button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+                <button class="whatsapp-open-chat" type="button" data-contact="whatsapp">
+                    <span data-en="Open WhatsApp">Abrir WhatsApp</span><i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button
+                id="abrir-saludo-whatsapp"
+                class="whatsapp-launcher"
+                type="button"
+                aria-controls="whatsapp-greeting"
+                aria-expanded="false"
+                aria-label="Ayuda por WhatsApp"
+                data-en-label="WhatsApp help">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span>
+            </button>
+            <span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span>
+        </div>
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite">
+            <p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p>
+        </div>
+
+        <script src="js/index.js"></script>
+        <script src="js/a-d.js"></script>
+        <!-- Constelación decorativa detrás de los comparadores -->
+        <script src="efects/antes-despues-fondo.js" defer></script>
+    </body>
+</html>

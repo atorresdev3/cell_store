@@ -1,0 +1,170 @@
+/* Aísla el fondo del catálogo sin alterar la navegación ni el pie de otras páginas. */
+body:has(> .catalog-backdrop) {
+    isolation: isolate;
+    background-color: #f3f4f5;
+}
+
+body:has(> .catalog-backdrop) > main {
+    color: var(--color-noche, #101319);
+}
+
+body:has(> .catalog-backdrop) #categoria-producto > p {
+    color: #474f61;
+}
+
+/* La píldora oscura mantiene legibles los enlaces blancos desde el primer momento. */
+body:has(> .catalog-backdrop) .site-header .site-bar {
+    border-radius: 999px;
+    border-color: rgb(255 255 255 / 24%);
+    background-color: rgb(16 19 25 / 94%);
+    box-shadow: 0 8px 24px rgb(16 19 25 / 15%);
+}
+
+/* Base clara, fija y recortada al área visible. Todas las capas son decorativas. */
+.catalog-backdrop {
+    --catalog-grid-step: 44px;
+    --catalog-grid-line: rgb(71 79 97 / 15%);
+    --catalog-halo-size: clamp(13rem, 21vw, 22rem);
+    --catalog-x: 0px;
+    --catalog-y: 0px;
+    --catalog-light-x: 0px;
+    --catalog-light-y: 0px;
+    --catalog-light-opacity: 0;
+    --catalog-grid-x: 0px;
+    --catalog-grid-y: 0px;
+    --catalog-sway: 0deg;
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 42% 28%, #fff 2%, rgb(255 255 255 / 74%) 27%, transparent 69%),
+        linear-gradient(145deg, #e4e7eb 0%, #f7f8f9 50%, #e8ebee 100%);
+}
+
+.catalog-backdrop *,
+.catalog-backdrop *::before {
+    pointer-events: none;
+}
+
+/* La cuadrícula neutra y su reflejo rojo comparten el mismo paso y grosor. */
+.catalog-backdrop__grid,
+.catalog-backdrop__lit-grid {
+    position: absolute;
+    background-image:
+        linear-gradient(to right, var(--catalog-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--catalog-grid-line) 1px, transparent 1px);
+    background-size: var(--catalog-grid-step) var(--catalog-grid-step);
+}
+
+.catalog-backdrop__grid {
+    inset: 0;
+    mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 15%, rgb(0 0 0 / 64%) 56%, transparent 92%);
+}
+
+/* Las franjas de ventana se dibujan una sola vez y el parallax desplaza la capa. */
+.catalog-backdrop__window {
+    position: absolute;
+    inset: -8%;
+    background: linear-gradient(
+        127deg,
+        transparent 18%, rgb(71 79 97 / 9%) 22% 27%, transparent 31%,
+        rgb(255 255 255 / 79%) 33% 40%, transparent 42%,
+        rgb(71 79 97 / 8%) 44% 47%, transparent 50%,
+        rgb(255 255 255 / 56%) 53% 62%, transparent 66%,
+        rgb(71 79 97 / 6%) 69% 72%, transparent 76%
+    );
+    mask-image: radial-gradient(ellipse 65% 68% at 48% 42%, #000 20%, transparent 95%);
+    transform: translate3d(calc(var(--catalog-x) * .55), calc(var(--catalog-y) * .55), 0);
+}
+
+/* Los SVG propios se suavizan como sombras y se balancean desde su esquina. */
+.catalog-backdrop__palm {
+    position: absolute;
+    inset-block-start: clamp(-7rem, -6vw, -2.75rem);
+    inset-inline-start: clamp(-7rem, -6vw, -2.75rem);
+    inline-size: clamp(14rem, 35vw, 37rem);
+    aspect-ratio: 1;
+    color: #272e36;
+    opacity: .17;
+    transform-origin: 10% 10%;
+    transform: translate3d(calc(var(--catalog-x) * .85), calc(var(--catalog-y) * .8), 0) rotate(var(--catalog-sway));
+}
+
+.catalog-backdrop__palm svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    filter: blur(2.5px);
+}
+
+.catalog-backdrop__palm--opposite {
+    inset: auto clamp(-8rem, -7vw, -3.5rem) clamp(-8rem, -7vw, -3.5rem) auto;
+    inline-size: clamp(12rem, 29vw, 31rem);
+    opacity: .13;
+    transform-origin: 88% 88%;
+    transform: translate3d(calc(var(--catalog-x) * -1), calc(var(--catalog-y) * -.9), 0)
+        rotate(calc(var(--catalog-sway) * -.8));
+}
+
+.catalog-backdrop__palm--opposite svg {
+    transform: rotate(170deg);
+}
+
+/* Gradientes difusos para dar peso a las esquinas y mantener despejado el centro. */
+.catalog-backdrop__corners {
+    position: absolute;
+    inset: -6%;
+    background:
+        radial-gradient(ellipse 29% 25% at 6% 7%, rgb(30 36 45 / 21%), transparent 79%),
+        radial-gradient(ellipse 18% 30% at 98% 4%, rgb(71 79 97 / 15%), transparent 82%),
+        radial-gradient(ellipse 34% 28% at 96% 95%, rgb(30 36 45 / 19%), transparent 76%),
+        radial-gradient(ellipse 20% 15% at 4% 97%, rgb(71 79 97 / 9%), transparent 82%);
+    transform: translate3d(calc(var(--catalog-x) * -.42), calc(var(--catalog-y) * -.42), 0);
+}
+
+/* Halo blanco con máscara fija y líneas rojas alineadas con la cuadrícula de fondo. */
+.catalog-backdrop__halo {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: var(--catalog-halo-size);
+    aspect-ratio: 1;
+    overflow: hidden;
+    mask-image: radial-gradient(circle closest-side, #000 8%, rgb(0 0 0 / 75%) 41%, transparent 100%);
+    background: radial-gradient(circle closest-side, rgb(255 255 255 / 92%), transparent);
+    opacity: var(--catalog-light-opacity);
+    transform: translate3d(var(--catalog-light-x), var(--catalog-light-y), 0);
+}
+
+.catalog-backdrop__lit-grid {
+    --catalog-grid-line: color-mix(in srgb, var(--color-rojo-oscuro, #b30715) 26%, transparent);
+    inset: calc(-1 * var(--catalog-grid-step));
+    transform: translate3d(var(--catalog-grid-x), var(--catalog-grid-y), 0);
+}
+
+/* En pantallas estrechas, las sombras conservan espacio libre para el contenido. */
+@media (width < 40rem) {
+    .catalog-backdrop {
+        --catalog-grid-step: 32px;
+    }
+
+    .catalog-backdrop__palm {
+        opacity: .12;
+    }
+
+    .catalog-backdrop__palm--opposite {
+        opacity: .1;
+    }
+}
+
+/* El fondo permanece estático incluso si la preferencia cambia durante la visita. */
+@media (prefers-reduced-motion: reduce) {
+    .catalog-backdrop :is(.catalog-backdrop__window, .catalog-backdrop__palm, .catalog-backdrop__corners) {
+        transform: none;
+    }
+
+    .catalog-backdrop__halo {
+        display: none;
+    }
+}

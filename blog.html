@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Blog de NexoTech sobre tecnología y dispositivos." />
+        <link rel="canonical" href="blog.html" />
+        <!-- Imagen de vista previa al compartir el blog. -->
+        <meta property="og:image" content="/assets/img/blog/blog-og.webp" />
+        <meta property="og:image:type" content="image/webp" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Pistas de un circuito oscuro iluminadas en rojo." />
+        <link rel="stylesheet" href="dist/output.css" />
+        <link rel="stylesheet" href="css/styles.css" />
+        <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css" />
+        <link rel="stylesheet" href="css/blog.css" />
+        <title data-en="Blog | NexoTech">Blog | NexoTech</title>
+    </head>
+    <body lang="es" class="store-page blog-page text-white antialiased" data-whatsapp-number="573136647878" data-contact-email="" data-contact-phone="+57 313 664 7878">
+        <!-- Configura arriba WhatsApp, correo y teléfono fijo de la tienda -->
+        <!-- Acceso directo al contenido con teclado -->
+        <a href="#contenido" class="skip-link sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-70 focus:rounded-xl focus:px-4 focus:py-3" data-en="Skip to content">Saltar al contenido</a>
+        <!-- Progreso global de lectura que acompaña el desplazamiento -->
+        <div class="scroll-progress" role="progressbar" aria-label="Progreso de lectura" data-en-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+
+        <!-- Menú compartido con la píldora de cristal visible desde el inicio -->
+        <header id="barra-superior" data-always-glass data-scrolled="true" class="site-header pointer-events-none fixed inset-x-0 top-0 z-50 px-3 sm:px-6 xl:px-10">
+            <div class="site-bar pointer-events-auto relative mx-auto flex min-h-15 max-w-360 items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:gap-2 lg:px-3 xl:gap-6 xl:px-5">
+                <!-- Logo de la tienda -->
+                <a href="index.html#inicio" class="flex shrink-0 items-center rounded-lg" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                    <img class="h-8 w-auto max-w-25 object-contain sm:h-9 sm:max-w-38" src="assets/img/logo/logo.png" alt="NexoTech" data-optional-image hidden />
+                    <span class="flex items-center gap-2" data-image-fallback aria-hidden="true">
+                        <i class="bi bi-phone text-lg" aria-hidden="true"></i>
+                        <span class="text-sm font-semibold whitespace-nowrap sm:text-base">NexoTech</span>
+                    </span>
+                </a>
+
+                <!-- Menú compartido entre el panel móvil y la barra de escritorio -->
+                <nav id="menu-principal" class="mobile-menu absolute inset-x-0 top-full mt-2 grid gap-1 rounded-3xl p-2 lg:static lg:mt-0 lg:flex lg:items-center lg:gap-1 lg:rounded-none lg:p-0 lg:[&>a]:px-1.5 xl:[&>a]:px-3" aria-label="Navegación principal" data-en-label="Main navigation" data-open="false">
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#inicio" data-en="Home">Inicio</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#productos" data-en="Products">Productos</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#servicios" data-en="Services">Servicios</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="antes-y-despues.html" data-en="Before and after">Antes y después</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="nosotros.html" data-en="About us">Nosotros</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#resenas" data-en="Reviews">Reseñas</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="index.html#preguntas-frecuentes" data-en="FAQ">Preguntas Frecuentes</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="contacto.html" data-en="Contact">Contacto</a>
+                    <a class="site-link block px-3 py-2 whitespace-nowrap" href="blog.html" aria-current="page" data-en="Blog">Blog</a>
+                </nav>
+
+                <!-- Acciones visibles en móvil, tablet y escritorio -->
+                <div class="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="whatsapp" aria-label="Abrir WhatsApp" data-en-label="Open WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></button>
+                    <button class="nav-action inline-flex h-10 min-w-9 items-center justify-center text-base sm:h-11 sm:min-w-11" type="button" data-contact="email" aria-label="Enviar un correo" data-en-label="Send an email"><i class="bi bi-envelope" aria-hidden="true"></i></button>
+                    <button id="cambiar-idioma" class="nav-action inline-flex h-10 min-w-9 items-center justify-center gap-1.5 px-1 text-base sm:h-11 sm:min-w-11 sm:px-2" type="button" aria-label="Cambiar a inglés" data-en-label="Switch to Spanish">
+                        <i class="bi bi-translate" aria-hidden="true"></i>
+                        <span class="hidden text-[0.7rem] font-bold tracking-wide min-[360px]:inline" data-en="ES" aria-hidden="true">EN</span>
+                    </button>
+                    <button id="alternar-menu" class="nav-action ml-0.5 inline-flex h-10 min-w-9 items-center justify-center sm:h-11 sm:min-w-11 lg:hidden" type="button" aria-label="Menú principal" data-en-label="Main menu" aria-expanded="false" aria-controls="menu-principal">
+                        <i class="bi bi-list text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Portada editorial y bloques que se construyen a partir de BLOG. -->
+        <main id="contenido" tabindex="-1">
+            <section id="arriba-blog" class="blog-hero blog-shell" aria-labelledby="titulo-blog">
+                <div class="blog-hero__content">
+                    <p class="blog-eyebrow" id="blog-eyebrow"></p>
+                    <h1 id="titulo-blog"></h1>
+                    <p class="blog-hero__lead" id="blog-lead"></p>
+                    <div id="blog-scroll"></div>
+                </div>
+
+                <!-- Visor del equipo. La ilustración local se muestra si WebGL no está disponible. -->
+                <figure class="blog-device" data-iphone-viewer aria-label="iPhone 18 Pro Max Burgundy">
+                    <div class="blog-device__stage" id="blog-device-stage" data-iphone-stage role="group" aria-label="Vista del iPhone 18 Pro Max Burgundy" data-en-label="View of iPhone 18 Pro Max in Burgundy">
+                        <picture class="blog-device__still" aria-hidden="true">
+                            <source srcset="assets/img/blog/iphone-18-burgundy.webp" type="image/webp" />
+                            <img src="assets/img/blog/iphone-18-burgundy.svg" width="603" height="679" alt="" decoding="async" />
+                        </picture>
+                        <canvas class="blog-device__canvas" aria-hidden="true" hidden></canvas>
+                    </div>
+                    <!-- Giro directo e instrucción disponible para lectores de pantalla. -->
+                    <button class="blog-device__turn glass" type="button" data-iphone-turn aria-controls="blog-device-stage" hidden>
+                        <i class="bi bi-arrow-repeat" aria-hidden="true"></i><span data-en="Rotate">Girar</span>
+                    </button>
+                    <p class="sr-only" id="blog-device-hint" data-iphone-hint data-en="Drag to rotate or use the arrow keys." hidden>Arrastra para girar o usa las flechas del teclado.</p>
+                </figure>
+            </section>
+            <div id="blog-chapters"></div>
+        </main>
+
+        <!-- Pie de página de NexoTech -->
+        <footer id="pie-de-pagina" class="site-footer text-white">
+            <div class="footer-shell">
+                <div class="footer-columns">
+                    <!-- Identidad de la tienda y conversación por WhatsApp -->
+                    <div id="nosotros" class="footer-brand min-w-0" tabindex="-1">
+                        <a class="inline-flex rounded" href="index.html#inicio" aria-label="NexoTech, inicio" data-en-label="NexoTech, home">
+                            <img class="footer-logo" src="assets/img/logo/logo.png" alt="NexoTech — Servicio técnico" data-en-alt="NexoTech — Technical support" width="216" height="72" loading="lazy" decoding="async" />
+                        </a>
+                        <p class="footer-copy" data-en="Technology and technical support in Pereira.">Tecnología y servicio técnico en Pereira.</p>
+                        <button class="footer-cta mt-4 inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-left text-sm font-medium sm:px-4" type="button" data-contact="whatsapp">
+                            <i class="bi bi-chat-dots shrink-0" aria-hidden="true"></i>
+                            <span data-en="Let’s talk about your device">Hablemos de tu equipo</span>
+                            <i class="bi bi-arrow-up-right shrink-0 text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <!-- Enlaces de computadores -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Computers">Computadores</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#servicio-diagnostico" data-en="Diagnostics">Diagnóstico</a></li>
+                            <li><a class="footer-link" href="index.html#producto-portatiles" data-en="Laptops">Portátiles</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-mantenimiento" data-en="Maintenance">Mantenimiento</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-mantenimiento" data-en="Backups">Copias de seguridad</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enlaces de celulares -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Phones">Celulares</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#productos" data-en="Browse phones">Ver celulares</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-iphone" data-en="Screens and batteries">Pantallas y baterías</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-iphone" data-en="Charging ports">Puertos de carga</a></li>
+                            <li><a class="footer-link" href="index.html#servicio-placa" data-en="Microsoldering">Microsoldadura</a></li>
+                            <li><a class="footer-link" href="index.html#compra-equipos" data-en="Sell your device">Vende tu equipo</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Enlaces de explora -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Explore">Explora</h2>
+                        <ul class="footer-list">
+                            <li><a class="footer-link" href="index.html#inicio" data-en="Home">Inicio</a></li>
+                            <li><a class="footer-link" href="index.html#productos" data-en="Products">Productos</a></li>
+                            <li><a class="footer-link" href="index.html#servicios" data-en="Services">Servicios</a></li>
+                            <li><a class="footer-link" href="antes-y-despues.html" data-en="Before and after">Antes y después</a></li>
+                            <li><a class="footer-link" href="nosotros.html" data-en="About us">Nosotros</a></li>
+                            <li><a class="footer-link" href="index.html#resenas" data-en="Reviews">Reseñas</a></li>
+                            <li><a class="footer-link" href="index.html#preguntas-frecuentes" data-en="Frequently asked questions">Preguntas frecuentes</a></li>
+                            <li><a class="footer-link" href="contacto.html" data-en="Contact">Contacto</a></li>
+                            <li><a class="footer-link" href="blog.html" aria-current="page" data-en="Blog">Blog</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Canales de contacto y ubicación -->
+                    <div class="min-w-0">
+                        <h2 class="footer-heading" data-en="Get in touch">Hablemos</h2>
+                        <ul class="footer-list">
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="phone">
+                                    <i class="bi bi-telephone mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="Phone">Teléfono</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="whatsapp">
+                                    <i class="bi bi-whatsapp mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="WhatsApp">WhatsApp</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-link inline-flex items-start gap-2 text-left" type="button" data-contact="email">
+                                    <i class="bi bi-envelope mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span data-en="Email">Correo</span>
+                                </button>
+                            </li>
+                            <li>
+                                <a class="footer-link inline-flex items-start gap-2" href="https://www.google.com/maps/search/?api=1&amp;query=Pereira%2C%20Risaralda" target="_blank" rel="noopener">
+                                    <i class="bi bi-geo-alt mt-0.5 shrink-0" aria-hidden="true"></i>
+                                    <span>Pereira, Risaralda</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Redes sociales: pega la URL real de cada perfil en data-social-url -->
+                    <div class="footer-socials min-w-0">
+                        <h2 class="footer-heading" data-en="Follow us">Síguenos</h2>
+                        <ul class="footer-social-list">
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Instagram">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-instagram"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">Instagram</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="Facebook">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-facebook"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">Facebook</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="footer-social footer-link inline-flex items-center gap-2 text-left" type="button" data-social-url="" aria-label="TikTok">
+                                    <span class="footer-social-icon inline-grid size-8 shrink-0 place-items-center rounded-lg" aria-hidden="true"><i class="bi bi-tiktok"></i></span>
+                                    <span class="footer-social-label" aria-hidden="true">TikTok</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Derechos y regreso al inicio -->
+                <div class="footer-bottom">
+                    <p>© 2026 NexoTech. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+                    <a class="footer-back inline-flex min-h-9 items-center gap-2" href="#arriba-blog">
+                        <span data-en="Back to top">Volver al inicio</span>
+                        <span class="footer-back-icon inline-grid size-8 shrink-0 place-items-center rounded-full" aria-hidden="true"><i class="bi bi-arrow-up"></i></span>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- WhatsApp flotante con saludo automático y aviso de saludo pendiente -->
+        <div id="whatsapp-widget" class="whatsapp-widget" hidden>
+            <!-- Mensaje del sitio, con cierre y acceso al WhatsApp de la tienda -->
+            <div id="whatsapp-greeting" class="whatsapp-greeting" role="group" aria-label="Saludo automático de NexoTech" data-en-label="Automatic greeting from NexoTech" inert>
+                <p class="whatsapp-message" data-en="Hi, how can we help you?">Hola, ¿cómo podemos ayudarte?</p>
+                <button id="cerrar-saludo-whatsapp" class="whatsapp-close" type="button" aria-label="Cerrar saludo" data-en-label="Close greeting">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+                <button class="whatsapp-open-chat" type="button" data-contact="whatsapp">
+                    <span data-en="Open WhatsApp">Abrir WhatsApp</span>
+                    <i class="bi bi-arrow-up-right text-[0.65rem]" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button id="abrir-saludo-whatsapp" class="whatsapp-launcher" type="button" aria-controls="whatsapp-greeting" aria-expanded="false" aria-label="Ayuda por WhatsApp" data-en-label="WhatsApp help">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span id="whatsapp-badge" class="whatsapp-badge" aria-hidden="true" hidden>1</span>
+            </button>
+            <span id="whatsapp-pendiente" class="sr-only" data-en="One greeting pending" hidden>Un saludo pendiente</span>
+        </div>
+
+        <!-- Avisos accesibles mientras se configuran los contactos y otros bloques -->
+        <div class="pointer-events-none fixed inset-x-0 bottom-24 z-60 flex justify-center px-4" role="status" aria-live="polite">
+            <p id="aviso" class="glass site-notice rounded-2xl px-4 text-center text-sm" data-visible="false"></p>
+        </div>
+
+        <!-- Carga el contenido antes de que el traductor compartido registre las cadenas. -->
+        <script src="js/blog.js"></script>
+        <script src="js/index.js"></script>
+        <script src="js/blog-fondo.js" defer></script>
+        <script src="js/blog-iphone-mesh.js" defer></script>
+        <script src="js/blog-iphone-studio.js" defer></script>
+        <script src="js/blog-iphone.js" defer></script>
+    </body>
+</html>
